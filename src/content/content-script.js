@@ -59,7 +59,9 @@
     }
 
     state.initialized = false;
-    console.warn("[Teahouse] Extension context invalidated (extension was reloaded/updated). Reload this page to re-enable Teahouse Languages.");
+    // This happens on every open tab when the extension is reloaded or
+    // updated. It is expected, so nothing is logged: a console warning
+    // would show in the browser's list of the extension's errors.
     return true;
   }
 
