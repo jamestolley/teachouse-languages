@@ -134,6 +134,14 @@ async function main() {
     });
   }
 
+  // 84000 kind markers become labels, and nothing shows raw <tags>.
+  const compassion = extension.botokLookup
+    .lookup("སྙིང་རྗེ", { enabledDictionaries: ["84000"] })
+    .flatMap((entry) => entry.glosses || []);
+  if (!compassion.includes("Karuṇā (name)") || !compassion.includes("compassion") || compassion.some((gloss) => gloss.includes("<"))) {
+    errors.push(`84000 glosses for སྙིང་རྗེ are not tidied: ${compassion.join("; ")}`);
+  }
+
   if (errors.length) {
     console.error(errors.join("\n"));
     process.exit(1);

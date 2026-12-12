@@ -1,0 +1,26 @@
+JMdict
+======
+
+Teahouse Languages reads Japanese with JMdict, the Japanese-Multilingual
+Dictionary.
+
+    This software uses the JMdict dictionary files. These files are the
+    property of the Electronic Dictionary Research and Development Group,
+    and are used in conformance with the Group's licence.
+
+    https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project
+    https://www.edrdg.org/edrdg/licence.html
+
+JMdict is licensed under the Creative Commons Attribution-ShareAlike 4.0
+International License (CC BY-SA 4.0):
+
+    https://creativecommons.org/licenses/by-sa/4.0/
+    https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+The dictionary is not included in the Teahouse Languages package. When you
+turn Japanese on, the extension downloads the current file from the EDRDG
+(http://ftp.edrdg.org/pub/Nihongo/JMdict_e.gz, or JMdict.gz for definitions
+in languages other than English) and keeps a copy in your browser. The copy
+is replaced with the latest file about once a month, as the licence asks.
+Teahouse indexes the entries for lookup and works out the dictionary form of
+conjugated words; the definitions themselves are shown as published.

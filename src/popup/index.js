@@ -4,6 +4,8 @@
   const ui = {};
 
   function getControls() {
+    ui.extensionEnabled = document.getElementById("extensionEnabled");
+    ui.settingsCard = document.getElementById("settingsCard");
     ui.insertSpaces = document.getElementById("insertSpaces");
     ui.colorByPos = document.getElementById("colorByPos");
     ui.tooltipMode = document.getElementById("tooltipMode");
@@ -79,6 +81,7 @@
 
   async function loadSettings() {
     const settings = await extension.storage.getSettings();
+    showEnabled(settings.extensionEnabled);
     ui.insertSpaces.checked = settings.insertSpaces;
     ui.colorByPos.checked = settings.colorByPos;
     ui.tooltipMode.value = settings.tooltipMode === "hover" ? "hover" : "click";
@@ -87,6 +90,22 @@
     ui.highlightKnowledge.checked = settings.highlightKnowledge;
     ui.minTibetanFontSize.value = settings.minTibetanFontSize;
     await loadPauseState(settings);
+  }
+
+  // When the extension is off everywhere, the site pause and the reading
+  // settings have no effect, so they are dimmed.
+  function showEnabled(enabled) {
+    ui.extensionEnabled.checked = enabled;
+    ui.pauseSite.disabled = !enabled;
+    ui.pauseSiteRow.classList.toggle("is-disabled", !enabled);
+    ui.settingsCard.classList.toggle("is-disabled", !enabled);
+  }
+
+  // The content script listens for settings changes, so the page turns
+  // itself on or off.
+  async function toggleEnabled() {
+    showEnabled(ui.extensionEnabled.checked);
+    await extension.storage.setSettings({ extensionEnabled: ui.extensionEnabled.checked });
   }
 
   // The hostname of the active tab, or "" for pages the extension can't run
@@ -134,6 +153,7 @@
     ui.highlightKnowledge.addEventListener("change", saveSettingsAndRefresh);
     ui.minTibetanFontSize.addEventListener("change", saveSettingsAndRefresh);
     ui.pauseSite.addEventListener("change", togglePauseSite);
+    ui.extensionEnabled.addEventListener("change", toggleEnabled);
 
     ui.refreshPage.addEventListener("click", async () => {
       await sendPageMessage(extension.constants.messages.refreshAnnotations);

@@ -1,0 +1,27 @@
+/* Builds on ../dictionary/index.css (tokens, hero). */
+
+.about-panel {
+  margin-top: 18px;
+  padding: 22px 24px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: rgba(255, 251, 243, 0.92);
+}
+
+.about-panel h3 {
+  margin: 22px 0 6px;
+}
+
+.about-panel ul {
+  margin: 6px 0 0;
+  padding-left: 1.2rem;
+}
+
+.about-panel li {
+  margin-bottom: 8px;
+}
+
+.about-note {
+  color: rgba(40, 31, 23, 0.74);
+  font-size: 0.94rem;
+}

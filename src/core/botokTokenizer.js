@@ -89,10 +89,28 @@
     return /[\u0f0d\u0f0e\u0f0f\u0f10\u0f11\u0f14]/u.test(char);
   }
 
-  function splitGlosses(sense) {
+  // The 84000 glossary starts each sense with its kind: <person>, <place>,
+  // <text> or <term>. Readers see the kind as a short label after the gloss
+  // ("Karuṇā (name)"); <term> is the usual case and gets none. The search
+  // index leaves the label out (labels: false). NFC keeps letters such as ṇ
+  // whole, so fonts draw the dot under them.
+  const GLOSS_KIND_LABELS = { person: "name", place: "place", text: "text title", term: "" };
+
+  function tidyGloss(gloss, labels) {
+    const match = /^<([a-z]+)>\s*/.exec(gloss);
+    if (!match || !(match[1] in GLOSS_KIND_LABELS)) {
+      return gloss;
+    }
+    const text = gloss.slice(match[0].length).trim();
+    const label = GLOSS_KIND_LABELS[match[1]];
+    return labels && label && text ? `${text} (${label})` : text;
+  }
+
+  function splitGlosses(sense, { labels = true } = {}) {
     return (sense || "")
+      .normalize("NFC")
       .split(";")
-      .map((gloss) => gloss.trim())
+      .map((gloss) => tidyGloss(gloss.trim(), labels))
       .filter(Boolean);
   }
 
@@ -1170,7 +1188,7 @@
           }
 
           if (!entry.posOnly) {
-            splitGlosses(entry.sense).forEach((gloss) => {
+            splitGlosses(entry.sense, { labels: false }).forEach((gloss) => {
               glosses.push({ headword: entry.formKey, dictionaryId: entry.dictionaryId, text: gloss.toLowerCase() });
             });
           }

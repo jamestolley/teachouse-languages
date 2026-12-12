@@ -161,3 +161,17 @@ select {
   font-size: 0.92rem;
   line-height: 1.35;
 }
+
+/* The on/off switch comes first, with the site pause under it. */
+.power-row {
+  font-weight: 600;
+}
+
+.power-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+}
+
+.is-disabled {
+  opacity: 0.5;
+}

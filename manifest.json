@@ -7,7 +7,8 @@
   "default_locale": "en",
   "permissions": [
     "storage",
-    "activeTab"
+    "activeTab",
+    "alarms"
   ],
   "icons": {
     "16": "public/icons/icon16.png",
@@ -19,9 +20,16 @@
     "default_icon": "public/icons/icon48.png",
     "default_popup": "src/popup/index.html"
   },
-  "options_page": "src/options/index.html",
+  "chromium:options_page": "src/options/index.html",
+  "firefox:options_ui": {
+    "page": "src/options/index.html",
+    "open_in_tab": true
+  },
   "background": {
-    "service_worker": "src/background/service-worker.js",
+    "chromium:service_worker": "src/background/service-worker.js",
+    "firefox:scripts": [
+      "src/background/service-worker.js"
+    ],
     "type": "module"
   },
   "content_scripts": [
@@ -33,11 +41,16 @@
         "src/shared/constants.js",
         "src/shared/i18n.js",
         "src/shared/defaults.js",
+        "src/shared/pack-catalog.js",
         "src/shared/storage.js",
         "src/shared/tibetan.js",
+        "src/shared/cjk.js",
         "src/shared/particles.js",
         "src/languages/registry.js",
         "src/languages/bo.js",
+        "src/languages/zh.js",
+        "src/languages/ja.js",
+        "src/shared/speech.js",
         "src/shared/wordList.js",
         "src/shared/jsewts.js",
         "src/shared/ewts-converter.js",
@@ -57,6 +70,26 @@
         "default": "Alt+Shift+T"
       },
       "description": "__MSG_commandToggleAnnotations__"
+    }
+  },
+  "optional_host_permissions": [
+    "https://www.mdbg.net/*",
+    "*://ftp.edrdg.org/*",
+    "https://huggingface.co/*",
+    "https://*.hf.co/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "firefox:browser_specific_settings": {
+    "gecko": {
+      "id": "teahouse-languages@teahouselanguages.com",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
     }
   }
 }

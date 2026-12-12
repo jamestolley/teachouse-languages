@@ -4,7 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title data-i18n="settingsTitle">Teahouse Languages</title>
+    <link rel="stylesheet" href="../content/content.css" />
     <link rel="stylesheet" href="./index.css" />
+    <link rel="stylesheet" href="../shared/page-nav.css" />
   </head>
   <body>
     <main class="options-shell">
@@ -16,6 +18,33 @@
         </p>
       </header>
 
+      <section class="panel panel-power" id="powerPanel">
+        <label class="toggle-row toggle-row-main" for="extensionEnabled">
+          <span class="toggle-copy">
+            <strong data-i18n="extensionEnabled">Extension enabled</strong>
+            <small data-i18n="extensionEnabledHint">You can also turn it on or off by clicking the toolbar icon.</small>
+          </span>
+          <input id="extensionEnabled" type="checkbox" />
+        </label>
+      </section>
+
+      <section class="panel" id="languagesPanel">
+        <div class="panel-head">
+          <h2 data-i18n="languagesTitle">Languages</h2>
+          <p data-i18n="languagesHint">Choose the languages to read on web pages. Chinese and Japanese download their dictionary from its publisher when you turn them on.</p>
+        </div>
+
+        <div id="languageList" class="dictionary-list"></div>
+
+        <div class="settings-grid language-settings">
+          <label class="field" for="definitionLanguage">
+            <span data-i18n="definitionLanguage">Japanese definitions in</span>
+            <select id="definitionLanguage"></select>
+          </label>
+        </div>
+        <p class="status-line"><a href="#" data-about-link data-i18n="aboutLink">About and dictionary credits</a></p>
+      </section>
+
       <section class="panel">
         <div class="panel-head">
           <h2 data-i18n="readingExperience">Reading experience</h2>
@@ -23,11 +52,6 @@
         </div>
 
         <div class="settings-grid">
-          <label class="toggle-row" for="extensionEnabled">
-            <span data-i18n="extensionEnabled">Extension enabled</span>
-            <input id="extensionEnabled" type="checkbox" />
-          </label>
-
           <label class="toggle-row" for="insertSpaces">
             <span data-i18n="insertSpaces">Insert spaces between tokens</span>
             <input id="insertSpaces" type="checkbox" />
@@ -41,9 +65,9 @@
             </select>
           </label>
 
-          <label class="toggle-row" for="showWylie">
-            <span data-i18n="showWylie">Show Wylie</span>
-            <input id="showWylie" type="checkbox" />
+          <label class="field" for="tooltipFontSize">
+            <span data-i18n="tooltipFontSize">Text size in word pop-ups</span>
+            <input id="tooltipFontSize" type="number" min="12" max="28" value="16" />
           </label>
 
           <label class="toggle-row" for="linkClickPrompt">
@@ -56,15 +80,6 @@
             <input id="highlightKnowledge" type="checkbox" />
           </label>
 
-          <label class="toggle-row" for="showPhonetic">
-            <span data-i18n="showPhonetic">Show phonetic</span>
-            <input id="showPhonetic" type="checkbox" />
-          </label>
-
-          <label class="field" for="minTibetanFontSize">
-            <span data-i18n="minTibetanFontSize">Minimum Tibetan font size</span>
-            <input id="minTibetanFontSize" type="number" min="10" max="72" value="16" />
-          </label>
         </div>
       </section>
 
@@ -85,15 +100,59 @@
             <select id="posColorTheme">
               <option value="vivid" data-i18n="posThemeVivid">Vivid</option>
               <option value="soft" data-i18n="posThemeSoft">Soft</option>
-              <option value="underline" data-i18n="posThemeUnderline">Underline only</option>
+              <option value="earth" data-i18n="posThemeEarth">Earth</option>
+              <option value="ocean" data-i18n="posThemeOcean">Ocean</option>
+              <option value="contrast" data-i18n="posThemeContrast">High contrast</option>
+              <option value="colorblind" data-i18n="posThemeColorblind">Color-blind friendly</option>
             </select>
           </label>
+
+          <label class="toggle-row" for="posColorUnderline">
+            <span data-i18n="posColorUnderline">Underline words instead of shading them</span>
+            <input id="posColorUnderline" type="checkbox" />
+          </label>
+        </div>
+
+        <div id="colorPreview" class="color-preview" data-tibetan-extension-pos-theme="vivid" data-tibetan-extension-pos-style="background">
+          <p class="color-preview-label" data-i18n="colorPreview">Example</p>
+          <p class="color-preview-text" lang="bo" id="colorPreviewText"></p>
+          <p class="color-preview-gloss" data-i18n="colorPreviewGloss">Tashi bought a very good book.</p>
+          <ul class="color-legend" id="colorLegend"></ul>
         </div>
       </section>
 
-      <section class="panel">
+      <section class="panel" id="tibetanPanel">
         <div class="panel-head">
-          <h2 data-i18n="dictionaries">Dictionaries</h2>
+          <h2><span data-i18n="tibetanSettings">Tibetan</span> <span lang="bo">བོད་ཡིག</span></h2>
+          <p data-i18n="tibetanSettingsHint">These settings apply only to Tibetan.</p>
+        </div>
+
+        <div class="settings-grid">
+          <label class="toggle-row" for="showWylie">
+            <span data-i18n="showWylie">Show Wylie</span>
+            <input id="showWylie" type="checkbox" />
+          </label>
+
+          <label class="toggle-row" for="showPhonetic">
+            <span data-i18n="showPhonetic">Show phonetic</span>
+            <input id="showPhonetic" type="checkbox" />
+          </label>
+
+          <label class="field" for="minTibetanFontSize">
+            <span data-i18n="minTibetanFontSize">Minimum Tibetan font size</span>
+            <input id="minTibetanFontSize" type="number" min="10" max="72" value="16" />
+          </label>
+        </div>
+
+        <div class="panel-subhead">
+          <h3 data-i18n="voiceHeading">Tibetan voice</h3>
+          <p id="voiceHint"></p>
+        </div>
+
+        <div id="voiceList" class="dictionary-list"></div>
+
+        <div class="panel-subhead">
+          <h3 data-i18n="dictionaries">Dictionaries</h3>
           <p data-i18n="dictionariesHint">Enabled dictionaries drive tooltip results and the tokenizer lexicon.</p>
           <p data-i18n="definitionsInEnglish">Definitions are currently available in English only.</p>
         </div>
@@ -110,33 +169,14 @@
         <ul id="pausedSitesList" class="paused-sites"></ul>
       </section>
 
-      <section class="panel panel-note">
+      <section class="panel" id="featuresPanel">
         <div class="panel-head">
-          <h2 data-i18n="dictionarySources">Dictionary sources</h2>
-          <p data-i18n="dictionarySourcesNote">Bundled data remains under its original license. See the included NOTICE file for full attribution.</p>
+          <h2 data-i18n="featuresHeading">What each page is for</h2>
         </div>
-
-        <ul class="source-list">
-          <li>
-            <strong>Botok wordlists</strong>
-            <span>Esukhia / OpenPecha — <a href="https://github.com/Esukhia/botok-data" target="_blank" rel="noopener">CC-BY 4.0</a></span>
-          </li>
-          <li>
-            <strong>84000 glossary</strong>
-            <span>84000: Translating the Words of the Buddha — <a href="https://read.84000.co/glossary/downloads.html" target="_blank" rel="noopener">CC BY 4.0</a></span>
-          </li>
-          <li>
-            <strong>Hopkins dictionary</strong>
-            <span>Jeffrey Hopkins / Dharma Drum Buddhist College — <a href="https://glossaries.dila.edu.tw/data/hopkins.dila.pdf" target="_blank" rel="noopener">CC BY-SA 3.0</a></span>
-          </li>
-          <li>
-            <strong>ACTib POS lexicon</strong>
-            <span>Annotated Corpus of Classical Tibetan / Esukhia bo-pos — <a href="https://doi.org/10.5281/zenodo.822537" target="_blank" rel="noopener">CC BY 4.0</a></span>
-          </li>
-          <li>
-            <strong>SOAS POS lexicon</strong>
-            <span>SOAS POS-tagged corpus of Classical Tibetan / Esukhia bo-pos — <a href="https://doi.org/10.5281/zenodo.574878" target="_blank" rel="noopener">CC BY 4.0</a></span>
-          </li>
+        <ul class="feature-list">
+          <li data-i18n="featureDictionary">Look up a word: search the dictionaries in Tibetan script, Wylie or English.</li>
+          <li data-i18n="featureReader">Paste text to translate: paste text or open a text file, then click a word to see what it means.</li>
+          <li data-i18n="featureWords">Saved words: the words you starred, with flashcard review spaced over days and weeks.</li>
         </ul>
       </section>
 
@@ -146,10 +186,11 @@
           <p data-i18n="helpIntro">Questions, ideas or something not working? We read every message.</p>
         </div>
         <ul class="help-links">
-          <li><a href="https://tibetan.teahouselanguages.com/support.html" target="_blank" rel="noopener" data-i18n="helpLink">Help &amp; FAQ</a></li>
-          <li><a href="https://tibetan.teahouselanguages.com/support.html#bug" target="_blank" rel="noopener" data-i18n="reportBug">Report a bug</a></li>
-          <li><a href="https://tibetan.teahouselanguages.com/support.html#definition" target="_blank" rel="noopener" data-i18n="suggestDefinition">Suggest a definition</a></li>
-          <li><a href="https://tibetan.teahouselanguages.com/privacy.html" target="_blank" rel="noopener" data-i18n="privacyPolicy">Privacy policy</a></li>
+          <li><a href="#" data-about-link data-i18n="aboutLink">About and dictionary credits</a></li>
+          <li><a href="https://teahouselanguages.com/tibetan/support.html" target="_blank" rel="noopener" data-i18n="helpLink">Help &amp; FAQ</a></li>
+          <li><a href="https://teahouselanguages.com/tibetan/support.html#bug" target="_blank" rel="noopener" data-i18n="reportBug">Report a bug</a></li>
+          <li><a href="https://teahouselanguages.com/tibetan/support.html#definition" target="_blank" rel="noopener" data-i18n="suggestDefinition">Suggest a definition</a></li>
+          <li><a href="https://teahouselanguages.com/tibetan/privacy.html" target="_blank" rel="noopener" data-i18n="privacyPolicy">Privacy policy</a></li>
           <li><a href="mailto:support@teahouselanguages.com">support@teahouselanguages.com</a></li>
         </ul>
         <p class="status-line"><span data-i18n="versionLabel">Version</span> <span id="extensionVersion"></span></p>
@@ -159,8 +200,11 @@
     <script src="../shared/constants.js"></script>
     <script src="../shared/i18n.js"></script>
     <script src="../shared/defaults.js"></script>
+    <script src="../shared/pack-catalog.js"></script>
     <script src="../shared/storage.js"></script>
+    <script src="../shared/speech.js"></script>
     <script src="../core/botokPackManifest.js"></script>
+    <script src="../shared/page-nav.js"></script>
     <script src="./index.js"></script>
   </body>
 </html>

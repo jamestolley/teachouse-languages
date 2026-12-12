@@ -120,7 +120,7 @@
     "description": "Status line default"
   },
   "settingsSaved": {
-    "message": "Збережено в синхронізованому сховищі Chrome.",
+    "message": "Збережено в синхронізованому сховищі браузера.",
     "description": "Status line after save"
   },
   "loadingDictionaries": {
@@ -288,11 +288,11 @@
     "description": "Browser tab title of the dictionary page"
   },
   "dictionaryHeading": {
-    "message": "Словник",
+    "message": "Знайти слово",
     "description": "Main heading of the dictionary page"
   },
   "dictionaryIntro": {
-    "message": "Знайдіть слово тибетським письмом, у транслітерації Wylie або англійською.",
+    "message": "Введіть слово тибетським письмом, транслітерацією Вайлі або англійською, щоб побачити його значення. Позначте зірочкою, щоб зберегти в «Збережені слова».",
     "description": "Short explanation under the dictionary heading"
   },
   "dictionarySearchLabel": {
@@ -328,15 +328,15 @@
     "description": "Tooltip on a headword button that searches for that word"
   },
   "saveWord": {
-    "message": "Зберегти до моїх слів",
+    "message": "Зберегти в «Збережені слова»",
     "description": "Label of the star button that saves a word to the user's word list"
   },
   "savedWord": {
-    "message": "Збережено в моїх словах — натисніть, щоб видалити",
+    "message": "У «Збережених словах» — натисніть, щоб прибрати",
     "description": "Label of the filled star button on a word that is already saved"
   },
   "myWordsButton": {
-    "message": "Мої слова",
+    "message": "Збережені слова",
     "description": "Button/link that opens the saved word list"
   },
   "wordsDueBadgeTitle": {
@@ -344,19 +344,19 @@
     "description": "Tooltip on the popup badge showing how many saved words are due for review"
   },
   "wordsPageTitle": {
-    "message": "Мої слова — Teahouse Languages",
+    "message": "Збережені слова — Teahouse Languages",
     "description": "Browser tab title of the saved word list page"
   },
   "wordsHeading": {
-    "message": "Мої слова",
+    "message": "Збережені слова",
     "description": "Main heading of the saved word list page"
   },
   "wordsIntro": {
-    "message": "Слова, позначені зірочкою під час читання або в словнику.",
+    "message": "Слова, позначені зірочкою під час читання або в словнику. Повторюйте їх тут із картками, що повертаються незадовго до того, як слово може забутися.",
     "description": "Short explanation under the word list heading"
   },
   "wordsFilterLabel": {
-    "message": "Фільтр моїх слів",
+    "message": "Фільтр збережених слів",
     "description": "Label and placeholder of the box that filters saved words"
   },
   "wordsSort": {
@@ -468,7 +468,7 @@
     "description": "Note shown during a practice round"
   },
   "reviewBack": {
-    "message": "Назад до моїх слів",
+    "message": "Назад до збережених слів",
     "description": "Button that returns from the finished review to the word list"
   },
   "stageAll": {
@@ -696,7 +696,7 @@
     "description": "Welcome page: heading for pinning the extension"
   },
   "welcomePinText": {
-    "message": "Натисніть значок пазла на панелі Chrome, а потім шпильку поруч із Teahouse Languages. У його меню є словник, ваші слова та швидкі налаштування.",
+    "message": "Натисніть значок пазла на панелі браузера, а потім закріпіть Teahouse Languages на панелі. У його меню є словник, ваші слова та швидкі налаштування.",
     "description": "Welcome page: how to pin the extension to the toolbar"
   },
   "welcomeNextHeading": {
@@ -720,15 +720,15 @@
     "description": "Definition box: label before a note on an ending joined to the word (like འི)"
   },
   "readerButton": {
-    "message": "Читанка",
+    "message": "Вставити текст для перекладу",
     "description": "Popup and welcome page: button that opens the reader"
   },
   "readerTitle": {
-    "message": "Читанка",
+    "message": "Вставити текст для перекладу",
     "description": "Reader page: title"
   },
   "readerIntro": {
-    "message": "Вставте тибетський текст або відкрийте текстовий файл, щоб читати його з визначеннями.",
+    "message": "Вставте текст тибетською, китайською чи японською або відкрийте текстовий файл і натисніть на слово, щоб побачити його значення.",
     "description": "Reader page: intro"
   },
   "readerPasteLabel": {
@@ -748,11 +748,164 @@
     "description": "Reader page: button that clears the text"
   },
   "readerPdfHint": {
-    "message": "Читаєте PDF? Відкрийте його в Chrome, виділіть усе (Ctrl+A або Cmd+A), скопіюйте й вставте сюди. Деякі PDF зберігають тибетську у власних кодах шрифту й копіюються неправильними літерами; такі тут поки не прочитати.",
+    "message": "Читаєте PDF? Відкрийте його у браузері, виділіть усе (Ctrl+A або Cmd+A), скопіюйте й вставте сюди. Деякі PDF зберігають тибетську у власних кодах шрифту й копіюються неправильними літерами; такі тут поки не прочитати.",
     "description": "Reader page: how to read a PDF"
   },
   "readerTooLong": {
     "message": "Показано лише перший мільйон символів.",
     "description": "Reader page: shown when the text was cut short"
+  },
+  "languagesTitle": {
+    "message": "Мови"
+  },
+  "languagesHint": {
+    "message": "Виберіть мови для читання на вебсторінках. Для китайської та японської словник завантажується від видавця під час увімкнення."
+  },
+  "definitionLanguage": {
+    "message": "Японські визначення мовою"
+  },
+  "aboutLink": {
+    "message": "Про розширення та джерела словників"
+  },
+  "languageIncluded": {
+    "message": "Вбудований, працює офлайн"
+  },
+  "languageNotDownloaded": {
+    "message": "Не завантажено (близько {size} МБ)",
+    "description": "{size} is replaced with a number of megabytes"
+  },
+  "languageDownloading": {
+    "message": "Завантаження… {percent}%",
+    "description": "{percent} is replaced with a number"
+  },
+  "languageSaving": {
+    "message": "Збереження словника…"
+  },
+  "languageReady": {
+    "message": "Статей: {count}, словник від {date}",
+    "description": "{count} is a number of entries, {date} the dictionary's release date"
+  },
+  "languageReadyNoDate": {
+    "message": "Статей: {count}",
+    "description": "{count} is a number of entries"
+  },
+  "languageError": {
+    "message": "Завантаження не завершилося. Спробуйте ще раз."
+  },
+  "languagePermission": {
+    "message": "Дозвольте доступ до {site}, щоб завантажити словник.",
+    "description": "{site} is a web address such as www.mdbg.net"
+  },
+  "languageDownload": {
+    "message": "Завантажити"
+  },
+  "languageUpdate": {
+    "message": "Оновити зараз"
+  },
+  "languageRemove": {
+    "message": "Видалити"
+  },
+  "languageTurnOn": {
+    "message": "Читати {language} на вебсторінках",
+    "description": "{language} is a language name; label for the on/off switch"
+  },
+  "aboutTitle": {
+    "message": "Про Teahouse Languages"
+  },
+  "aboutIntro": {
+    "message": "Teahouse Languages допомагає читати інші мови на будь-якій вебсторінці. Це відкрите ПЗ за ліцензією MIT."
+  },
+  "aboutDictionaries": {
+    "message": "Словники та подяки"
+  },
+  "aboutDictionariesIntro": {
+    "message": "Teahouse Languages не існувало б без цих словників і людей, які їх створюють."
+  },
+  "aboutIncluded": {
+    "message": "Входить до розширення."
+  },
+  "aboutDownloaded": {
+    "message": "Завантажується від видавця під час увімкнення мови й оновлюється приблизно раз на місяць."
+  },
+  "aboutProjectPage": {
+    "message": "Сторінка проєкту"
+  },
+  "aboutLicenseNotice": {
+    "message": "Ліцензія"
+  },
+  "extensionEnabledHint": {
+    "message": "Вмикати й вимикати розширення можна також значком на панелі інструментів."
+  },
+  "posThemeEarth": {
+    "message": "Земля"
+  },
+  "posThemeOcean": {
+    "message": "Океан"
+  },
+  "posThemeContrast": {
+    "message": "Високий контраст"
+  },
+  "posThemeColorblind": {
+    "message": "Для дальтоніків"
+  },
+  "posColorUnderline": {
+    "message": "Підкреслювати слова замість заливки"
+  },
+  "colorPreview": {
+    "message": "Приклад"
+  },
+  "colorPreviewGloss": {
+    "message": "Таші купив дуже гарну книжку.",
+    "description": "Translation of the sample Tibetan sentence shown in the color preview"
+  },
+  "tibetanSettings": {
+    "message": "Тибетська",
+    "description": "Heading for the settings that apply only to Tibetan; the language name"
+  },
+  "tibetanSettingsHint": {
+    "message": "Ці налаштування стосуються лише тибетської."
+  },
+  "speakWord": {
+    "message": "Прослухати"
+  },
+  "featuresHeading": {
+    "message": "Для чого кожна сторінка"
+  },
+  "featureDictionary": {
+    "message": "Знайти слово: пошук у словниках тибетським письмом, Вайлі або англійською."
+  },
+  "featureReader": {
+    "message": "Вставити текст для перекладу: вставте текст або відкрийте файл і натисніть на слово, щоб побачити значення."
+  },
+  "featureWords": {
+    "message": "Збережені слова: позначені слова й повторення за картками, розподілене на дні й тижні."
+  },
+  "navAbout": {
+    "message": "Про розширення"
+  },
+  "navMenuLabel": {
+    "message": "Сторінки Teahouse Languages"
+  },
+  "tooltipFontSize": {
+    "message": "Розмір тексту у спливних вікнах слів",
+    "description": "Number of pixels for the text in the pop-up that shows a word's definition"
+  },
+  "voiceHeading": {
+    "message": "Тибетський голос"
+  },
+  "voiceHint": {
+    "message": "Читає тибетські слова вголос за кнопкою динаміка у вікні визначення. Це безкоштовне завантаження приблизно {size} МБ, і голос працює на вашому комп'ютері, тож те, що ви читаєте, нікуди не надсилається."
+  },
+  "voiceSaving": {
+    "message": "Збереження голосу…"
+  },
+  "voiceReady": {
+    "message": "Готово, працює без інтернету"
+  },
+  "voicePermission": {
+    "message": "Дозвольте доступ до {site}, щоб завантажити голос."
+  },
+  "aboutVoice": {
+    "message": "Тибетський голос, завантажується лише якщо ввімкнути його в налаштуваннях:"
   }
 }

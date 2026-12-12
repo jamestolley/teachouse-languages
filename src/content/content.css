@@ -32,69 +32,147 @@
   opacity: 0.84;
 }
 
-/* POS coloring — "vivid" theme (default) */
-.tibetan-extension-word.tibetan-extension-word--PROPN { background-color: rgba(245, 158, 11, 0.55); }
-.tibetan-extension-word.tibetan-extension-word--NOUN  { background-color: rgba(59, 130, 246, 0.45); }
-.tibetan-extension-word.tibetan-extension-word--VERB  { background-color: rgba(34, 197, 94, 0.45); }
-.tibetan-extension-word.tibetan-extension-word--ADJ   { background-color: rgba(249, 115, 22, 0.45); }
-.tibetan-extension-word.tibetan-extension-word--ADV   { background-color: rgba(168, 85, 247, 0.40); }
-.tibetan-extension-word.tibetan-extension-word--PRON  { background-color: rgba(234, 179, 8, 0.55); }
-.tibetan-extension-word.tibetan-extension-word--DET   { background-color: rgba(6, 182, 212, 0.45); }
-.tibetan-extension-word.tibetan-extension-word--ADP   { background-color: rgba(236, 72, 153, 0.40); }
-.tibetan-extension-word.tibetan-extension-word--PART  { background-color: rgba(132, 204, 22, 0.50); }
-.tibetan-extension-word.tibetan-extension-word--NUM   { background-color: rgba(20, 184, 166, 0.50); }
-.tibetan-extension-word.tibetan-extension-word--CONJ  { background-color: rgba(239, 68, 68, 0.40); }
-.tibetan-extension-word.tibetan-extension-word--INTJ  { background-color: rgba(99, 102, 241, 0.40); }
-.tibetan-extension-word.tibetan-extension-word--PUNCT { background-color: rgba(107, 114, 128, 0.35); }
-.tibetan-extension-word.tibetan-extension-word--AUX   { background-color: rgba(139, 92, 246, 0.45); }
-.tibetan-extension-word.tibetan-extension-word--SCONJ { background-color: rgba(244, 63, 94, 0.40); }
+/* Part-of-speech colors. Each theme sets --teahouse-pos (an "r g b" color)
+   per part of speech; data-tibetan-extension-pos-style decides whether it
+   fills the word's background (default) or draws an underline. Themes and
+   styles are set on <html> by the content script, or on any wrapper (the
+   Options preview). */
+
+/* "vivid" theme (default) */
+.tibetan-extension-word.tibetan-extension-word--PROPN { --teahouse-pos: 245 158 11; }
+.tibetan-extension-word.tibetan-extension-word--NOUN { --teahouse-pos: 59 130 246; }
+.tibetan-extension-word.tibetan-extension-word--VERB { --teahouse-pos: 34 197 94; }
+.tibetan-extension-word.tibetan-extension-word--ADJ { --teahouse-pos: 249 115 22; }
+.tibetan-extension-word.tibetan-extension-word--ADV { --teahouse-pos: 168 85 247; }
+.tibetan-extension-word.tibetan-extension-word--PRON { --teahouse-pos: 234 179 8; }
+.tibetan-extension-word.tibetan-extension-word--DET { --teahouse-pos: 6 182 212; }
+.tibetan-extension-word.tibetan-extension-word--ADP { --teahouse-pos: 236 72 153; }
+.tibetan-extension-word.tibetan-extension-word--PART { --teahouse-pos: 132 204 22; }
+.tibetan-extension-word.tibetan-extension-word--NUM { --teahouse-pos: 20 184 166; }
+.tibetan-extension-word.tibetan-extension-word--CONJ { --teahouse-pos: 239 68 68; }
+.tibetan-extension-word.tibetan-extension-word--INTJ { --teahouse-pos: 99 102 241; }
+.tibetan-extension-word.tibetan-extension-word--PUNCT { --teahouse-pos: 107 114 128; }
+.tibetan-extension-word.tibetan-extension-word--AUX { --teahouse-pos: 139 92 246; }
+.tibetan-extension-word.tibetan-extension-word--SCONJ { --teahouse-pos: 244 63 94; }
 .tibetan-extension-word.tibetan-extension-word--OTHER,
-.tibetan-extension-word.tibetan-extension-word--X     { background-color: rgba(148, 163, 184, 0.35); }
-.tibetan-extension-word.tibetan-extension-word--UNKNOWN { background-color: rgba(148, 163, 184, 0.18); }
+.tibetan-extension-word.tibetan-extension-word--X { --teahouse-pos: 148 163 184; }
+.tibetan-extension-word.tibetan-extension-word--UNKNOWN { --teahouse-pos: 148 163 184; }
 
-/* "soft" theme — original pastel palette */
-[data-tibetan-extension-pos-theme="soft"] .tibetan-extension-word.tibetan-extension-word--PROPN { background-color: rgba(255, 223, 186, 0.5); }
-[data-tibetan-extension-pos-theme="soft"] .tibetan-extension-word.tibetan-extension-word--NOUN  { background-color: rgba(186, 255, 223, 0.5); }
-[data-tibetan-extension-pos-theme="soft"] .tibetan-extension-word.tibetan-extension-word--VERB  { background-color: rgba(186, 223, 255, 0.5); }
-[data-tibetan-extension-pos-theme="soft"] .tibetan-extension-word.tibetan-extension-word--ADJ   { background-color: rgba(223, 186, 255, 0.5); }
-[data-tibetan-extension-pos-theme="soft"] .tibetan-extension-word.tibetan-extension-word--ADV   { background-color: rgba(255, 186, 223, 0.5); }
-[data-tibetan-extension-pos-theme="soft"] .tibetan-extension-word.tibetan-extension-word--PRON  { background-color: rgba(255, 255, 186, 0.5); }
-[data-tibetan-extension-pos-theme="soft"] .tibetan-extension-word.tibetan-extension-word--DET   { background-color: rgba(186, 255, 255, 0.5); }
-[data-tibetan-extension-pos-theme="soft"] .tibetan-extension-word.tibetan-extension-word--ADP   { background-color: rgba(255, 186, 255, 0.5); }
-[data-tibetan-extension-pos-theme="soft"] .tibetan-extension-word.tibetan-extension-word--PART  { background-color: rgba(223, 255, 186, 0.5); }
-[data-tibetan-extension-pos-theme="soft"] .tibetan-extension-word.tibetan-extension-word--NUM   { background-color: rgba(186, 223, 255, 0.5); }
-[data-tibetan-extension-pos-theme="soft"] .tibetan-extension-word.tibetan-extension-word--CONJ  { background-color: rgba(255, 223, 223, 0.5); }
-[data-tibetan-extension-pos-theme="soft"] .tibetan-extension-word.tibetan-extension-word--INTJ  { background-color: rgba(223, 255, 223, 0.5); }
-[data-tibetan-extension-pos-theme="soft"] .tibetan-extension-word.tibetan-extension-word--PUNCT { background-color: rgba(223, 223, 255, 0.5); }
-[data-tibetan-extension-pos-theme="soft"] .tibetan-extension-word.tibetan-extension-word--AUX   { background-color: rgba(230, 214, 255, 0.5); }
-[data-tibetan-extension-pos-theme="soft"] .tibetan-extension-word.tibetan-extension-word--SCONJ { background-color: rgba(255, 214, 223, 0.5); }
+/* "soft" theme */
+[data-tibetan-extension-pos-theme="soft"] { --teahouse-pos-alpha: 0.5; }
+[data-tibetan-extension-pos-theme="soft"] .tibetan-extension-word.tibetan-extension-word--PROPN { --teahouse-pos: 251 191 140; }
+[data-tibetan-extension-pos-theme="soft"] .tibetan-extension-word.tibetan-extension-word--NOUN { --teahouse-pos: 134 239 172; }
+[data-tibetan-extension-pos-theme="soft"] .tibetan-extension-word.tibetan-extension-word--VERB { --teahouse-pos: 147 197 253; }
+[data-tibetan-extension-pos-theme="soft"] .tibetan-extension-word.tibetan-extension-word--ADJ { --teahouse-pos: 196 181 253; }
+[data-tibetan-extension-pos-theme="soft"] .tibetan-extension-word.tibetan-extension-word--ADV { --teahouse-pos: 249 168 212; }
+[data-tibetan-extension-pos-theme="soft"] .tibetan-extension-word.tibetan-extension-word--PRON { --teahouse-pos: 253 230 138; }
+[data-tibetan-extension-pos-theme="soft"] .tibetan-extension-word.tibetan-extension-word--DET { --teahouse-pos: 103 232 249; }
+[data-tibetan-extension-pos-theme="soft"] .tibetan-extension-word.tibetan-extension-word--ADP { --teahouse-pos: 240 171 252; }
+[data-tibetan-extension-pos-theme="soft"] .tibetan-extension-word.tibetan-extension-word--PART { --teahouse-pos: 190 242 100; }
+[data-tibetan-extension-pos-theme="soft"] .tibetan-extension-word.tibetan-extension-word--NUM { --teahouse-pos: 153 246 228; }
+[data-tibetan-extension-pos-theme="soft"] .tibetan-extension-word.tibetan-extension-word--CONJ { --teahouse-pos: 254 202 202; }
+[data-tibetan-extension-pos-theme="soft"] .tibetan-extension-word.tibetan-extension-word--INTJ { --teahouse-pos: 187 247 208; }
+[data-tibetan-extension-pos-theme="soft"] .tibetan-extension-word.tibetan-extension-word--PUNCT { --teahouse-pos: 199 210 254; }
+[data-tibetan-extension-pos-theme="soft"] .tibetan-extension-word.tibetan-extension-word--AUX { --teahouse-pos: 221 214 254; }
+[data-tibetan-extension-pos-theme="soft"] .tibetan-extension-word.tibetan-extension-word--SCONJ { --teahouse-pos: 254 205 211; }
 [data-tibetan-extension-pos-theme="soft"] .tibetan-extension-word.tibetan-extension-word--OTHER,
-[data-tibetan-extension-pos-theme="soft"] .tibetan-extension-word.tibetan-extension-word--X     { background-color: rgba(230, 230, 230, 0.5); }
-[data-tibetan-extension-pos-theme="soft"] .tibetan-extension-word.tibetan-extension-word--UNKNOWN { background-color: rgba(230, 230, 230, 0.3); }
+[data-tibetan-extension-pos-theme="soft"] .tibetan-extension-word.tibetan-extension-word--X { --teahouse-pos: 212 212 216; }
+[data-tibetan-extension-pos-theme="soft"] .tibetan-extension-word.tibetan-extension-word--UNKNOWN { --teahouse-pos: 212 212 216; }
 
-/* "underline" theme — colored underline instead of background */
-[data-tibetan-extension-pos-theme="underline"] .tibetan-extension-word[class*="tibetan-extension-word--"] {
-  background-color: transparent;
-  border-bottom: 3px solid currentColor;
+/* "earth" theme */
+[data-tibetan-extension-pos-theme="earth"] { --teahouse-pos-alpha: 0.4; }
+[data-tibetan-extension-pos-theme="earth"] .tibetan-extension-word.tibetan-extension-word--PROPN { --teahouse-pos: 217 119 6; }
+[data-tibetan-extension-pos-theme="earth"] .tibetan-extension-word.tibetan-extension-word--NOUN { --teahouse-pos: 161 98 7; }
+[data-tibetan-extension-pos-theme="earth"] .tibetan-extension-word.tibetan-extension-word--VERB { --teahouse-pos: 77 124 15; }
+[data-tibetan-extension-pos-theme="earth"] .tibetan-extension-word.tibetan-extension-word--ADJ { --teahouse-pos: 194 65 12; }
+[data-tibetan-extension-pos-theme="earth"] .tibetan-extension-word.tibetan-extension-word--ADV { --teahouse-pos: 131 72 120; }
+[data-tibetan-extension-pos-theme="earth"] .tibetan-extension-word.tibetan-extension-word--PRON { --teahouse-pos: 202 138 4; }
+[data-tibetan-extension-pos-theme="earth"] .tibetan-extension-word.tibetan-extension-word--DET { --teahouse-pos: 21 94 117; }
+[data-tibetan-extension-pos-theme="earth"] .tibetan-extension-word.tibetan-extension-word--ADP { --teahouse-pos: 157 23 77; }
+[data-tibetan-extension-pos-theme="earth"] .tibetan-extension-word.tibetan-extension-word--PART { --teahouse-pos: 101 163 13; }
+[data-tibetan-extension-pos-theme="earth"] .tibetan-extension-word.tibetan-extension-word--NUM { --teahouse-pos: 15 118 110; }
+[data-tibetan-extension-pos-theme="earth"] .tibetan-extension-word.tibetan-extension-word--CONJ { --teahouse-pos: 185 28 28; }
+[data-tibetan-extension-pos-theme="earth"] .tibetan-extension-word.tibetan-extension-word--INTJ { --teahouse-pos: 67 56 202; }
+[data-tibetan-extension-pos-theme="earth"] .tibetan-extension-word.tibetan-extension-word--PUNCT { --teahouse-pos: 87 83 78; }
+[data-tibetan-extension-pos-theme="earth"] .tibetan-extension-word.tibetan-extension-word--AUX { --teahouse-pos: 120 53 15; }
+[data-tibetan-extension-pos-theme="earth"] .tibetan-extension-word.tibetan-extension-word--SCONJ { --teahouse-pos: 190 18 60; }
+[data-tibetan-extension-pos-theme="earth"] .tibetan-extension-word.tibetan-extension-word--OTHER,
+[data-tibetan-extension-pos-theme="earth"] .tibetan-extension-word.tibetan-extension-word--X { --teahouse-pos: 120 113 108; }
+[data-tibetan-extension-pos-theme="earth"] .tibetan-extension-word.tibetan-extension-word--UNKNOWN { --teahouse-pos: 120 113 108; }
+
+/* "ocean" theme */
+[data-tibetan-extension-pos-theme="ocean"] { --teahouse-pos-alpha: 0.4; }
+[data-tibetan-extension-pos-theme="ocean"] .tibetan-extension-word.tibetan-extension-word--PROPN { --teahouse-pos: 14 165 233; }
+[data-tibetan-extension-pos-theme="ocean"] .tibetan-extension-word.tibetan-extension-word--NOUN { --teahouse-pos: 37 99 235; }
+[data-tibetan-extension-pos-theme="ocean"] .tibetan-extension-word.tibetan-extension-word--VERB { --teahouse-pos: 13 148 136; }
+[data-tibetan-extension-pos-theme="ocean"] .tibetan-extension-word.tibetan-extension-word--ADJ { --teahouse-pos: 6 182 212; }
+[data-tibetan-extension-pos-theme="ocean"] .tibetan-extension-word.tibetan-extension-word--ADV { --teahouse-pos: 124 58 237; }
+[data-tibetan-extension-pos-theme="ocean"] .tibetan-extension-word.tibetan-extension-word--PRON { --teahouse-pos: 56 189 248; }
+[data-tibetan-extension-pos-theme="ocean"] .tibetan-extension-word.tibetan-extension-word--DET { --teahouse-pos: 45 212 191; }
+[data-tibetan-extension-pos-theme="ocean"] .tibetan-extension-word.tibetan-extension-word--ADP { --teahouse-pos: 192 38 211; }
+[data-tibetan-extension-pos-theme="ocean"] .tibetan-extension-word.tibetan-extension-word--PART { --teahouse-pos: 132 204 22; }
+[data-tibetan-extension-pos-theme="ocean"] .tibetan-extension-word.tibetan-extension-word--NUM { --teahouse-pos: 20 184 166; }
+[data-tibetan-extension-pos-theme="ocean"] .tibetan-extension-word.tibetan-extension-word--CONJ { --teahouse-pos: 79 70 229; }
+[data-tibetan-extension-pos-theme="ocean"] .tibetan-extension-word.tibetan-extension-word--INTJ { --teahouse-pos: 168 85 247; }
+[data-tibetan-extension-pos-theme="ocean"] .tibetan-extension-word.tibetan-extension-word--PUNCT { --teahouse-pos: 100 116 139; }
+[data-tibetan-extension-pos-theme="ocean"] .tibetan-extension-word.tibetan-extension-word--AUX { --teahouse-pos: 99 102 241; }
+[data-tibetan-extension-pos-theme="ocean"] .tibetan-extension-word.tibetan-extension-word--SCONJ { --teahouse-pos: 219 39 119; }
+[data-tibetan-extension-pos-theme="ocean"] .tibetan-extension-word.tibetan-extension-word--OTHER,
+[data-tibetan-extension-pos-theme="ocean"] .tibetan-extension-word.tibetan-extension-word--X { --teahouse-pos: 148 163 184; }
+[data-tibetan-extension-pos-theme="ocean"] .tibetan-extension-word.tibetan-extension-word--UNKNOWN { --teahouse-pos: 148 163 184; }
+
+/* "contrast" theme */
+[data-tibetan-extension-pos-theme="contrast"] { --teahouse-pos-alpha: 0.6; }
+[data-tibetan-extension-pos-theme="contrast"] .tibetan-extension-word.tibetan-extension-word--PROPN { --teahouse-pos: 255 140 0; }
+[data-tibetan-extension-pos-theme="contrast"] .tibetan-extension-word.tibetan-extension-word--NOUN { --teahouse-pos: 0 90 255; }
+[data-tibetan-extension-pos-theme="contrast"] .tibetan-extension-word.tibetan-extension-word--VERB { --teahouse-pos: 0 170 0; }
+[data-tibetan-extension-pos-theme="contrast"] .tibetan-extension-word.tibetan-extension-word--ADJ { --teahouse-pos: 255 60 0; }
+[data-tibetan-extension-pos-theme="contrast"] .tibetan-extension-word.tibetan-extension-word--ADV { --teahouse-pos: 170 0 255; }
+[data-tibetan-extension-pos-theme="contrast"] .tibetan-extension-word.tibetan-extension-word--PRON { --teahouse-pos: 255 200 0; }
+[data-tibetan-extension-pos-theme="contrast"] .tibetan-extension-word.tibetan-extension-word--DET { --teahouse-pos: 0 200 220; }
+[data-tibetan-extension-pos-theme="contrast"] .tibetan-extension-word.tibetan-extension-word--ADP { --teahouse-pos: 255 0 150; }
+[data-tibetan-extension-pos-theme="contrast"] .tibetan-extension-word.tibetan-extension-word--PART { --teahouse-pos: 120 200 0; }
+[data-tibetan-extension-pos-theme="contrast"] .tibetan-extension-word.tibetan-extension-word--NUM { --teahouse-pos: 0 150 130; }
+[data-tibetan-extension-pos-theme="contrast"] .tibetan-extension-word.tibetan-extension-word--CONJ { --teahouse-pos: 220 0 0; }
+[data-tibetan-extension-pos-theme="contrast"] .tibetan-extension-word.tibetan-extension-word--INTJ { --teahouse-pos: 60 60 220; }
+[data-tibetan-extension-pos-theme="contrast"] .tibetan-extension-word.tibetan-extension-word--PUNCT { --teahouse-pos: 90 90 90; }
+[data-tibetan-extension-pos-theme="contrast"] .tibetan-extension-word.tibetan-extension-word--AUX { --teahouse-pos: 130 60 220; }
+[data-tibetan-extension-pos-theme="contrast"] .tibetan-extension-word.tibetan-extension-word--SCONJ { --teahouse-pos: 200 0 80; }
+[data-tibetan-extension-pos-theme="contrast"] .tibetan-extension-word.tibetan-extension-word--OTHER,
+[data-tibetan-extension-pos-theme="contrast"] .tibetan-extension-word.tibetan-extension-word--X { --teahouse-pos: 140 140 140; }
+[data-tibetan-extension-pos-theme="contrast"] .tibetan-extension-word.tibetan-extension-word--UNKNOWN { --teahouse-pos: 140 140 140; }
+
+/* "colorblind" theme */
+[data-tibetan-extension-pos-theme="colorblind"] { --teahouse-pos-alpha: 0.45; }
+[data-tibetan-extension-pos-theme="colorblind"] .tibetan-extension-word.tibetan-extension-word--PROPN { --teahouse-pos: 230 159 0; }
+[data-tibetan-extension-pos-theme="colorblind"] .tibetan-extension-word.tibetan-extension-word--NOUN { --teahouse-pos: 0 114 178; }
+[data-tibetan-extension-pos-theme="colorblind"] .tibetan-extension-word.tibetan-extension-word--VERB { --teahouse-pos: 0 158 115; }
+[data-tibetan-extension-pos-theme="colorblind"] .tibetan-extension-word.tibetan-extension-word--ADJ { --teahouse-pos: 213 94 0; }
+[data-tibetan-extension-pos-theme="colorblind"] .tibetan-extension-word.tibetan-extension-word--ADV { --teahouse-pos: 204 121 167; }
+[data-tibetan-extension-pos-theme="colorblind"] .tibetan-extension-word.tibetan-extension-word--PRON { --teahouse-pos: 240 228 66; }
+[data-tibetan-extension-pos-theme="colorblind"] .tibetan-extension-word.tibetan-extension-word--DET { --teahouse-pos: 86 180 233; }
+[data-tibetan-extension-pos-theme="colorblind"] .tibetan-extension-word.tibetan-extension-word--ADP { --teahouse-pos: 86 180 233; }
+[data-tibetan-extension-pos-theme="colorblind"] .tibetan-extension-word.tibetan-extension-word--PART { --teahouse-pos: 86 180 233; }
+[data-tibetan-extension-pos-theme="colorblind"] .tibetan-extension-word.tibetan-extension-word--NUM { --teahouse-pos: 240 228 66; }
+[data-tibetan-extension-pos-theme="colorblind"] .tibetan-extension-word.tibetan-extension-word--CONJ { --teahouse-pos: 86 180 233; }
+[data-tibetan-extension-pos-theme="colorblind"] .tibetan-extension-word.tibetan-extension-word--INTJ { --teahouse-pos: 230 159 0; }
+[data-tibetan-extension-pos-theme="colorblind"] .tibetan-extension-word.tibetan-extension-word--PUNCT { --teahouse-pos: 153 153 153; }
+[data-tibetan-extension-pos-theme="colorblind"] .tibetan-extension-word.tibetan-extension-word--AUX { --teahouse-pos: 0 158 115; }
+[data-tibetan-extension-pos-theme="colorblind"] .tibetan-extension-word.tibetan-extension-word--SCONJ { --teahouse-pos: 86 180 233; }
+[data-tibetan-extension-pos-theme="colorblind"] .tibetan-extension-word.tibetan-extension-word--OTHER,
+[data-tibetan-extension-pos-theme="colorblind"] .tibetan-extension-word.tibetan-extension-word--X { --teahouse-pos: 153 153 153; }
+[data-tibetan-extension-pos-theme="colorblind"] .tibetan-extension-word.tibetan-extension-word--UNKNOWN { --teahouse-pos: 153 153 153; }
+
+.tibetan-extension-word.tibetan-extension-word--UNKNOWN { --teahouse-pos-weak: 0.5; }
+
+.tibetan-extension-word[class*="tibetan-extension-word--"] {
+  background-color: rgb(var(--teahouse-pos, 148 163 184) / calc(var(--teahouse-pos-alpha, 0.45) * var(--teahouse-pos-weak, 1)));
 }
-[data-tibetan-extension-pos-theme="underline"] .tibetan-extension-word.tibetan-extension-word--PROPN { color: #b45309; }
-[data-tibetan-extension-pos-theme="underline"] .tibetan-extension-word.tibetan-extension-word--NOUN  { color: #1d4ed8; }
-[data-tibetan-extension-pos-theme="underline"] .tibetan-extension-word.tibetan-extension-word--VERB  { color: #15803d; }
-[data-tibetan-extension-pos-theme="underline"] .tibetan-extension-word.tibetan-extension-word--ADJ   { color: #c2410c; }
-[data-tibetan-extension-pos-theme="underline"] .tibetan-extension-word.tibetan-extension-word--ADV   { color: #7e22ce; }
-[data-tibetan-extension-pos-theme="underline"] .tibetan-extension-word.tibetan-extension-word--PRON  { color: #a16207; }
-[data-tibetan-extension-pos-theme="underline"] .tibetan-extension-word.tibetan-extension-word--DET   { color: #0e7490; }
-[data-tibetan-extension-pos-theme="underline"] .tibetan-extension-word.tibetan-extension-word--ADP   { color: #be185d; }
-[data-tibetan-extension-pos-theme="underline"] .tibetan-extension-word.tibetan-extension-word--PART  { color: #4d7c0f; }
-[data-tibetan-extension-pos-theme="underline"] .tibetan-extension-word.tibetan-extension-word--NUM   { color: #0f766e; }
-[data-tibetan-extension-pos-theme="underline"] .tibetan-extension-word.tibetan-extension-word--CONJ  { color: #b91c1c; }
-[data-tibetan-extension-pos-theme="underline"] .tibetan-extension-word.tibetan-extension-word--INTJ  { color: #4338ca; }
-[data-tibetan-extension-pos-theme="underline"] .tibetan-extension-word.tibetan-extension-word--PUNCT { color: #4b5563; }
-[data-tibetan-extension-pos-theme="underline"] .tibetan-extension-word.tibetan-extension-word--AUX   { color: #6d28d9; }
-[data-tibetan-extension-pos-theme="underline"] .tibetan-extension-word.tibetan-extension-word--SCONJ { color: #be123c; }
-[data-tibetan-extension-pos-theme="underline"] .tibetan-extension-word.tibetan-extension-word--OTHER,
-[data-tibetan-extension-pos-theme="underline"] .tibetan-extension-word.tibetan-extension-word--X     { color: #64748b; }
-[data-tibetan-extension-pos-theme="underline"] .tibetan-extension-word.tibetan-extension-word--UNKNOWN { color: #94a3b8; }
+
+[data-tibetan-extension-pos-style="underline"] .tibetan-extension-word[class*="tibetan-extension-word--"] {
+  background-color: transparent;
+  border-bottom: 3px solid rgb(var(--teahouse-pos, 148 163 184) / calc(0.5 + 0.5 * var(--teahouse-pos-weak, 1)));
+}
 
 /* Knowledge highlighting: known and mastered words read as plain text so new
    words stand out; saved words still being learned get a saffron underline. */
@@ -130,7 +208,7 @@
 
 .tibetan-extension-tooltip-sentence {
   margin: 0.2rem 0 0.6rem;
-  font-size: 1.05rem;
+  font-size: calc(var(--teahouse-tooltip-size, 16px) * 1.05);
   line-height: 1.6;
 }
 
@@ -158,7 +236,7 @@
   background: linear-gradient(180deg, #fff9ef 0%, #f5ead0 100%);
   color: var(--tibetan-extension-ink);
   box-shadow: 0 16px 40px var(--tibetan-extension-shadow);
-  font: 14px/1.45 Georgia, "Palatino Linotype", serif !important;
+  font: var(--teahouse-tooltip-size, 16px)/1.45 "Noto Serif", "Palatino Linotype", Palatino, "Book Antiqua", Cambria, "Times New Roman", Georgia, serif !important;
 }
 
 /* Page stylesheets can force their own fonts (e.g. a Tibetan webfont lacking
@@ -166,8 +244,13 @@
    so headings, glosses, and notes don't mix fonts mid-word. */
 .tibetan-extension-tooltip,
 .tibetan-extension-tooltip * {
-  font-family: Georgia, "Palatino Linotype", "Noto Serif Tibetan",
+  font-family: "Noto Serif", "Palatino Linotype", Palatino, "Book Antiqua", Cambria, "Times New Roman", Georgia, "Noto Serif Tibetan",
     "Tibetan Machine Uni", "Microsoft Himalaya", serif !important;
+}
+
+/* Tibetan in the bubble is never smaller than "Minimum Tibetan font size". */
+.tibetan-extension-tooltip [lang="bo"] {
+  font-size: max(1em, var(--teahouse-min-tibetan, 0px)) !important;
 }
 
 .tibetan-extension-tooltip.is-visible {
@@ -181,8 +264,28 @@
   gap: 0.75rem;
   margin-bottom: 0.2rem;
   color: var(--tibetan-extension-clay);
-  font-size: 1.05rem;
+  font-size: calc(var(--teahouse-tooltip-size, 16px) * 1.05);
   font-weight: 700;
+}
+
+/* Sits right after the word; the star and check mark stay at the end. */
+.tibetan-extension-tooltip-speak {
+  flex: none;
+  margin: -0.15rem auto 0 -0.4rem;
+  padding: 0 0.3rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font-size: calc(var(--teahouse-tooltip-size, 16px) * 0.95);
+  line-height: 1.2;
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+.tibetan-extension-tooltip-speak:hover,
+.tibetan-extension-tooltip-speak:focus-visible {
+  opacity: 1;
+  background: rgba(190, 134, 30, 0.16);
 }
 
 .tibetan-extension-tooltip-actions {
@@ -199,7 +302,7 @@
   border-radius: 999px;
   background: none;
   color: rgba(44, 33, 23, 0.45);
-  font-size: 1.05rem;
+  font-size: calc(var(--teahouse-tooltip-size, 16px) * 1.05);
   line-height: 1.2;
   cursor: pointer;
 }
@@ -219,7 +322,7 @@
   border: 0;
   background: none;
   color: #bf8520;
-  font-size: 1.25rem;
+  font-size: calc(var(--teahouse-tooltip-size, 16px) * 1.25);
   line-height: 1.2;
   cursor: pointer;
 }
@@ -232,7 +335,7 @@
 .tibetan-extension-tooltip-subheading {
   margin-bottom: 0.75rem;
   color: rgba(44, 33, 23, 0.74);
-  font-size: 0.82rem;
+  font-size: calc(var(--teahouse-tooltip-size, 16px) * 0.82);
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -245,18 +348,18 @@
 
 .tibetan-extension-tooltip-label {
   margin-bottom: 0.2rem;
-  font-size: 0.84rem;
+  font-size: calc(var(--teahouse-tooltip-size, 16px) * 0.84);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
 
 .tibetan-extension-tooltip-gloss {
-  font-size: 0.96rem;
+  font-size: calc(var(--teahouse-tooltip-size, 16px) * 0.96);
 }
 
 .tibetan-extension-tooltip-parts {
-  font-size: 0.92rem;
+  font-size: calc(var(--teahouse-tooltip-size, 16px) * 0.92);
   white-space: pre-line;
 }
 
@@ -265,14 +368,14 @@
   padding: 6px 8px;
   border-radius: 6px;
   background: rgba(120, 120, 120, 0.12);
-  font-size: 12px;
+  font-size: calc(var(--teahouse-tooltip-size, 16px) * 0.8);
   line-height: 1.4;
 }
 
 .tibetan-extension-tooltip-notes {
   margin-top: 0.25rem;
   color: rgba(44, 33, 23, 0.72);
-  font-size: 0.86rem;
+  font-size: calc(var(--teahouse-tooltip-size, 16px) * 0.86);
 }
 
 .tibetan-extension-tooltip-empty {
@@ -285,7 +388,7 @@
   align-items: center;
   gap: 0.45rem;
   margin: 0.25rem 0 0.6rem;
-  font-size: 0.92rem;
+  font-size: calc(var(--teahouse-tooltip-size, 16px) * 0.92);
 }
 
 .tibetan-extension-tooltip-pos {
@@ -293,7 +396,7 @@
   border-radius: 999px;
   background: rgba(190, 134, 30, 0.16);
   color: rgba(122, 47, 42, 0.92);
-  font-size: 0.78rem;
+  font-size: calc(var(--teahouse-tooltip-size, 16px) * 0.78);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.03em;
@@ -301,7 +404,7 @@
 
 .tibetan-extension-tooltip-pos-inferred {
   color: rgba(122, 47, 42, 0.6);
-  font-size: 0.72rem;
+  font-size: calc(var(--teahouse-tooltip-size, 16px) * 0.72);
   font-style: italic;
 }
 
@@ -333,7 +436,7 @@
   border: 1px solid rgba(122, 47, 42, 0.16);
   box-shadow: 0 8px 24px rgba(44, 33, 23, 0.14);
   color: var(--tibetan-extension-ink);
-  font: 13px/1.4 Georgia, "Palatino Linotype", serif;
+  font: 13px/1.4 "Noto Serif", "Palatino Linotype", Palatino, "Book Antiqua", Cambria, "Times New Roman", Georgia, serif;
   pointer-events: none;
 }
 

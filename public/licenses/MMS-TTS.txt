@@ -1,0 +1,19 @@
+MMS text-to-speech, Tibetan voice
+=================================
+
+Teahouse Languages reads Tibetan words aloud with the Tibetan voice from
+Meta AI's Massively Multilingual Speech (MMS) project (facebook/mms-tts-bod),
+converted to ONNX. It is downloaded only when the user turns the voice on
+in Options, and it is not included in the extension package.
+https://huggingface.co/facebook/mms-tts-bod
+
+The voice is used under the Creative Commons Attribution-NonCommercial 4.0
+International License (CC BY-NC 4.0):
+https://creativecommons.org/licenses/by-nc/4.0/
+
+It may not be used for commercial purposes, so Teahouse Languages offers it
+free only. The converted files are the original model in another file
+format; their weights are unchanged.
+
+Paper: Vineel Pratap et al., "Scaling Speech Technology to 1,000+
+Languages", 2023. https://arxiv.org/abs/2305.13516

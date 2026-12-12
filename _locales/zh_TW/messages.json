@@ -120,7 +120,7 @@
     "description": "Status line default"
   },
   "settingsSaved": {
-    "message": "已儲存至 Chrome 同步儲存空間。",
+    "message": "已儲存至瀏覽器同步儲存空間。",
     "description": "Status line after save"
   },
   "loadingDictionaries": {
@@ -288,11 +288,11 @@
     "description": "Browser tab title of the dictionary page"
   },
   "dictionaryHeading": {
-    "message": "詞典",
+    "message": "查詞",
     "description": "Main heading of the dictionary page"
   },
   "dictionaryIntro": {
-    "message": "以藏文、威利轉寫或英文查詞。",
+    "message": "用藏文、威利轉寫或英文輸入單字即可查看釋義。點星號可將其加入「收藏的詞」。",
     "description": "Short explanation under the dictionary heading"
   },
   "dictionarySearchLabel": {
@@ -328,15 +328,15 @@
     "description": "Tooltip on a headword button that searches for that word"
   },
   "saveWord": {
-    "message": "儲存到我的生詞",
+    "message": "加入「收藏的詞」",
     "description": "Label of the star button that saves a word to the user's word list"
   },
   "savedWord": {
-    "message": "已儲存到我的生詞——點擊移除",
+    "message": "已在「收藏的詞」中——點擊移除",
     "description": "Label of the filled star button on a word that is already saved"
   },
   "myWordsButton": {
-    "message": "我的生詞",
+    "message": "收藏的詞",
     "description": "Button/link that opens the saved word list"
   },
   "wordsDueBadgeTitle": {
@@ -344,19 +344,19 @@
     "description": "Tooltip on the popup badge showing how many saved words are due for review"
   },
   "wordsPageTitle": {
-    "message": "我的生詞 — Teahouse Languages",
+    "message": "收藏的詞 — Teahouse Languages",
     "description": "Browser tab title of the saved word list page"
   },
   "wordsHeading": {
-    "message": "我的生詞",
+    "message": "收藏的詞",
     "description": "Main heading of the saved word list page"
   },
   "wordsIntro": {
-    "message": "你在閱讀或詞典中加星號的詞語。",
+    "message": "你在閱讀時或字典裡加星號的詞。在這裡用字卡複習，每個詞會在你快要忘記時再次出現。",
     "description": "Short explanation under the word list heading"
   },
   "wordsFilterLabel": {
-    "message": "篩選我的生詞",
+    "message": "篩選收藏的詞",
     "description": "Label and placeholder of the box that filters saved words"
   },
   "wordsSort": {
@@ -468,7 +468,7 @@
     "description": "Note shown during a practice round"
   },
   "reviewBack": {
-    "message": "返回我的生詞",
+    "message": "返回收藏的詞",
     "description": "Button that returns from the finished review to the word list"
   },
   "stageAll": {
@@ -696,7 +696,7 @@
     "description": "Welcome page: heading for pinning the extension"
   },
   "welcomePinText": {
-    "message": "點擊 Chrome 工具列中的拼圖圖示,然後點擊 Teahouse Languages 旁邊的圖釘。它的選單中有詞典、我的詞語和快速設定。",
+    "message": "點擊瀏覽器工具列中的拼圖圖示,然後把 Teahouse Languages 釘選到工具列。它的選單中有詞典、我的詞語和快速設定。",
     "description": "Welcome page: how to pin the extension to the toolbar"
   },
   "welcomeNextHeading": {
@@ -720,15 +720,15 @@
     "description": "Definition box: label before a note on an ending joined to the word (like འི)"
   },
   "readerButton": {
-    "message": "閱讀器",
+    "message": "貼上文字來翻譯",
     "description": "Popup and welcome page: button that opens the reader"
   },
   "readerTitle": {
-    "message": "閱讀器",
+    "message": "貼上文字來翻譯",
     "description": "Reader page: title"
   },
   "readerIntro": {
-    "message": "貼上藏文文字或開啟文字檔，即可附釋義閱讀。",
+    "message": "貼上藏文、中文或日文文字，或開啟文字檔，然後點擊任何詞查看意思。",
     "description": "Reader page: intro"
   },
   "readerPasteLabel": {
@@ -748,11 +748,164 @@
     "description": "Reader page: button that clears the text"
   },
   "readerPdfHint": {
-    "message": "要讀 PDF？在 Chrome 中開啟，全選（Ctrl+A 或 Cmd+A），複製後貼到這裡。有些 PDF 用自訂字型編碼儲存藏文，複製出來是錯誤的字母，這類檔案暫時無法在這裡閱讀。",
+    "message": "要讀 PDF？在瀏覽器中開啟，全選（Ctrl+A 或 Cmd+A），複製後貼到這裡。有些 PDF 用自訂字型編碼儲存藏文，複製出來是錯誤的字母，這類檔案暫時無法在這裡閱讀。",
     "description": "Reader page: how to read a PDF"
   },
   "readerTooLong": {
     "message": "只顯示前一百萬個字元。",
     "description": "Reader page: shown when the text was cut short"
+  },
+  "languagesTitle": {
+    "message": "語言"
+  },
+  "languagesHint": {
+    "message": "選擇要在網頁上閱讀的語言。中文和日文在開啟時會從發布者下載字典。"
+  },
+  "definitionLanguage": {
+    "message": "日文釋義語言"
+  },
+  "aboutLink": {
+    "message": "關於與字典致謝"
+  },
+  "languageIncluded": {
+    "message": "已內建，可離線使用"
+  },
+  "languageNotDownloaded": {
+    "message": "未下載（約 {size} MB）",
+    "description": "{size} is replaced with a number of megabytes"
+  },
+  "languageDownloading": {
+    "message": "正在下載… {percent}%",
+    "description": "{percent} is replaced with a number"
+  },
+  "languageSaving": {
+    "message": "正在儲存字典…"
+  },
+  "languageReady": {
+    "message": "{count} 個詞條，字典日期 {date}",
+    "description": "{count} is a number of entries, {date} the dictionary's release date"
+  },
+  "languageReadyNoDate": {
+    "message": "{count} 個詞條",
+    "description": "{count} is a number of entries"
+  },
+  "languageError": {
+    "message": "下載未完成。請再試一次。"
+  },
+  "languagePermission": {
+    "message": "請允許存取 {site} 以下載字典。",
+    "description": "{site} is a web address such as www.mdbg.net"
+  },
+  "languageDownload": {
+    "message": "下載"
+  },
+  "languageUpdate": {
+    "message": "立即更新"
+  },
+  "languageRemove": {
+    "message": "移除"
+  },
+  "languageTurnOn": {
+    "message": "在網頁上閱讀{language}",
+    "description": "{language} is a language name; label for the on/off switch"
+  },
+  "aboutTitle": {
+    "message": "關於 Teahouse Languages"
+  },
+  "aboutIntro": {
+    "message": "Teahouse Languages 協助你在任何網頁上閱讀其他語言。它以 MIT 授權開源。"
+  },
+  "aboutDictionaries": {
+    "message": "字典與致謝"
+  },
+  "aboutDictionariesIntro": {
+    "message": "沒有這些字典和編纂它們的人，就沒有 Teahouse Languages。"
+  },
+  "aboutIncluded": {
+    "message": "隨擴充功能提供。"
+  },
+  "aboutDownloaded": {
+    "message": "開啟該語言時從發布者下載，大約每月更新一次。"
+  },
+  "aboutProjectPage": {
+    "message": "專案頁面"
+  },
+  "aboutLicenseNotice": {
+    "message": "授權聲明"
+  },
+  "extensionEnabledHint": {
+    "message": "也可以點擊工具列圖示來開啟或關閉。"
+  },
+  "posThemeEarth": {
+    "message": "大地"
+  },
+  "posThemeOcean": {
+    "message": "海洋"
+  },
+  "posThemeContrast": {
+    "message": "高對比"
+  },
+  "posThemeColorblind": {
+    "message": "色盲友善"
+  },
+  "posColorUnderline": {
+    "message": "用底線取代底色標出詞語"
+  },
+  "colorPreview": {
+    "message": "範例"
+  },
+  "colorPreviewGloss": {
+    "message": "扎西買了一本很好的書。",
+    "description": "Translation of the sample Tibetan sentence shown in the color preview"
+  },
+  "tibetanSettings": {
+    "message": "藏語",
+    "description": "Heading for the settings that apply only to Tibetan; the language name"
+  },
+  "tibetanSettingsHint": {
+    "message": "這些設定僅適用於藏語。"
+  },
+  "speakWord": {
+    "message": "朗讀"
+  },
+  "featuresHeading": {
+    "message": "各頁面的用途"
+  },
+  "featureDictionary": {
+    "message": "查詞：用藏文、威利轉寫或英文搜尋字典。"
+  },
+  "featureReader": {
+    "message": "貼上文字來翻譯：貼上文字或開啟文字檔，點擊詞即可查看意思。"
+  },
+  "featureWords": {
+    "message": "收藏的詞：加星號的詞，用按天和週間隔安排的字卡複習。"
+  },
+  "navAbout": {
+    "message": "關於"
+  },
+  "navMenuLabel": {
+    "message": "Teahouse Languages 頁面"
+  },
+  "tooltipFontSize": {
+    "message": "單字彈出視窗的文字大小",
+    "description": "Number of pixels for the text in the pop-up that shows a word's definition"
+  },
+  "voiceHeading": {
+    "message": "藏語語音"
+  },
+  "voiceHint": {
+    "message": "透過釋義框中的喇叭按鈕朗讀藏語單字。這是約 {size} MB 的免費下載，在您的電腦上執行，因此您閱讀的內容不會傳送到任何地方。"
+  },
+  "voiceSaving": {
+    "message": "正在儲存語音…"
+  },
+  "voiceReady": {
+    "message": "已就緒，可離線使用"
+  },
+  "voicePermission": {
+    "message": "請允許存取 {site} 以下載語音。"
+  },
+  "aboutVoice": {
+    "message": "藏語語音，僅在您於選項中開啟時下載："
   }
 }

@@ -1,18 +1,19 @@
-# Teahouse websites
+# Teahouse website
 
-Two static brochure sites, with no build step and no JavaScript:
+One static site, with no build step and no JavaScript. The folder
+`teahouselanguages.com/` is published at https://teahouselanguages.com, and
+each language has its own section in a subfolder:
 
-| Folder | Domain | Pages |
+| Folder | Address | Pages |
 | --- | --- | --- |
 | `teahouselanguages.com/` | https://teahouselanguages.com | Home (all languages, principles, contact), privacy |
-| `tibetan.teahouselanguages.com/` | https://tibetan.teahouselanguages.com | Home, help & feedback, privacy policy, dictionary credits |
+| `teahouselanguages.com/tibetan/` | https://teahouselanguages.com/tibetan/ | Teahouse Tibetan: home, help & feedback, privacy policy, dictionary credits |
 
-Each language gets its own subdomain (`hawaiian.`, `english.` later). Copy the
-Tibetan folder as a starting point. `style.css` and `icon.png` are duplicated
-in each folder so that each one deploys on its own. After editing
-`style.css`, copy it to the other folder.
+New languages get their own subfolder (`hawaiian/`, `english/` later). Copy the
+Tibetan folder as a starting point. Every page shares the one `style.css` and
+`icon.png` at the top of the site, so language pages link to `../style.css`.
 
-The Tibetan privacy policy (`tibetan.teahouselanguages.com/privacy.html`) is
+The Tibetan privacy policy (`teahouselanguages.com/tibetan/privacy.html`) is
 the URL to give the Chrome Web Store.
 
 ## 1. Register the domain
@@ -20,19 +21,17 @@ the URL to give the Chrome Web Store.
 Register **teahouselanguages.com**, for example at Cloudflare Registrar
 (sold at cost). Using Cloudflare keeps DNS, hosting and email in one place.
 
-## 2. Host the sites (free): Cloudflare Pages
+## 2. Host the site (free): Cloudflare Pages
 
 1. Push this repository to GitHub.
 2. Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git.
-3. Create **two** Pages projects from the same repository:
-   - `teahouse-languages`: build command *(none)*, output directory `site/teahouselanguages.com`
-   - `teahouse-tibetan`: build command *(none)*, output directory `site/tibetan.teahouselanguages.com`
-4. In each project, open Custom domains and add `teahouselanguages.com` (and
-   `www.teahouselanguages.com`) or `tibetan.teahouselanguages.com`.
-   Cloudflare creates the DNS records and HTTPS certificates.
+3. Create one Pages project, `teahouse-languages`: build command *(none)*,
+   output directory `site/teahouselanguages.com`.
+4. In the project, open Custom domains and add `teahouselanguages.com` and
+   `www.teahouselanguages.com`. Cloudflare creates the DNS records and HTTPS
+   certificates.
 
-Every push to the main branch redeploys both sites. (GitHub Pages also works,
-but it serves one site per repository, so it would need a second repository for the subdomain.)
+Every push to the main branch redeploys the site.
 
 ## 3. Email (free): Cloudflare Email Routing
 

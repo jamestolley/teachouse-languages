@@ -8,8 +8,11 @@
     "test": "node tools/test.js",
     "test:lexicon": "node tools/test-lexicon.js",
     "test:store": "node tools/test-lexicon-store.js",
+    "test:cjk": "node tools/test-cjk.js",
+    "test:voice": "node tools/test-voice.mjs",
+    "test:cjk-live": "node tools/test-cjk-live.js",
     "test:chrome": "node tools/test-chrome.js",
-    "test:all": "node tools/test.js && node tools/test-lexicon.js && node tools/test-lexicon-store.js",
+    "test:all": "node tools/test.js && node tools/test-lexicon.js && node tools/test-lexicon-store.js && node tools/test-cjk.js && node tools/test-voice.mjs",
     "lint": "eslint .",
     "build:dictionaries": "node tools/build-dictionaries.js",
     "build:hopkins": "node tools/build-hopkins.js",
@@ -27,5 +30,8 @@
     "globals": "16.5.0",
     "jsewts": "^1.0.4",
     "publish-browser-extension": "6.1.1"
+  },
+  "dependencies": {
+    "onnxruntime-web": "1.31.1"
   }
 }

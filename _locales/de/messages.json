@@ -120,7 +120,7 @@
     "description": "Status line default"
   },
   "settingsSaved": {
-    "message": "Im Chrome-Synchronisierungsspeicher gespeichert.",
+    "message": "Im Synchronisierungsspeicher des Browsers gespeichert.",
     "description": "Status line after save"
   },
   "loadingDictionaries": {
@@ -288,11 +288,11 @@
     "description": "Browser tab title of the dictionary page"
   },
   "dictionaryHeading": {
-    "message": "Wörterbuch",
+    "message": "Wort nachschlagen",
     "description": "Main heading of the dictionary page"
   },
   "dictionaryIntro": {
-    "message": "Schlagen Sie ein Wort in tibetischer Schrift, in Wylie oder auf Englisch nach.",
+    "message": "Geben Sie ein Wort in tibetischer Schrift, in Wylie oder auf Englisch ein, um seine Bedeutungen zu sehen. Mit dem Stern landet ein Wort in „Gespeicherte Wörter“.",
     "description": "Short explanation under the dictionary heading"
   },
   "dictionarySearchLabel": {
@@ -328,15 +328,15 @@
     "description": "Tooltip on a headword button that searches for that word"
   },
   "saveWord": {
-    "message": "Zu meinen Wörtern hinzufügen",
+    "message": "In „Gespeicherte Wörter“ speichern",
     "description": "Label of the star button that saves a word to the user's word list"
   },
   "savedWord": {
-    "message": "In meinen Wörtern gespeichert – zum Entfernen klicken",
+    "message": "In „Gespeicherte Wörter“ – zum Entfernen klicken",
     "description": "Label of the filled star button on a word that is already saved"
   },
   "myWordsButton": {
-    "message": "Meine Wörter",
+    "message": "Gespeicherte Wörter",
     "description": "Button/link that opens the saved word list"
   },
   "wordsDueBadgeTitle": {
@@ -344,19 +344,19 @@
     "description": "Tooltip on the popup badge showing how many saved words are due for review"
   },
   "wordsPageTitle": {
-    "message": "Meine Wörter – Teahouse Languages",
+    "message": "Gespeicherte Wörter — Teahouse Languages",
     "description": "Browser tab title of the saved word list page"
   },
   "wordsHeading": {
-    "message": "Meine Wörter",
+    "message": "Gespeicherte Wörter",
     "description": "Main heading of the saved word list page"
   },
   "wordsIntro": {
-    "message": "Wörter, die Sie beim Lesen oder im Wörterbuch mit einem Stern markiert haben.",
+    "message": "Wörter, die Sie beim Lesen oder im Wörterbuch mit einem Stern markiert haben. Wiederholen Sie sie hier mit Lernkarten, die jedes Wort kurz vor dem Vergessen zurückbringen.",
     "description": "Short explanation under the word list heading"
   },
   "wordsFilterLabel": {
-    "message": "Meine Wörter filtern",
+    "message": "Gespeicherte Wörter filtern",
     "description": "Label and placeholder of the box that filters saved words"
   },
   "wordsSort": {
@@ -468,7 +468,7 @@
     "description": "Note shown during a practice round"
   },
   "reviewBack": {
-    "message": "Zurück zu meinen Wörtern",
+    "message": "Zurück zu den gespeicherten Wörtern",
     "description": "Button that returns from the finished review to the word list"
   },
   "stageAll": {
@@ -696,7 +696,7 @@
     "description": "Welcome page: heading for pinning the extension"
   },
   "welcomePinText": {
-    "message": "Klicke in der Chrome-Symbolleiste auf das Puzzle-Symbol und dann auf die Stecknadel neben Teahouse Languages. Sein Menü bietet das Wörterbuch, deine Wörter und schnelle Einstellungen.",
+    "message": "Klicke in der Symbolleiste des Browsers auf das Puzzle-Symbol und hefte Teahouse Languages an die Symbolleiste an. Sein Menü bietet das Wörterbuch, deine Wörter und schnelle Einstellungen.",
     "description": "Welcome page: how to pin the extension to the toolbar"
   },
   "welcomeNextHeading": {
@@ -720,15 +720,15 @@
     "description": "Definition box: label before a note on an ending joined to the word (like འི)"
   },
   "readerButton": {
-    "message": "Leser",
+    "message": "Text einfügen und übersetzen",
     "description": "Popup and welcome page: button that opens the reader"
   },
   "readerTitle": {
-    "message": "Leser",
+    "message": "Text einfügen und übersetzen",
     "description": "Reader page: title"
   },
   "readerIntro": {
-    "message": "Füge tibetischen Text ein oder öffne eine Textdatei, um ihn mit Definitionen zu lesen.",
+    "message": "Fügen Sie tibetischen, chinesischen oder japanischen Text ein oder öffnen Sie eine Textdatei, und klicken Sie auf ein Wort, um seine Bedeutung zu sehen.",
     "description": "Reader page: intro"
   },
   "readerPasteLabel": {
@@ -748,11 +748,164 @@
     "description": "Reader page: button that clears the text"
   },
   "readerPdfHint": {
-    "message": "Ein PDF lesen? Öffne es in Chrome, markiere alles (Strg+A oder Cmd+A), kopiere es und füge es hier ein. Manche PDFs speichern Tibetisch in eigenen Schriftcodes und werden als falsche Buchstaben kopiert; die lassen sich hier noch nicht lesen.",
+    "message": "Ein PDF lesen? Öffne es im Browser, markiere alles (Strg+A oder Cmd+A), kopiere es und füge es hier ein. Manche PDFs speichern Tibetisch in eigenen Schriftcodes und werden als falsche Buchstaben kopiert; die lassen sich hier noch nicht lesen.",
     "description": "Reader page: how to read a PDF"
   },
   "readerTooLong": {
     "message": "Nur die ersten eine Million Zeichen werden angezeigt.",
     "description": "Reader page: shown when the text was cut short"
+  },
+  "languagesTitle": {
+    "message": "Sprachen"
+  },
+  "languagesHint": {
+    "message": "Wähle die Sprachen, die du auf Webseiten lesen möchtest. Für Chinesisch und Japanisch wird das Wörterbuch beim Einschalten vom Herausgeber heruntergeladen."
+  },
+  "definitionLanguage": {
+    "message": "Japanische Definitionen auf"
+  },
+  "aboutLink": {
+    "message": "Info und Wörterbuch-Nachweise"
+  },
+  "languageIncluded": {
+    "message": "Enthalten, funktioniert offline"
+  },
+  "languageNotDownloaded": {
+    "message": "Nicht heruntergeladen (etwa {size} MB)",
+    "description": "{size} is replaced with a number of megabytes"
+  },
+  "languageDownloading": {
+    "message": "Wird heruntergeladen… {percent} %",
+    "description": "{percent} is replaced with a number"
+  },
+  "languageSaving": {
+    "message": "Wörterbuch wird gespeichert…"
+  },
+  "languageReady": {
+    "message": "{count} Einträge, Wörterbuch vom {date}",
+    "description": "{count} is a number of entries, {date} the dictionary's release date"
+  },
+  "languageReadyNoDate": {
+    "message": "{count} Einträge",
+    "description": "{count} is a number of entries"
+  },
+  "languageError": {
+    "message": "Der Download wurde nicht abgeschlossen. Versuche es erneut."
+  },
+  "languagePermission": {
+    "message": "Erlaube den Zugriff auf {site}, um das Wörterbuch herunterzuladen.",
+    "description": "{site} is a web address such as www.mdbg.net"
+  },
+  "languageDownload": {
+    "message": "Herunterladen"
+  },
+  "languageUpdate": {
+    "message": "Jetzt aktualisieren"
+  },
+  "languageRemove": {
+    "message": "Entfernen"
+  },
+  "languageTurnOn": {
+    "message": "{language} auf Webseiten lesen",
+    "description": "{language} is a language name; label for the on/off switch"
+  },
+  "aboutTitle": {
+    "message": "Über Teahouse Languages"
+  },
+  "aboutIntro": {
+    "message": "Teahouse Languages hilft dir, andere Sprachen auf jeder Webseite zu lesen. Es ist Open Source unter der MIT-Lizenz."
+  },
+  "aboutDictionaries": {
+    "message": "Wörterbücher und Nachweise"
+  },
+  "aboutDictionariesIntro": {
+    "message": "Ohne diese Wörterbücher und die Menschen, die sie erstellen, gäbe es Teahouse Languages nicht."
+  },
+  "aboutIncluded": {
+    "message": "In der Erweiterung enthalten."
+  },
+  "aboutDownloaded": {
+    "message": "Wird beim Einschalten der Sprache vom Herausgeber heruntergeladen und etwa einmal im Monat aktualisiert."
+  },
+  "aboutProjectPage": {
+    "message": "Projektseite"
+  },
+  "aboutLicenseNotice": {
+    "message": "Lizenzhinweis"
+  },
+  "extensionEnabledHint": {
+    "message": "Du kannst sie auch über das Symbol in der Symbolleiste ein- oder ausschalten."
+  },
+  "posThemeEarth": {
+    "message": "Erde"
+  },
+  "posThemeOcean": {
+    "message": "Ozean"
+  },
+  "posThemeContrast": {
+    "message": "Hoher Kontrast"
+  },
+  "posThemeColorblind": {
+    "message": "Farbenblind-freundlich"
+  },
+  "posColorUnderline": {
+    "message": "Wörter unterstreichen statt hinterlegen"
+  },
+  "colorPreview": {
+    "message": "Beispiel"
+  },
+  "colorPreviewGloss": {
+    "message": "Tashi hat ein sehr gutes Buch gekauft.",
+    "description": "Translation of the sample Tibetan sentence shown in the color preview"
+  },
+  "tibetanSettings": {
+    "message": "Tibetisch",
+    "description": "Heading for the settings that apply only to Tibetan; the language name"
+  },
+  "tibetanSettingsHint": {
+    "message": "Diese Einstellungen gelten nur für Tibetisch."
+  },
+  "speakWord": {
+    "message": "Anhören"
+  },
+  "featuresHeading": {
+    "message": "Wofür die Seiten da sind"
+  },
+  "featureDictionary": {
+    "message": "Wort nachschlagen: in den Wörterbüchern in tibetischer Schrift, Wylie oder Englisch suchen."
+  },
+  "featureReader": {
+    "message": "Text einfügen und übersetzen: Text einfügen oder eine Textdatei öffnen, dann auf ein Wort klicken, um die Bedeutung zu sehen."
+  },
+  "featureWords": {
+    "message": "Gespeicherte Wörter: Ihre markierten Wörter, mit Lernkarten über Tage und Wochen verteilt."
+  },
+  "navAbout": {
+    "message": "Info"
+  },
+  "navMenuLabel": {
+    "message": "Seiten von Teahouse Languages"
+  },
+  "tooltipFontSize": {
+    "message": "Textgröße in Wort-Pop-ups",
+    "description": "Number of pixels for the text in the pop-up that shows a word's definition"
+  },
+  "voiceHeading": {
+    "message": "Tibetische Stimme"
+  },
+  "voiceHint": {
+    "message": "Liest tibetische Wörter über die Lautsprecher-Schaltfläche im Definitionsfenster vor. Der kostenlose Download ist etwa {size} MB groß und läuft auf Ihrem Computer, sodass nichts, was Sie lesen, irgendwohin gesendet wird."
+  },
+  "voiceSaving": {
+    "message": "Stimme wird gespeichert…"
+  },
+  "voiceReady": {
+    "message": "Bereit, funktioniert offline"
+  },
+  "voicePermission": {
+    "message": "Erlauben Sie den Zugriff auf {site}, um die Stimme herunterzuladen."
+  },
+  "aboutVoice": {
+    "message": "Tibetische Stimme, nur heruntergeladen, wenn Sie sie in den Optionen einschalten:"
   }
 }

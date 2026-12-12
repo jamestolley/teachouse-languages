@@ -239,6 +239,21 @@
   const BACKUP_FORMAT = "teahouse-saved-words";
   const BACKUP_VERSION = 1;
   const TIBETAN_TEXT = /[ༀ-࿿]/u;
+  // Saved words can be in any Teahouse language.
+  const READABLE_TEXT = /[ༀ-࿿\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
+  const LANGUAGE_IDS = ["bo", "zh", "ja"];
+
+  // Language and reading (pinyin, kana) for words that aren't Tibetan.
+  function languageFields(word) {
+    const fields = {};
+    if (LANGUAGE_IDS.includes(word?.lang) && word.lang !== "bo") {
+      fields.lang = word.lang;
+      if (word.reading) {
+        fields.reading = String(word.reading).slice(0, 120);
+      }
+    }
+    return fields;
+  }
   const HEADWORD_COLUMNS = ["tibetan", "headword", "word", "term", "front", "བོད་ཡིག"];
   const GLOSS_COLUMNS = ["definition", "gloss", "english", "meaning", "translation", "back"];
 
@@ -365,11 +380,12 @@
 
   function cleanRecord(record, now) {
     const headword = normalizeHeadword(String(record?.headword || ""));
-    if (!headword || !TIBETAN_TEXT.test(headword)) {
+    if (!headword || !READABLE_TEXT.test(headword)) {
       return null;
     }
     const clean = {
       headword,
+      ...languageFields(record),
       gloss: String(record.gloss || "").slice(0, GLOSS_SNAPSHOT_LENGTH * 4),
       source:
         record.source && typeof record.source.url === "string"
@@ -480,6 +496,7 @@
       const gloss = word.gloss ?? snapshotGloss(word.glosses);
       const record = existing || {
         headword,
+        ...languageFields(word),
         gloss: gloss || "",
         source: word.source || null,
         savedAt: now,
@@ -521,6 +538,7 @@
       const gloss = word.gloss ?? snapshotGloss(word.glosses);
       words[headword] = {
         headword,
+        ...languageFields(existing || word),
         gloss: gloss || existing?.gloss || "",
         source: word.source || existing?.source || null,
         savedAt: existing?.savedAt || now,

@@ -39,6 +39,36 @@ Third-party data and assets included in this extension:
   font, which is licensed under the SIL Open Font License 1.1.
   https://github.com/google/fonts/tree/main/ofl/jomolhari
 
+Dictionaries downloaded at the user's request (not included in the package):
+
+- CC-CEDICT, by MDBG and the CC-CEDICT contributors, used under the Creative
+  Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0).
+  Downloaded from MDBG when the user turns Chinese on.
+  https://cc-cedict.org/wiki/  See licenses/CC-CEDICT.txt.
+
+- JMdict. This software uses the JMdict dictionary files. These files are the
+  property of the Electronic Dictionary Research and Development Group, and
+  are used in conformance with the Group's licence (CC BY-SA 4.0).
+  Downloaded from the EDRDG when the user turns Japanese on, and updated
+  about once a month. https://www.edrdg.org/edrdg/licence.html
+  See licenses/JMdict.txt.
+
+Voice downloaded at the user's request (not included in the package):
+
+- MMS text-to-speech Tibetan voice (facebook/mms-tts-bod), by Meta AI's
+  Massively Multilingual Speech project, used under the Creative Commons
+  Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0),
+  converted to ONNX. Downloaded when the user turns the Tibetan voice on.
+  It may not be used commercially, so it is offered free only.
+  https://huggingface.co/facebook/mms-tts-bod
+  https://creativecommons.org/licenses/by-nc/4.0/  See licenses/MMS-TTS.txt.
+
+Software included in this extension:
+
+- ONNX Runtime Web (onnxruntime-web), by Microsoft, used under the MIT
+  License, runs the Tibetan voice. https://github.com/microsoft/onnxruntime
+  See licenses/onnxruntime-web.txt.
+
 Teahouse Languages does not include dictionaries whose authors have not granted
 redistribution permission or released them under an open license. If you
 would like to contribute a dictionary, please ensure it is either your own

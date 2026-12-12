@@ -120,7 +120,7 @@
     "description": "Status line default"
   },
   "settingsSaved": {
-    "message": "Chrome सिंक स्टोरेज में सहेजा गया।",
+    "message": "ब्राउज़र के सिंक स्टोरेज में सहेजा गया।",
     "description": "Status line after save"
   },
   "loadingDictionaries": {
@@ -288,11 +288,11 @@
     "description": "Browser tab title of the dictionary page"
   },
   "dictionaryHeading": {
-    "message": "शब्दकोश",
+    "message": "शब्द खोजें",
     "description": "Main heading of the dictionary page"
   },
   "dictionaryIntro": {
-    "message": "तिब्बती लिपि, वायली या अंग्रेज़ी में कोई शब्द खोजें।",
+    "message": "परिभाषाएँ देखने के लिए तिब्बती लिपि, वायली या अंग्रेज़ी में शब्द लिखें। शब्द को सहेजे गए शब्दों में रखने के लिए उस पर तारा लगाएँ।",
     "description": "Short explanation under the dictionary heading"
   },
   "dictionarySearchLabel": {
@@ -328,15 +328,15 @@
     "description": "Tooltip on a headword button that searches for that word"
   },
   "saveWord": {
-    "message": "मेरे शब्दों में सहेजें",
+    "message": "सहेजे गए शब्दों में रखें",
     "description": "Label of the star button that saves a word to the user's word list"
   },
   "savedWord": {
-    "message": "मेरे शब्दों में सहेजा गया — हटाने के लिए क्लिक करें",
+    "message": "सहेजे गए शब्दों में — हटाने के लिए क्लिक करें",
     "description": "Label of the filled star button on a word that is already saved"
   },
   "myWordsButton": {
-    "message": "मेरे शब्द",
+    "message": "सहेजे गए शब्द",
     "description": "Button/link that opens the saved word list"
   },
   "wordsDueBadgeTitle": {
@@ -344,19 +344,19 @@
     "description": "Tooltip on the popup badge showing how many saved words are due for review"
   },
   "wordsPageTitle": {
-    "message": "मेरे शब्द — Teahouse Languages",
+    "message": "सहेजे गए शब्द — Teahouse Languages",
     "description": "Browser tab title of the saved word list page"
   },
   "wordsHeading": {
-    "message": "मेरे शब्द",
+    "message": "सहेजे गए शब्द",
     "description": "Main heading of the saved word list page"
   },
   "wordsIntro": {
-    "message": "पढ़ते समय या शब्दकोश में आपने जिन शब्दों पर तारा लगाया।",
+    "message": "पढ़ते समय या शब्दकोश में तारा लगाए गए शब्द। यहाँ फ़्लैशकार्ड से दोहराएँ, जो हर शब्द को भूलने से ठीक पहले वापस लाते हैं।",
     "description": "Short explanation under the word list heading"
   },
   "wordsFilterLabel": {
-    "message": "मेरे शब्द छाँटें",
+    "message": "सहेजे गए शब्द छाँटें",
     "description": "Label and placeholder of the box that filters saved words"
   },
   "wordsSort": {
@@ -468,7 +468,7 @@
     "description": "Note shown during a practice round"
   },
   "reviewBack": {
-    "message": "मेरे शब्दों पर लौटें",
+    "message": "सहेजे गए शब्दों पर वापस",
     "description": "Button that returns from the finished review to the word list"
   },
   "stageAll": {
@@ -696,7 +696,7 @@
     "description": "Welcome page: heading for pinning the extension"
   },
   "welcomePinText": {
-    "message": "Chrome टूलबार में पज़ल-पीस आइकन पर क्लिक करें, फिर Teahouse Languages के पास पिन पर। इसके मेनू में शब्दकोश, आपके शब्द और त्वरित सेटिंग्स हैं।",
+    "message": "ब्राउज़र टूलबार में पज़ल-पीस आइकन पर क्लिक करें, फिर Teahouse Languages को टूलबार पर पिन करें। इसके मेनू में शब्दकोश, आपके शब्द और त्वरित सेटिंग्स हैं।",
     "description": "Welcome page: how to pin the extension to the toolbar"
   },
   "welcomeNextHeading": {
@@ -720,15 +720,15 @@
     "description": "Definition box: label before a note on an ending joined to the word (like འི)"
   },
   "readerButton": {
-    "message": "रीडर",
+    "message": "अनुवाद के लिए टेक्स्ट चिपकाएँ",
     "description": "Popup and welcome page: button that opens the reader"
   },
   "readerTitle": {
-    "message": "रीडर",
+    "message": "अनुवाद के लिए टेक्स्ट चिपकाएँ",
     "description": "Reader page: title"
   },
   "readerIntro": {
-    "message": "तिब्बती पाठ चिपकाएँ, या कोई टेक्स्ट फ़ाइल खोलें, और उसे परिभाषाओं के साथ पढ़ें।",
+    "message": "तिब्बती, चीनी या जापानी टेक्स्ट चिपकाएँ या टेक्स्ट फ़ाइल खोलें, फिर किसी शब्द पर क्लिक करके उसका अर्थ देखें।",
     "description": "Reader page: intro"
   },
   "readerPasteLabel": {
@@ -748,11 +748,164 @@
     "description": "Reader page: button that clears the text"
   },
   "readerPdfHint": {
-    "message": "PDF पढ़ रहे हैं? उसे Chrome में खोलें, सब चुनें (Ctrl+A या Cmd+A), कॉपी करें और यहाँ चिपकाएँ। कुछ PDF तिब्बती को अपने फ़ॉन्ट कोड में रखते हैं और गलत अक्षरों में कॉपी होते हैं; उन्हें अभी यहाँ नहीं पढ़ा जा सकता।",
+    "message": "PDF पढ़ रहे हैं? उसे ब्राउज़र में खोलें, सब चुनें (Ctrl+A या Cmd+A), कॉपी करें और यहाँ चिपकाएँ। कुछ PDF तिब्बती को अपने फ़ॉन्ट कोड में रखते हैं और गलत अक्षरों में कॉपी होते हैं; उन्हें अभी यहाँ नहीं पढ़ा जा सकता।",
     "description": "Reader page: how to read a PDF"
   },
   "readerTooLong": {
     "message": "केवल पहले दस लाख अक्षर दिखाए गए हैं।",
     "description": "Reader page: shown when the text was cut short"
+  },
+  "languagesTitle": {
+    "message": "भाषाएँ"
+  },
+  "languagesHint": {
+    "message": "वेब पेजों पर पढ़ने के लिए भाषाएँ चुनें। चीनी और जापानी चालू करने पर उनका शब्दकोश प्रकाशक से डाउनलोड होता है।"
+  },
+  "definitionLanguage": {
+    "message": "जापानी परिभाषाएँ इस भाषा में"
+  },
+  "aboutLink": {
+    "message": "परिचय और शब्दकोश श्रेय"
+  },
+  "languageIncluded": {
+    "message": "शामिल, ऑफ़लाइन काम करता है"
+  },
+  "languageNotDownloaded": {
+    "message": "डाउनलोड नहीं हुआ (लगभग {size} MB)",
+    "description": "{size} is replaced with a number of megabytes"
+  },
+  "languageDownloading": {
+    "message": "डाउनलोड हो रहा है… {percent}%",
+    "description": "{percent} is replaced with a number"
+  },
+  "languageSaving": {
+    "message": "शब्दकोश सहेजा जा रहा है…"
+  },
+  "languageReady": {
+    "message": "{count} प्रविष्टियाँ, शब्दकोश {date} का",
+    "description": "{count} is a number of entries, {date} the dictionary's release date"
+  },
+  "languageReadyNoDate": {
+    "message": "{count} प्रविष्टियाँ",
+    "description": "{count} is a number of entries"
+  },
+  "languageError": {
+    "message": "डाउनलोड पूरा नहीं हुआ। फिर से कोशिश करें।"
+  },
+  "languagePermission": {
+    "message": "शब्दकोश डाउनलोड करने के लिए {site} तक पहुँच की अनुमति दें।",
+    "description": "{site} is a web address such as www.mdbg.net"
+  },
+  "languageDownload": {
+    "message": "डाउनलोड करें"
+  },
+  "languageUpdate": {
+    "message": "अभी अपडेट करें"
+  },
+  "languageRemove": {
+    "message": "हटाएँ"
+  },
+  "languageTurnOn": {
+    "message": "वेब पेजों पर {language} पढ़ें",
+    "description": "{language} is a language name; label for the on/off switch"
+  },
+  "aboutTitle": {
+    "message": "Teahouse Languages के बारे में"
+  },
+  "aboutIntro": {
+    "message": "Teahouse Languages किसी भी वेब पेज पर दूसरी भाषाएँ पढ़ने में आपकी मदद करता है। यह MIT लाइसेंस के तहत ओपन सोर्स है।"
+  },
+  "aboutDictionaries": {
+    "message": "शब्दकोश और श्रेय"
+  },
+  "aboutDictionariesIntro": {
+    "message": "इन शब्दकोशों और इन्हें बनाने वाले लोगों के बिना Teahouse Languages नहीं होता।"
+  },
+  "aboutIncluded": {
+    "message": "एक्सटेंशन में शामिल।"
+  },
+  "aboutDownloaded": {
+    "message": "भाषा चालू करने पर प्रकाशक से डाउनलोड होता है और लगभग महीने में एक बार अपडेट होता है।"
+  },
+  "aboutProjectPage": {
+    "message": "प्रोजेक्ट पेज"
+  },
+  "aboutLicenseNotice": {
+    "message": "लाइसेंस सूचना"
+  },
+  "extensionEnabledHint": {
+    "message": "आप टूलबार आइकन पर क्लिक करके भी इसे चालू या बंद कर सकते हैं।"
+  },
+  "posThemeEarth": {
+    "message": "मिट्टी"
+  },
+  "posThemeOcean": {
+    "message": "सागर"
+  },
+  "posThemeContrast": {
+    "message": "उच्च कंट्रास्ट"
+  },
+  "posThemeColorblind": {
+    "message": "रंग-अंधता के अनुकूल"
+  },
+  "posColorUnderline": {
+    "message": "शब्दों को रंग से भरने के बजाय रेखांकित करें"
+  },
+  "colorPreview": {
+    "message": "उदाहरण"
+  },
+  "colorPreviewGloss": {
+    "message": "ताशी ने एक बहुत अच्छी किताब खरीदी।",
+    "description": "Translation of the sample Tibetan sentence shown in the color preview"
+  },
+  "tibetanSettings": {
+    "message": "तिब्बती",
+    "description": "Heading for the settings that apply only to Tibetan; the language name"
+  },
+  "tibetanSettingsHint": {
+    "message": "ये सेटिंग्स केवल तिब्बती पर लागू होती हैं।"
+  },
+  "speakWord": {
+    "message": "सुनें"
+  },
+  "featuresHeading": {
+    "message": "हर पेज किसलिए है"
+  },
+  "featureDictionary": {
+    "message": "शब्द खोजें: तिब्बती लिपि, वायली या अंग्रेज़ी में शब्दकोशों में खोजें।"
+  },
+  "featureReader": {
+    "message": "अनुवाद के लिए टेक्स्ट चिपकाएँ: टेक्स्ट चिपकाएँ या टेक्स्ट फ़ाइल खोलें, फिर अर्थ देखने के लिए शब्द पर क्लिक करें।"
+  },
+  "featureWords": {
+    "message": "सहेजे गए शब्द: तारा लगाए शब्द, दिनों और हफ़्तों में फैले फ़्लैशकार्ड अभ्यास के साथ।"
+  },
+  "navAbout": {
+    "message": "परिचय"
+  },
+  "navMenuLabel": {
+    "message": "Teahouse Languages के पेज"
+  },
+  "tooltipFontSize": {
+    "message": "शब्द पॉप-अप में टेक्स्ट का आकार",
+    "description": "Number of pixels for the text in the pop-up that shows a word's definition"
+  },
+  "voiceHeading": {
+    "message": "तिब्बती आवाज़"
+  },
+  "voiceHint": {
+    "message": "परिभाषा बॉक्स में स्पीकर बटन से तिब्बती शब्द ज़ोर से पढ़ती है। यह लगभग {size} MB का मुफ़्त डाउनलोड है और आपके कंप्यूटर पर चलता है, इसलिए आप जो पढ़ते हैं वह कहीं नहीं भेजा जाता।"
+  },
+  "voiceSaving": {
+    "message": "आवाज़ सहेजी जा रही है…"
+  },
+  "voiceReady": {
+    "message": "तैयार, ऑफ़लाइन काम करती है"
+  },
+  "voicePermission": {
+    "message": "आवाज़ डाउनलोड करने के लिए {site} तक पहुँच की अनुमति दें।"
+  },
+  "aboutVoice": {
+    "message": "तिब्बती आवाज़, केवल तभी डाउनलोड होती है जब आप इसे विकल्पों में चालू करते हैं:"
   }
 }

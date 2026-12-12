@@ -120,7 +120,7 @@
     "description": "Status line default"
   },
   "settingsSaved": {
-    "message": "已保存到 Chrome 同步存储。",
+    "message": "已保存到浏览器同步存储。",
     "description": "Status line after save"
   },
   "loadingDictionaries": {
@@ -288,11 +288,11 @@
     "description": "Browser tab title of the dictionary page"
   },
   "dictionaryHeading": {
-    "message": "词典",
+    "message": "查词",
     "description": "Main heading of the dictionary page"
   },
   "dictionaryIntro": {
-    "message": "用藏文、威利转写或英文查词。",
+    "message": "用藏文、威利转写或英文输入单词即可查看释义。点星标可将其加入“收藏的词”。",
     "description": "Short explanation under the dictionary heading"
   },
   "dictionarySearchLabel": {
@@ -328,15 +328,15 @@
     "description": "Tooltip on a headword button that searches for that word"
   },
   "saveWord": {
-    "message": "保存到我的生词",
+    "message": "加入“收藏的词”",
     "description": "Label of the star button that saves a word to the user's word list"
   },
   "savedWord": {
-    "message": "已保存到我的生词——点击移除",
+    "message": "已在“收藏的词”中——点击移除",
     "description": "Label of the filled star button on a word that is already saved"
   },
   "myWordsButton": {
-    "message": "我的生词",
+    "message": "收藏的词",
     "description": "Button/link that opens the saved word list"
   },
   "wordsDueBadgeTitle": {
@@ -344,19 +344,19 @@
     "description": "Tooltip on the popup badge showing how many saved words are due for review"
   },
   "wordsPageTitle": {
-    "message": "我的生词 — Teahouse Languages",
+    "message": "收藏的词 — Teahouse Languages",
     "description": "Browser tab title of the saved word list page"
   },
   "wordsHeading": {
-    "message": "我的生词",
+    "message": "收藏的词",
     "description": "Main heading of the saved word list page"
   },
   "wordsIntro": {
-    "message": "你在阅读或词典中加星标的词语。",
+    "message": "你在阅读时或词典里加星标的词。在这里用闪卡复习，每个词会在你快要忘记时再次出现。",
     "description": "Short explanation under the word list heading"
   },
   "wordsFilterLabel": {
-    "message": "筛选我的生词",
+    "message": "筛选收藏的词",
     "description": "Label and placeholder of the box that filters saved words"
   },
   "wordsSort": {
@@ -468,7 +468,7 @@
     "description": "Note shown during a practice round"
   },
   "reviewBack": {
-    "message": "返回我的生词",
+    "message": "返回收藏的词",
     "description": "Button that returns from the finished review to the word list"
   },
   "stageAll": {
@@ -696,7 +696,7 @@
     "description": "Welcome page: heading for pinning the extension"
   },
   "welcomePinText": {
-    "message": "点击 Chrome 工具栏中的拼图图标,然后点击 Teahouse Languages 旁边的图钉。它的菜单中有词典、我的词语和快捷设置。",
+    "message": "点击浏览器工具栏中的拼图图标,然后把 Teahouse Languages 固定到工具栏。它的菜单中有词典、我的词语和快捷设置。",
     "description": "Welcome page: how to pin the extension to the toolbar"
   },
   "welcomeNextHeading": {
@@ -720,15 +720,15 @@
     "description": "Definition box: label before a note on an ending joined to the word (like འི)"
   },
   "readerButton": {
-    "message": "阅读器",
+    "message": "粘贴文本来翻译",
     "description": "Popup and welcome page: button that opens the reader"
   },
   "readerTitle": {
-    "message": "阅读器",
+    "message": "粘贴文本来翻译",
     "description": "Reader page: title"
   },
   "readerIntro": {
-    "message": "粘贴藏文文本或打开文本文件，即可带释义阅读。",
+    "message": "粘贴藏文、中文或日文文本，或打开文本文件，然后点击任意词查看意思。",
     "description": "Reader page: intro"
   },
   "readerPasteLabel": {
@@ -748,11 +748,164 @@
     "description": "Reader page: button that clears the text"
   },
   "readerPdfHint": {
-    "message": "要读 PDF？在 Chrome 中打开，全选（Ctrl+A 或 Cmd+A），复制后粘贴到这里。有些 PDF 用自定义字体编码保存藏文，复制出来是错误的字母，这类文件暂时无法在这里阅读。",
+    "message": "要读 PDF？在浏览器中打开，全选（Ctrl+A 或 Cmd+A），复制后粘贴到这里。有些 PDF 用自定义字体编码保存藏文，复制出来是错误的字母，这类文件暂时无法在这里阅读。",
     "description": "Reader page: how to read a PDF"
   },
   "readerTooLong": {
     "message": "只显示前一百万个字符。",
     "description": "Reader page: shown when the text was cut short"
+  },
+  "languagesTitle": {
+    "message": "语言"
+  },
+  "languagesHint": {
+    "message": "选择要在网页上阅读的语言。中文和日语在开启时会从发布方下载词典。"
+  },
+  "definitionLanguage": {
+    "message": "日语释义语言"
+  },
+  "aboutLink": {
+    "message": "关于与词典致谢"
+  },
+  "languageIncluded": {
+    "message": "已内置，可离线使用"
+  },
+  "languageNotDownloaded": {
+    "message": "未下载（约 {size} MB）",
+    "description": "{size} is replaced with a number of megabytes"
+  },
+  "languageDownloading": {
+    "message": "正在下载… {percent}%",
+    "description": "{percent} is replaced with a number"
+  },
+  "languageSaving": {
+    "message": "正在保存词典…"
+  },
+  "languageReady": {
+    "message": "{count} 个词条，词典日期 {date}",
+    "description": "{count} is a number of entries, {date} the dictionary's release date"
+  },
+  "languageReadyNoDate": {
+    "message": "{count} 个词条",
+    "description": "{count} is a number of entries"
+  },
+  "languageError": {
+    "message": "下载未完成。请重试。"
+  },
+  "languagePermission": {
+    "message": "请允许访问 {site} 以下载词典。",
+    "description": "{site} is a web address such as www.mdbg.net"
+  },
+  "languageDownload": {
+    "message": "下载"
+  },
+  "languageUpdate": {
+    "message": "立即更新"
+  },
+  "languageRemove": {
+    "message": "移除"
+  },
+  "languageTurnOn": {
+    "message": "在网页上阅读{language}",
+    "description": "{language} is a language name; label for the on/off switch"
+  },
+  "aboutTitle": {
+    "message": "关于 Teahouse Languages"
+  },
+  "aboutIntro": {
+    "message": "Teahouse Languages 帮助你在任何网页上阅读其他语言。它基于 MIT 许可证开源。"
+  },
+  "aboutDictionaries": {
+    "message": "词典与致谢"
+  },
+  "aboutDictionariesIntro": {
+    "message": "没有这些词典和编写它们的人，就没有 Teahouse Languages。"
+  },
+  "aboutIncluded": {
+    "message": "随扩展程序提供。"
+  },
+  "aboutDownloaded": {
+    "message": "开启该语言时从发布方下载，大约每月更新一次。"
+  },
+  "aboutProjectPage": {
+    "message": "项目主页"
+  },
+  "aboutLicenseNotice": {
+    "message": "许可声明"
+  },
+  "extensionEnabledHint": {
+    "message": "也可以点击工具栏图标来开启或关闭。"
+  },
+  "posThemeEarth": {
+    "message": "大地"
+  },
+  "posThemeOcean": {
+    "message": "海洋"
+  },
+  "posThemeContrast": {
+    "message": "高对比度"
+  },
+  "posThemeColorblind": {
+    "message": "色盲友好"
+  },
+  "posColorUnderline": {
+    "message": "用下划线代替底色标出词语"
+  },
+  "colorPreview": {
+    "message": "示例"
+  },
+  "colorPreviewGloss": {
+    "message": "扎西买了一本很好的书。",
+    "description": "Translation of the sample Tibetan sentence shown in the color preview"
+  },
+  "tibetanSettings": {
+    "message": "藏语",
+    "description": "Heading for the settings that apply only to Tibetan; the language name"
+  },
+  "tibetanSettingsHint": {
+    "message": "这些设置仅适用于藏语。"
+  },
+  "speakWord": {
+    "message": "朗读"
+  },
+  "featuresHeading": {
+    "message": "各页面的用途"
+  },
+  "featureDictionary": {
+    "message": "查词：用藏文、威利转写或英文搜索词典。"
+  },
+  "featureReader": {
+    "message": "粘贴文本来翻译：粘贴文本或打开文本文件，点击词即可查看意思。"
+  },
+  "featureWords": {
+    "message": "收藏的词：加星标的词，用按天和周间隔安排的闪卡复习。"
+  },
+  "navAbout": {
+    "message": "关于"
+  },
+  "navMenuLabel": {
+    "message": "Teahouse Languages 页面"
+  },
+  "tooltipFontSize": {
+    "message": "单词弹窗的文字大小",
+    "description": "Number of pixels for the text in the pop-up that shows a word's definition"
+  },
+  "voiceHeading": {
+    "message": "藏语语音"
+  },
+  "voiceHint": {
+    "message": "通过释义框中的扬声器按钮朗读藏语单词。这是约 {size} MB 的免费下载，在您的电脑上运行，因此您阅读的内容不会发送到任何地方。"
+  },
+  "voiceSaving": {
+    "message": "正在保存语音…"
+  },
+  "voiceReady": {
+    "message": "已就绪，可离线使用"
+  },
+  "voicePermission": {
+    "message": "请允许访问 {site} 以下载语音。"
+  },
+  "aboutVoice": {
+    "message": "藏语语音，仅在您于选项中开启时下载："
   }
 }

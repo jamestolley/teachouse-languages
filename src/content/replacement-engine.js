@@ -23,7 +23,9 @@
       return true;
     }
 
-    return !extension.languages.current().containsText(node.textContent || "");
+    // The languages read on this page (set by the content script), or the
+    // current one on pages that read just one.
+    return !(extension.reading || extension.languages.current()).containsText(node.textContent || "");
   }
 
   extension.replacementEngine = {

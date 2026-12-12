@@ -120,7 +120,7 @@
     "description": "Status line default"
   },
   "settingsSaved": {
-    "message": "Zapisano w synchronizowanej pamięci Chrome.",
+    "message": "Zapisano w synchronizowanej pamięci przeglądarki.",
     "description": "Status line after save"
   },
   "loadingDictionaries": {
@@ -288,11 +288,11 @@
     "description": "Browser tab title of the dictionary page"
   },
   "dictionaryHeading": {
-    "message": "Słownik",
+    "message": "Wyszukaj słowo",
     "description": "Main heading of the dictionary page"
   },
   "dictionaryIntro": {
-    "message": "Wyszukaj słowo w piśmie tybetańskim, w transliteracji Wylie lub po angielsku.",
+    "message": "Wpisz słowo pismem tybetańskim, w Wylie lub po angielsku, aby zobaczyć jego definicje. Oznacz je gwiazdką, aby trafiło do Zapisanych słów.",
     "description": "Short explanation under the dictionary heading"
   },
   "dictionarySearchLabel": {
@@ -328,15 +328,15 @@
     "description": "Tooltip on a headword button that searches for that word"
   },
   "saveWord": {
-    "message": "Zapisz w moich słowach",
+    "message": "Dodaj do Zapisanych słów",
     "description": "Label of the star button that saves a word to the user's word list"
   },
   "savedWord": {
-    "message": "Zapisano w moich słowach — kliknij, aby usunąć",
+    "message": "W Zapisanych słowach — kliknij, aby usunąć",
     "description": "Label of the filled star button on a word that is already saved"
   },
   "myWordsButton": {
-    "message": "Moje słowa",
+    "message": "Zapisane słowa",
     "description": "Button/link that opens the saved word list"
   },
   "wordsDueBadgeTitle": {
@@ -344,19 +344,19 @@
     "description": "Tooltip on the popup badge showing how many saved words are due for review"
   },
   "wordsPageTitle": {
-    "message": "Moje słowa — Teahouse Languages",
+    "message": "Zapisane słowa — Teahouse Languages",
     "description": "Browser tab title of the saved word list page"
   },
   "wordsHeading": {
-    "message": "Moje słowa",
+    "message": "Zapisane słowa",
     "description": "Main heading of the saved word list page"
   },
   "wordsIntro": {
-    "message": "Słowa oznaczone gwiazdką podczas czytania lub w słowniku.",
+    "message": "Słowa oznaczone gwiazdką podczas czytania lub w słowniku. Powtarzaj je tutaj z fiszkami, które wracają tuż przed tym, jak możesz je zapomnieć.",
     "description": "Short explanation under the word list heading"
   },
   "wordsFilterLabel": {
-    "message": "Filtruj moje słowa",
+    "message": "Filtruj zapisane słowa",
     "description": "Label and placeholder of the box that filters saved words"
   },
   "wordsSort": {
@@ -468,7 +468,7 @@
     "description": "Note shown during a practice round"
   },
   "reviewBack": {
-    "message": "Wróć do moich słów",
+    "message": "Wróć do zapisanych słów",
     "description": "Button that returns from the finished review to the word list"
   },
   "stageAll": {
@@ -696,7 +696,7 @@
     "description": "Welcome page: heading for pinning the extension"
   },
   "welcomePinText": {
-    "message": "Kliknij ikonę puzzla na pasku narzędzi Chrome, a potem pinezkę obok Teahouse Languages. Jego menu zawiera słownik, Twoje słowa i szybkie ustawienia.",
+    "message": "Kliknij ikonę puzzla na pasku narzędzi przeglądarki, a potem przypnij Teahouse Languages do paska. Jego menu zawiera słownik, Twoje słowa i szybkie ustawienia.",
     "description": "Welcome page: how to pin the extension to the toolbar"
   },
   "welcomeNextHeading": {
@@ -720,15 +720,15 @@
     "description": "Definition box: label before a note on an ending joined to the word (like འི)"
   },
   "readerButton": {
-    "message": "Czytnik",
+    "message": "Wklej tekst do przetłumaczenia",
     "description": "Popup and welcome page: button that opens the reader"
   },
   "readerTitle": {
-    "message": "Czytnik",
+    "message": "Wklej tekst do przetłumaczenia",
     "description": "Reader page: title"
   },
   "readerIntro": {
-    "message": "Wklej tekst tybetański lub otwórz plik tekstowy, aby czytać go z definicjami.",
+    "message": "Wklej tekst po tybetańsku, chińsku lub japońsku albo otwórz plik tekstowy, a potem kliknij słowo, aby zobaczyć, co znaczy.",
     "description": "Reader page: intro"
   },
   "readerPasteLabel": {
@@ -748,11 +748,164 @@
     "description": "Reader page: button that clears the text"
   },
   "readerPdfHint": {
-    "message": "Czytasz PDF? Otwórz go w Chrome, zaznacz wszystko (Ctrl+A lub Cmd+A), skopiuj i wklej tutaj. Niektóre pliki PDF zapisują tybetański własnymi kodami czcionek i kopiują się jako złe litery; takich nie da się tu jeszcze czytać.",
+    "message": "Czytasz PDF? Otwórz go w przeglądarce, zaznacz wszystko (Ctrl+A lub Cmd+A), skopiuj i wklej tutaj. Niektóre pliki PDF zapisują tybetański własnymi kodami czcionek i kopiują się jako złe litery; takich nie da się tu jeszcze czytać.",
     "description": "Reader page: how to read a PDF"
   },
   "readerTooLong": {
     "message": "Wyświetlany jest tylko pierwszy milion znaków.",
     "description": "Reader page: shown when the text was cut short"
+  },
+  "languagesTitle": {
+    "message": "Języki"
+  },
+  "languagesHint": {
+    "message": "Wybierz języki do czytania na stronach. Chiński i japoński pobierają słownik od wydawcy po włączeniu."
+  },
+  "definitionLanguage": {
+    "message": "Definicje japońskie w języku"
+  },
+  "aboutLink": {
+    "message": "Informacje i źródła słowników"
+  },
+  "languageIncluded": {
+    "message": "Wbudowany, działa offline"
+  },
+  "languageNotDownloaded": {
+    "message": "Nie pobrano (około {size} MB)",
+    "description": "{size} is replaced with a number of megabytes"
+  },
+  "languageDownloading": {
+    "message": "Pobieranie… {percent}%",
+    "description": "{percent} is replaced with a number"
+  },
+  "languageSaving": {
+    "message": "Zapisywanie słownika…"
+  },
+  "languageReady": {
+    "message": "Haseł: {count}, słownik z {date}",
+    "description": "{count} is a number of entries, {date} the dictionary's release date"
+  },
+  "languageReadyNoDate": {
+    "message": "Haseł: {count}",
+    "description": "{count} is a number of entries"
+  },
+  "languageError": {
+    "message": "Pobieranie się nie powiodło. Spróbuj ponownie."
+  },
+  "languagePermission": {
+    "message": "Zezwól na dostęp do {site}, aby pobrać słownik.",
+    "description": "{site} is a web address such as www.mdbg.net"
+  },
+  "languageDownload": {
+    "message": "Pobierz"
+  },
+  "languageUpdate": {
+    "message": "Zaktualizuj teraz"
+  },
+  "languageRemove": {
+    "message": "Usuń"
+  },
+  "languageTurnOn": {
+    "message": "Czytaj język {language} na stronach",
+    "description": "{language} is a language name; label for the on/off switch"
+  },
+  "aboutTitle": {
+    "message": "O Teahouse Languages"
+  },
+  "aboutIntro": {
+    "message": "Teahouse Languages pomaga czytać inne języki na dowolnej stronie. To otwarte oprogramowanie na licencji MIT."
+  },
+  "aboutDictionaries": {
+    "message": "Słowniki i podziękowania"
+  },
+  "aboutDictionariesIntro": {
+    "message": "Teahouse Languages nie istniałby bez tych słowników i ludzi, którzy je tworzą."
+  },
+  "aboutIncluded": {
+    "message": "Dołączony do rozszerzenia."
+  },
+  "aboutDownloaded": {
+    "message": "Pobierany od wydawcy po włączeniu języka i aktualizowany mniej więcej raz w miesiącu."
+  },
+  "aboutProjectPage": {
+    "message": "Strona projektu"
+  },
+  "aboutLicenseNotice": {
+    "message": "Informacja o licencji"
+  },
+  "extensionEnabledHint": {
+    "message": "Możesz też włączyć lub wyłączyć rozszerzenie ikoną na pasku narzędzi."
+  },
+  "posThemeEarth": {
+    "message": "Ziemia"
+  },
+  "posThemeOcean": {
+    "message": "Ocean"
+  },
+  "posThemeContrast": {
+    "message": "Wysoki kontrast"
+  },
+  "posThemeColorblind": {
+    "message": "Dla daltonistów"
+  },
+  "posColorUnderline": {
+    "message": "Podkreślaj słowa zamiast je cieniować"
+  },
+  "colorPreview": {
+    "message": "Przykład"
+  },
+  "colorPreviewGloss": {
+    "message": "Tashi kupił bardzo dobrą książkę.",
+    "description": "Translation of the sample Tibetan sentence shown in the color preview"
+  },
+  "tibetanSettings": {
+    "message": "Tybetański",
+    "description": "Heading for the settings that apply only to Tibetan; the language name"
+  },
+  "tibetanSettingsHint": {
+    "message": "Te ustawienia dotyczą tylko języka tybetańskiego."
+  },
+  "speakWord": {
+    "message": "Posłuchaj"
+  },
+  "featuresHeading": {
+    "message": "Do czego służy każda strona"
+  },
+  "featureDictionary": {
+    "message": "Wyszukaj słowo: szukaj w słownikach pismem tybetańskim, w Wylie lub po angielsku."
+  },
+  "featureReader": {
+    "message": "Wklej tekst do przetłumaczenia: wklej tekst lub otwórz plik tekstowy i kliknij słowo, aby zobaczyć jego znaczenie."
+  },
+  "featureWords": {
+    "message": "Zapisane słowa: słowa z gwiazdką, powtarzane fiszkami rozłożonymi na dni i tygodnie."
+  },
+  "navAbout": {
+    "message": "Informacje"
+  },
+  "navMenuLabel": {
+    "message": "Strony Teahouse Languages"
+  },
+  "tooltipFontSize": {
+    "message": "Rozmiar tekstu w okienkach słów",
+    "description": "Number of pixels for the text in the pop-up that shows a word's definition"
+  },
+  "voiceHeading": {
+    "message": "Głos tybetański"
+  },
+  "voiceHint": {
+    "message": "Czyta na głos tybetańskie słowa przyciskiem głośnika w oknie definicji. To bezpłatne pobranie o rozmiarze około {size} MB, które działa na Twoim komputerze, więc nic z tego, co czytasz, nie jest nigdzie wysyłane."
+  },
+  "voiceSaving": {
+    "message": "Zapisywanie głosu…"
+  },
+  "voiceReady": {
+    "message": "Gotowe, działa offline"
+  },
+  "voicePermission": {
+    "message": "Zezwól na dostęp do {site}, aby pobrać głos."
+  },
+  "aboutVoice": {
+    "message": "Głos tybetański, pobierany tylko po włączeniu go w Opcjach:"
   }
 }

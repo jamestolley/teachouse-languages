@@ -205,7 +205,7 @@ async function main() {
     check("Pages without Tibetan are left alone", (await english.locator(WORD).count()) === 0);
 
     // The extension's own pages open without errors.
-    for (const pagePath of ["src/popup/index.html", "src/options/index.html", "pages/dictionary.html", "pages/words.html", "pages/welcome.html", "pages/reader.html"]) {
+    for (const pagePath of ["src/popup/index.html", "src/options/index.html", "pages/dictionary.html", "pages/words.html", "pages/welcome.html", "pages/reader.html", "pages/about.html"]) {
       const before = consoleErrors.length;
       const page = await context.newPage();
       await page.goto(`chrome-extension://${extensionId}/${pagePath}`);
@@ -213,6 +213,34 @@ async function main() {
       check(`${pagePath} opens without errors`, consoleErrors.length === before, consoleErrors.slice(before).join(" | ").slice(0, 200));
       await page.close();
     }
+
+    // Options lists every language, and the About page credits each one.
+    const options = await context.newPage();
+    await options.goto(`chrome-extension://${extensionId}/src/options/index.html`);
+    await options.waitForTimeout(1000);
+    const languageRows = await options.locator("#languageList .language-item").count();
+    check("Options lists Tibetan, Chinese and Japanese", languageRows === 3, `${languageRows} rows`);
+    const navLinks = await options.locator(".teahouse-page-nav a").count();
+    check("Options has the page menu", navLinks === 5, `${navLinks} links`);
+
+    // The color example follows the theme and the underline switch.
+    const firstWord = options.locator("#colorPreviewText .tibetan-extension-word").first();
+    const shade = () => firstWord.evaluate((el) => getComputedStyle(el).backgroundColor);
+    const vividShade = await shade();
+    await options.selectOption("#posColorTheme", "ocean");
+    const oceanShade = await shade();
+    await options.check("#posColorUnderline");
+    const underline = await firstWord.evaluate((el) => getComputedStyle(el).borderBottomWidth);
+    check("The color example changes with the theme", vividShade !== oceanShade, `${vividShade} then ${oceanShade}`);
+    check("The underline switch underlines the example", underline === "3px", underline);
+    await options.uncheck("#posColorUnderline");
+    await options.selectOption("#posColorTheme", "vivid");
+    await options.goto(`chrome-extension://${extensionId}/pages/about.html`);
+    await options.waitForTimeout(1000);
+    const credits = await options.locator("#aboutLanguages section").count();
+    const jmdict = await options.locator("#aboutLanguages", { hasText: "Electronic Dictionary Research" }).count();
+    check("The About page credits each language's dictionaries", credits === 3 && jmdict === 1, `${credits} sections`);
+    await options.close();
 
     // The reader annotates pasted text.
     const reader = await context.newPage();

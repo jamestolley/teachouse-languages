@@ -120,7 +120,7 @@
     "description": "Status line default"
   },
   "settingsSaved": {
-    "message": "Chrome 동기화 저장소에 저장했습니다.",
+    "message": "브라우저 동기화 저장소에 저장했습니다.",
     "description": "Status line after save"
   },
   "loadingDictionaries": {
@@ -288,11 +288,11 @@
     "description": "Browser tab title of the dictionary page"
   },
   "dictionaryHeading": {
-    "message": "사전",
+    "message": "단어 찾기",
     "description": "Main heading of the dictionary page"
   },
   "dictionaryIntro": {
-    "message": "티베트 문자, 와일리 표기 또는 영어로 단어를 찾아보세요.",
+    "message": "티베트 문자, 와일리 표기 또는 영어로 단어를 입력하면 뜻이 나옵니다. 별표를 누르면 '저장한 단어'에 보관됩니다.",
     "description": "Short explanation under the dictionary heading"
   },
   "dictionarySearchLabel": {
@@ -328,15 +328,15 @@
     "description": "Tooltip on a headword button that searches for that word"
   },
   "saveWord": {
-    "message": "내 단어에 저장",
+    "message": "'저장한 단어'에 저장",
     "description": "Label of the star button that saves a word to the user's word list"
   },
   "savedWord": {
-    "message": "내 단어에 저장됨 — 클릭하여 삭제",
+    "message": "'저장한 단어'에 있음 — 클릭하여 삭제",
     "description": "Label of the filled star button on a word that is already saved"
   },
   "myWordsButton": {
-    "message": "내 단어",
+    "message": "저장한 단어",
     "description": "Button/link that opens the saved word list"
   },
   "wordsDueBadgeTitle": {
@@ -344,19 +344,19 @@
     "description": "Tooltip on the popup badge showing how many saved words are due for review"
   },
   "wordsPageTitle": {
-    "message": "내 단어 — Teahouse Languages",
+    "message": "저장한 단어 — Teahouse Languages",
     "description": "Browser tab title of the saved word list page"
   },
   "wordsHeading": {
-    "message": "내 단어",
+    "message": "저장한 단어",
     "description": "Main heading of the saved word list page"
   },
   "wordsIntro": {
-    "message": "읽는 중이나 사전에서 별표한 단어입니다.",
+    "message": "읽는 중이나 사전에서 별표한 단어입니다. 잊어버리기 직전에 다시 나오는 낱말 카드로 여기서 복습하세요.",
     "description": "Short explanation under the word list heading"
   },
   "wordsFilterLabel": {
-    "message": "내 단어 필터",
+    "message": "저장한 단어 필터",
     "description": "Label and placeholder of the box that filters saved words"
   },
   "wordsSort": {
@@ -468,7 +468,7 @@
     "description": "Note shown during a practice round"
   },
   "reviewBack": {
-    "message": "내 단어로 돌아가기",
+    "message": "저장한 단어로 돌아가기",
     "description": "Button that returns from the finished review to the word list"
   },
   "stageAll": {
@@ -696,7 +696,7 @@
     "description": "Welcome page: heading for pinning the extension"
   },
   "welcomePinText": {
-    "message": "Chrome 도구 모음의 퍼즐 아이콘을 클릭한 다음 Teahouse Languages 옆의 핀을 클릭하세요. 메뉴에서 사전, 내 단어, 빠른 설정을 열 수 있습니다.",
+    "message": "브라우저 도구 모음의 퍼즐 아이콘을 클릭한 다음 Teahouse Languages를 도구 모음에 고정하세요. 메뉴에서 사전, 내 단어, 빠른 설정을 열 수 있습니다.",
     "description": "Welcome page: how to pin the extension to the toolbar"
   },
   "welcomeNextHeading": {
@@ -720,15 +720,15 @@
     "description": "Definition box: label before a note on an ending joined to the word (like འི)"
   },
   "readerButton": {
-    "message": "리더",
+    "message": "텍스트 붙여 넣고 번역",
     "description": "Popup and welcome page: button that opens the reader"
   },
   "readerTitle": {
-    "message": "리더",
+    "message": "텍스트 붙여 넣고 번역",
     "description": "Reader page: title"
   },
   "readerIntro": {
-    "message": "티베트어 텍스트를 붙여 넣거나 텍스트 파일을 열어 정의와 함께 읽으세요.",
+    "message": "티베트어, 중국어 또는 일본어 텍스트를 붙여 넣거나 텍스트 파일을 연 다음 단어를 클릭하면 뜻이 나옵니다.",
     "description": "Reader page: intro"
   },
   "readerPasteLabel": {
@@ -748,11 +748,164 @@
     "description": "Reader page: button that clears the text"
   },
   "readerPdfHint": {
-    "message": "PDF를 읽으시나요? Chrome에서 열고 모두 선택(Ctrl+A 또는 Cmd+A)한 뒤 복사해 여기에 붙여 넣으세요. 일부 PDF는 티베트어를 자체 글꼴 코드로 저장해 잘못된 글자로 복사되므로 아직 여기서 읽을 수 없습니다.",
+    "message": "PDF를 읽으시나요? 브라우저에서 열고 모두 선택(Ctrl+A 또는 Cmd+A)한 뒤 복사해 여기에 붙여 넣으세요. 일부 PDF는 티베트어를 자체 글꼴 코드로 저장해 잘못된 글자로 복사되므로 아직 여기서 읽을 수 없습니다.",
     "description": "Reader page: how to read a PDF"
   },
   "readerTooLong": {
     "message": "처음 100만 자만 표시됩니다.",
     "description": "Reader page: shown when the text was cut short"
+  },
+  "languagesTitle": {
+    "message": "언어"
+  },
+  "languagesHint": {
+    "message": "웹 페이지에서 읽을 언어를 선택하세요. 중국어와 일본어는 켜면 발행처에서 사전을 다운로드합니다."
+  },
+  "definitionLanguage": {
+    "message": "일본어 뜻풀이 언어"
+  },
+  "aboutLink": {
+    "message": "정보 및 사전 출처"
+  },
+  "languageIncluded": {
+    "message": "포함됨, 오프라인 사용 가능"
+  },
+  "languageNotDownloaded": {
+    "message": "다운로드 안 됨 (약 {size}MB)",
+    "description": "{size} is replaced with a number of megabytes"
+  },
+  "languageDownloading": {
+    "message": "다운로드 중… {percent}%",
+    "description": "{percent} is replaced with a number"
+  },
+  "languageSaving": {
+    "message": "사전 저장 중…"
+  },
+  "languageReady": {
+    "message": "항목 {count}개, {date} 사전",
+    "description": "{count} is a number of entries, {date} the dictionary's release date"
+  },
+  "languageReadyNoDate": {
+    "message": "항목 {count}개",
+    "description": "{count} is a number of entries"
+  },
+  "languageError": {
+    "message": "다운로드가 완료되지 않았습니다. 다시 시도하세요."
+  },
+  "languagePermission": {
+    "message": "사전을 다운로드하려면 {site}에 대한 액세스를 허용하세요.",
+    "description": "{site} is a web address such as www.mdbg.net"
+  },
+  "languageDownload": {
+    "message": "다운로드"
+  },
+  "languageUpdate": {
+    "message": "지금 업데이트"
+  },
+  "languageRemove": {
+    "message": "삭제"
+  },
+  "languageTurnOn": {
+    "message": "웹 페이지에서 {language} 읽기",
+    "description": "{language} is a language name; label for the on/off switch"
+  },
+  "aboutTitle": {
+    "message": "Teahouse Languages 정보"
+  },
+  "aboutIntro": {
+    "message": "Teahouse Languages는 어떤 웹 페이지에서든 다른 언어를 읽도록 도와줍니다. MIT 라이선스의 오픈 소스입니다."
+  },
+  "aboutDictionaries": {
+    "message": "사전 및 출처"
+  },
+  "aboutDictionariesIntro": {
+    "message": "이 사전들과 그것을 만드는 사람들이 없었다면 Teahouse Languages는 없었을 것입니다."
+  },
+  "aboutIncluded": {
+    "message": "확장 프로그램에 포함되어 있습니다."
+  },
+  "aboutDownloaded": {
+    "message": "언어를 켜면 발행처에서 다운로드되며 대략 한 달에 한 번 업데이트됩니다."
+  },
+  "aboutProjectPage": {
+    "message": "프로젝트 페이지"
+  },
+  "aboutLicenseNotice": {
+    "message": "라이선스 고지"
+  },
+  "extensionEnabledHint": {
+    "message": "도구 모음 아이콘을 클릭해서 켜거나 끌 수도 있습니다."
+  },
+  "posThemeEarth": {
+    "message": "어스"
+  },
+  "posThemeOcean": {
+    "message": "오션"
+  },
+  "posThemeContrast": {
+    "message": "고대비"
+  },
+  "posThemeColorblind": {
+    "message": "색각 이상 친화"
+  },
+  "posColorUnderline": {
+    "message": "단어를 칠하지 않고 밑줄로 표시"
+  },
+  "colorPreview": {
+    "message": "예시"
+  },
+  "colorPreviewGloss": {
+    "message": "타시는 아주 좋은 책을 샀다.",
+    "description": "Translation of the sample Tibetan sentence shown in the color preview"
+  },
+  "tibetanSettings": {
+    "message": "티베트어",
+    "description": "Heading for the settings that apply only to Tibetan; the language name"
+  },
+  "tibetanSettingsHint": {
+    "message": "이 설정은 티베트어에만 적용됩니다."
+  },
+  "speakWord": {
+    "message": "듣기"
+  },
+  "featuresHeading": {
+    "message": "각 페이지의 용도"
+  },
+  "featureDictionary": {
+    "message": "단어 찾기: 티베트 문자, 와일리 표기 또는 영어로 사전을 검색합니다."
+  },
+  "featureReader": {
+    "message": "텍스트 붙여 넣고 번역: 텍스트를 붙여 넣거나 파일을 열고 단어를 클릭하면 뜻이 나옵니다."
+  },
+  "featureWords": {
+    "message": "저장한 단어: 별표한 단어를 며칠, 몇 주 간격의 낱말 카드로 복습합니다."
+  },
+  "navAbout": {
+    "message": "정보"
+  },
+  "navMenuLabel": {
+    "message": "Teahouse Languages 페이지"
+  },
+  "tooltipFontSize": {
+    "message": "단어 팝업 글자 크기",
+    "description": "Number of pixels for the text in the pop-up that shows a word's definition"
+  },
+  "voiceHeading": {
+    "message": "티베트어 음성"
+  },
+  "voiceHint": {
+    "message": "정의 상자의 스피커 버튼으로 티베트어 단어를 소리 내어 읽어 줍니다. 약 {size}MB의 무료 다운로드이며 컴퓨터에서 실행되므로 읽는 내용이 어디에도 전송되지 않습니다."
+  },
+  "voiceSaving": {
+    "message": "음성을 저장하는 중…"
+  },
+  "voiceReady": {
+    "message": "준비됨, 오프라인으로 작동"
+  },
+  "voicePermission": {
+    "message": "음성을 다운로드하려면 {site}에 대한 액세스를 허용하세요."
+  },
+  "aboutVoice": {
+    "message": "티베트어 음성, 옵션에서 켤 때만 다운로드됨:"
   }
 }

@@ -120,7 +120,7 @@
     "description": "Status line default"
   },
   "settingsSaved": {
-    "message": "Opgeslagen in de Chrome-synchronisatieopslag.",
+    "message": "Opgeslagen in de synchronisatieopslag van de browser.",
     "description": "Status line after save"
   },
   "loadingDictionaries": {
@@ -288,11 +288,11 @@
     "description": "Browser tab title of the dictionary page"
   },
   "dictionaryHeading": {
-    "message": "Woordenboek",
+    "message": "Woord opzoeken",
     "description": "Main heading of the dictionary page"
   },
   "dictionaryIntro": {
-    "message": "Zoek een woord op in Tibetaans schrift, in Wylie of in het Engels.",
+    "message": "Typ een woord in Tibetaans schrift, Wylie of Engels om de betekenissen te zien. Geef een woord een ster om het in Opgeslagen woorden te bewaren.",
     "description": "Short explanation under the dictionary heading"
   },
   "dictionarySearchLabel": {
@@ -328,15 +328,15 @@
     "description": "Tooltip on a headword button that searches for that word"
   },
   "saveWord": {
-    "message": "Opslaan in mijn woorden",
+    "message": "Bewaren in Opgeslagen woorden",
     "description": "Label of the star button that saves a word to the user's word list"
   },
   "savedWord": {
-    "message": "Opgeslagen in mijn woorden — klik om te verwijderen",
+    "message": "In Opgeslagen woorden — klik om te verwijderen",
     "description": "Label of the filled star button on a word that is already saved"
   },
   "myWordsButton": {
-    "message": "Mijn woorden",
+    "message": "Opgeslagen woorden",
     "description": "Button/link that opens the saved word list"
   },
   "wordsDueBadgeTitle": {
@@ -344,19 +344,19 @@
     "description": "Tooltip on the popup badge showing how many saved words are due for review"
   },
   "wordsPageTitle": {
-    "message": "Mijn woorden — Teahouse Languages",
+    "message": "Opgeslagen woorden — Teahouse Languages",
     "description": "Browser tab title of the saved word list page"
   },
   "wordsHeading": {
-    "message": "Mijn woorden",
+    "message": "Opgeslagen woorden",
     "description": "Main heading of the saved word list page"
   },
   "wordsIntro": {
-    "message": "Woorden die je tijdens het lezen of in het woordenboek met een ster hebt gemarkeerd.",
+    "message": "Woorden die je tijdens het lezen of in het woordenboek een ster gaf. Herhaal ze hier met flashcards die elk woord terugbrengen vlak voordat je het zou vergeten.",
     "description": "Short explanation under the word list heading"
   },
   "wordsFilterLabel": {
-    "message": "Mijn woorden filteren",
+    "message": "Opgeslagen woorden filteren",
     "description": "Label and placeholder of the box that filters saved words"
   },
   "wordsSort": {
@@ -468,7 +468,7 @@
     "description": "Note shown during a practice round"
   },
   "reviewBack": {
-    "message": "Terug naar mijn woorden",
+    "message": "Terug naar opgeslagen woorden",
     "description": "Button that returns from the finished review to the word list"
   },
   "stageAll": {
@@ -696,7 +696,7 @@
     "description": "Welcome page: heading for pinning the extension"
   },
   "welcomePinText": {
-    "message": "Klik op het puzzelstukje in de werkbalk van Chrome en daarna op de punaise naast Teahouse Languages. Het menu bevat het woordenboek, je woorden en snelle instellingen.",
+    "message": "Klik op het puzzelstukje in de werkbalk van je browser en maak Teahouse Languages vast aan de werkbalk. Het menu bevat het woordenboek, je woorden en snelle instellingen.",
     "description": "Welcome page: how to pin the extension to the toolbar"
   },
   "welcomeNextHeading": {
@@ -720,15 +720,15 @@
     "description": "Definition box: label before a note on an ending joined to the word (like འི)"
   },
   "readerButton": {
-    "message": "Lezer",
+    "message": "Tekst plakken om te vertalen",
     "description": "Popup and welcome page: button that opens the reader"
   },
   "readerTitle": {
-    "message": "Lezer",
+    "message": "Tekst plakken om te vertalen",
     "description": "Reader page: title"
   },
   "readerIntro": {
-    "message": "Plak Tibetaanse tekst of open een tekstbestand om het met definities te lezen.",
+    "message": "Plak Tibetaanse, Chinese of Japanse tekst, of open een tekstbestand, en klik op een woord om te zien wat het betekent.",
     "description": "Reader page: intro"
   },
   "readerPasteLabel": {
@@ -748,11 +748,164 @@
     "description": "Reader page: button that clears the text"
   },
   "readerPdfHint": {
-    "message": "Een pdf lezen? Open hem in Chrome, selecteer alles (Ctrl+A of Cmd+A), kopieer en plak hem hier. Sommige pdf's slaan Tibetaans op in eigen lettertypecodes en worden als verkeerde letters gekopieerd; die kunnen hier nog niet gelezen worden.",
+    "message": "Een pdf lezen? Open hem in je browser, selecteer alles (Ctrl+A of Cmd+A), kopieer en plak hem hier. Sommige pdf's slaan Tibetaans op in eigen lettertypecodes en worden als verkeerde letters gekopieerd; die kunnen hier nog niet gelezen worden.",
     "description": "Reader page: how to read a PDF"
   },
   "readerTooLong": {
     "message": "Alleen de eerste miljoen tekens worden getoond.",
     "description": "Reader page: shown when the text was cut short"
+  },
+  "languagesTitle": {
+    "message": "Talen"
+  },
+  "languagesHint": {
+    "message": "Kies de talen die je op webpagina's wilt lezen. Voor Chinees en Japans wordt het woordenboek bij de uitgever gedownload als je ze aanzet."
+  },
+  "definitionLanguage": {
+    "message": "Japanse definities in"
+  },
+  "aboutLink": {
+    "message": "Over en bronvermelding woordenboeken"
+  },
+  "languageIncluded": {
+    "message": "Inbegrepen, werkt offline"
+  },
+  "languageNotDownloaded": {
+    "message": "Niet gedownload (ongeveer {size} MB)",
+    "description": "{size} is replaced with a number of megabytes"
+  },
+  "languageDownloading": {
+    "message": "Downloaden… {percent}%",
+    "description": "{percent} is replaced with a number"
+  },
+  "languageSaving": {
+    "message": "Woordenboek opslaan…"
+  },
+  "languageReady": {
+    "message": "{count} items, woordenboek van {date}",
+    "description": "{count} is a number of entries, {date} the dictionary's release date"
+  },
+  "languageReadyNoDate": {
+    "message": "{count} items",
+    "description": "{count} is a number of entries"
+  },
+  "languageError": {
+    "message": "Het downloaden is niet voltooid. Probeer het opnieuw."
+  },
+  "languagePermission": {
+    "message": "Sta toegang tot {site} toe om het woordenboek te downloaden.",
+    "description": "{site} is a web address such as www.mdbg.net"
+  },
+  "languageDownload": {
+    "message": "Downloaden"
+  },
+  "languageUpdate": {
+    "message": "Nu bijwerken"
+  },
+  "languageRemove": {
+    "message": "Verwijderen"
+  },
+  "languageTurnOn": {
+    "message": "{language} lezen op webpagina's",
+    "description": "{language} is a language name; label for the on/off switch"
+  },
+  "aboutTitle": {
+    "message": "Over Teahouse Languages"
+  },
+  "aboutIntro": {
+    "message": "Teahouse Languages helpt je andere talen te lezen op elke webpagina. Het is open source onder de MIT-licentie."
+  },
+  "aboutDictionaries": {
+    "message": "Woordenboeken en bronvermelding"
+  },
+  "aboutDictionariesIntro": {
+    "message": "Zonder deze woordenboeken en de mensen die ze maken zou Teahouse Languages niet bestaan."
+  },
+  "aboutIncluded": {
+    "message": "Meegeleverd met de extensie."
+  },
+  "aboutDownloaded": {
+    "message": "Gedownload bij de uitgever als je de taal aanzet, en ongeveer één keer per maand bijgewerkt."
+  },
+  "aboutProjectPage": {
+    "message": "Projectpagina"
+  },
+  "aboutLicenseNotice": {
+    "message": "Licentievermelding"
+  },
+  "extensionEnabledHint": {
+    "message": "Je kunt hem ook aan- of uitzetten met het pictogram in de werkbalk."
+  },
+  "posThemeEarth": {
+    "message": "Aarde"
+  },
+  "posThemeOcean": {
+    "message": "Oceaan"
+  },
+  "posThemeContrast": {
+    "message": "Hoog contrast"
+  },
+  "posThemeColorblind": {
+    "message": "Kleurenblindvriendelijk"
+  },
+  "posColorUnderline": {
+    "message": "Woorden onderstrepen in plaats van inkleuren"
+  },
+  "colorPreview": {
+    "message": "Voorbeeld"
+  },
+  "colorPreviewGloss": {
+    "message": "Tashi heeft een heel goed boek gekocht.",
+    "description": "Translation of the sample Tibetan sentence shown in the color preview"
+  },
+  "tibetanSettings": {
+    "message": "Tibetaans",
+    "description": "Heading for the settings that apply only to Tibetan; the language name"
+  },
+  "tibetanSettingsHint": {
+    "message": "Deze instellingen gelden alleen voor Tibetaans."
+  },
+  "speakWord": {
+    "message": "Luisteren"
+  },
+  "featuresHeading": {
+    "message": "Waar elke pagina voor is"
+  },
+  "featureDictionary": {
+    "message": "Woord opzoeken: zoek in de woordenboeken in Tibetaans schrift, Wylie of Engels."
+  },
+  "featureReader": {
+    "message": "Tekst plakken om te vertalen: plak tekst of open een tekstbestand en klik op een woord om de betekenis te zien."
+  },
+  "featureWords": {
+    "message": "Opgeslagen woorden: je woorden met een ster, met flashcards verspreid over dagen en weken."
+  },
+  "navAbout": {
+    "message": "Over"
+  },
+  "navMenuLabel": {
+    "message": "Pagina's van Teahouse Languages"
+  },
+  "tooltipFontSize": {
+    "message": "Tekstgrootte in woordpop-ups",
+    "description": "Number of pixels for the text in the pop-up that shows a word's definition"
+  },
+  "voiceHeading": {
+    "message": "Tibetaanse stem"
+  },
+  "voiceHint": {
+    "message": "Leest Tibetaanse woorden voor met de luidsprekerknop in het definitievenster. Het is een gratis download van ongeveer {size} MB en draait op je computer, dus niets van wat je leest wordt ergens naartoe gestuurd."
+  },
+  "voiceSaving": {
+    "message": "Stem opslaan…"
+  },
+  "voiceReady": {
+    "message": "Klaar, werkt offline"
+  },
+  "voicePermission": {
+    "message": "Sta toegang tot {site} toe om de stem te downloaden."
+  },
+  "aboutVoice": {
+    "message": "Tibetaanse stem, alleen gedownload als je hem in Opties aanzet:"
   }
 }

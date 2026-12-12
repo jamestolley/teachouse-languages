@@ -33,10 +33,15 @@
   margin-top: 12px;
 }
 
-.reader-file {
+/* A label styled as a button. ".reader-input label" above gives labels a
+   bottom margin and a lighter weight, which made this one shorter than the
+   buttons beside it, so undo both here. */
+.reader-input .reader-file {
   display: inline-flex;
   align-items: center;
   margin: 0;
+  font-weight: 700;
+  line-height: inherit;
   cursor: pointer;
 }
 

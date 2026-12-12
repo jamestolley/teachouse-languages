@@ -2,6 +2,7 @@
   const extension = globalThis.TibetanExtension || (globalThis.TibetanExtension = {});
 
   const MAX_PAUSED_SITES = 200;
+  const POS_THEMES = ["vivid", "soft", "earth", "ocean", "contrast", "colorblind"];
 
   function normalizeSettings(raw) {
     const defaults = extension.defaults.settings;
@@ -31,12 +32,39 @@
       merged.targetLanguage = defaults.targetLanguage;
     }
 
+    const catalog = extension.packCatalog;
+    if (!Array.isArray(merged.enabledLanguages)) {
+      merged.enabledLanguages = [...defaults.enabledLanguages];
+    } else if (catalog) {
+      merged.enabledLanguages = [...new Set(merged.enabledLanguages.filter((id) => catalog.get(id)))];
+    }
+
+    const definitionLanguages = catalog
+      ? new Set(catalog.ids().flatMap((id) => catalog.get(id).definitionLanguages))
+      : null;
+    if (typeof merged.definitionLanguage !== "string" || (definitionLanguages && !definitionLanguages.has(merged.definitionLanguage))) {
+      merged.definitionLanguage = defaults.definitionLanguage;
+    }
+
+    const tooltipSize = Number(merged.tooltipFontSize);
+    merged.tooltipFontSize = Number.isFinite(tooltipSize)
+      ? Math.min(28, Math.max(12, Math.round(tooltipSize)))
+      : defaults.tooltipFontSize;
+
     if (merged.tokenizerMode !== defaults.tokenizerMode) {
       merged.tokenizerMode = defaults.tokenizerMode;
     }
 
-    if (!["vivid", "soft", "underline"].includes(merged.posColorTheme)) {
+    // "Underline only" used to be a theme; it is now a style any theme can use.
+    if (merged.posColorTheme === "underline") {
       merged.posColorTheme = defaults.posColorTheme;
+      merged.posColorStyle = "underline";
+    }
+    if (!POS_THEMES.includes(merged.posColorTheme)) {
+      merged.posColorTheme = defaults.posColorTheme;
+    }
+    if (!["background", "underline"].includes(merged.posColorStyle)) {
+      merged.posColorStyle = defaults.posColorStyle;
     }
 
     const newWordsPerDay = Math.round(Number(merged.newWordsPerDay));

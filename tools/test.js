@@ -58,7 +58,8 @@ const pages = [
   { html: "pages/dictionary.html", js: "src/dictionary/index.js" },
   { html: "pages/words.html", js: "src/words/index.js" },
   { html: "pages/welcome.html", js: "src/welcome/index.js" },
-  { html: "pages/reader.html", js: "src/reader/index.js" }
+  { html: "pages/reader.html", js: "src/reader/index.js" },
+  { html: "pages/about.html", js: "src/about/index.js" }
 ];
 
 for (const page of pages) {
@@ -174,8 +175,49 @@ if (fs.existsSync(manifestPath)) {
   if (!manifest.includes('"src/shared/i18n.js"')) {
     errors.push("manifest.json content_scripts does not include src/shared/i18n.js");
   }
+  // One manifest serves Chrome and Firefox through "chromium:" and
+  // "firefox:" keys; check what each browser ends up with.
+  const { manifestFor } = require("./stage-unpacked");
+  const parsed = JSON.parse(manifest);
+  const chromeManifest = manifestFor("chrome", parsed);
+  const firefoxManifest = manifestFor("firefox", parsed);
+  if (!chromeManifest.background?.service_worker || chromeManifest.background.scripts || !chromeManifest.options_page || chromeManifest.browser_specific_settings) {
+    errors.push("manifest.json: the Chrome build needs a service worker and options_page, and no Firefox settings");
+  }
+  if (!firefoxManifest.background?.scripts?.length || firefoxManifest.background.service_worker || !firefoxManifest.options_ui?.page || !firefoxManifest.browser_specific_settings?.gecko?.id) {
+    errors.push("manifest.json: the Firefox build needs background scripts, options_ui and a gecko id");
+  }
+  if (JSON.stringify([chromeManifest, firefoxManifest]).match(/"(chromium|chrome|firefox|gecko):/)) {
+    errors.push("manifest.json: a browser-prefixed key was left in a browser's manifest");
+  }
 } else {
   errors.push("Missing manifest.json");
+}
+
+// The voice tokenizer in src/core/vits-tokenizer.js, against what the
+// Python VitsTokenizer gives for a small vocabulary.
+{
+  const vm = require("vm");
+  const context = {};
+  context.globalThis = context;
+  vm.createContext(context);
+  vm.runInContext(fs.readFileSync(path.join(root, "src/core/vits-tokenizer.js"), "utf8"), context);
+  const vocab = { "་": 0, "ཀ": 1, "ྲ": 2, "ི": 3, "ཤ": 4, "ས": 5, "ཱ": 6, "a": 7 };
+  const tokenizer = context.TibetanExtension.vitsTokenizer.create(vocab, { add_blank: true, normalize: true });
+  const same = (a, b) => JSON.stringify(Array.from(a)) === JSON.stringify(b);
+  const checks = [
+    ["blanks go between and around characters", same(tokenizer.encode("ཀྲ"), [0, 1, 0, 2, 0])],
+    ["characters the voice doesn't know are dropped", same(tokenizer.encode("ཀ།x"), [0, 1, 0])],
+    ["unknown capitals are tried in lower case", same(tokenizer.encode("A"), [0, 7, 0])],
+    ["a precomposed vowel is read as its parts", same(tokenizer.encode("\u0F73"), [0, 6, 0, 3, 0])],
+    ["text with nothing the voice knows gives no ids", same(tokenizer.encode("།"), [])],
+    ["add_blank false gives bare ids", same(context.TibetanExtension.vitsTokenizer.create(vocab, { add_blank: false }).encode("ཤིས"), [4, 3, 5])]
+  ];
+  for (const [label, ok] of checks) {
+    if (!ok) {
+      errors.push(`Voice tokenizer: ${label}`);
+    }
+  }
 }
 
 // Spaced-repetition scheduler in src/shared/wordList.js (FSRS via ts-fsrs).

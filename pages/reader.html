@@ -3,17 +3,18 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title data-i18n="readerTitle">Reader</title>
+    <title data-i18n="readerTitle">Paste text to translate</title>
     <link rel="stylesheet" href="../src/dictionary/index.css" />
     <link rel="stylesheet" href="../src/content/content.css" />
     <link rel="stylesheet" href="../src/reader/index.css" />
+    <link rel="stylesheet" href="../src/shared/page-nav.css" />
   </head>
   <body>
     <main class="dictionary-shell">
       <header class="hero">
         <p class="eyebrow"><span data-i18n="extensionName">Teahouse Languages</span></p>
-        <h1 data-i18n="readerTitle">Reader</h1>
-        <p class="intro" data-i18n="readerIntro">Paste Tibetan text, or open a text file, to read it with definitions.</p>
+        <h1 data-i18n="readerTitle">Paste text to translate</h1>
+        <p class="intro" data-i18n="readerIntro">Paste Tibetan, Chinese or Japanese text, or open a text file, then click any word to see what it means.</p>
       </header>
 
       <section class="reader-input" data-teahouse-skip>
@@ -28,7 +29,7 @@
           <button id="readerClear" class="welcome-button" type="button" data-i18n="readerClear">Clear</button>
         </div>
         <p id="readerStatus" class="reader-status" role="status"></p>
-        <p class="reader-hint" data-i18n="readerPdfHint">Reading a PDF? Open it in Chrome, select all (Ctrl+A or Cmd+A), copy and paste it here. Some PDFs store Tibetan in their own font codes and copy as the wrong letters; those can't be read here yet.</p>
+        <p class="reader-hint" data-i18n="readerPdfHint">Reading a PDF? Open it in your browser, select all (Ctrl+A or Cmd+A), copy and paste it here. Some PDFs store Tibetan in their own font codes and copy as the wrong letters; those can't be read here yet.</p>
       </section>
 
       <article id="readerOutput" class="reader-output" lang="bo"></article>
@@ -38,17 +39,23 @@
     <script src="../src/shared/constants.js"></script>
     <script src="../src/shared/i18n.js"></script>
     <script src="../src/shared/defaults.js"></script>
+    <script src="../src/shared/pack-catalog.js"></script>
     <script src="../src/shared/storage.js"></script>
     <script src="../src/shared/tibetan.js"></script>
+    <script src="../src/shared/cjk.js"></script>
     <script src="../src/shared/particles.js"></script>
     <script src="../src/languages/registry.js"></script>
     <script src="../src/languages/bo.js"></script>
+    <script src="../src/languages/zh.js"></script>
+    <script src="../src/languages/ja.js"></script>
+    <script src="../src/shared/speech.js"></script>
     <script src="../src/shared/wordList.js"></script>
     <script src="../src/shared/jsewts.js"></script>
     <script src="../src/shared/ewts-converter.js"></script>
     <script src="../src/content/replacement-engine.js"></script>
     <script src="../src/content/tooltip.js"></script>
     <script src="../src/content/content-script.js"></script>
+    <script src="../src/shared/page-nav.js"></script>
     <script src="../src/reader/index.js"></script>
   </body>
 </html>

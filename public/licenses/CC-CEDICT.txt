@@ -1,0 +1,22 @@
+CC-CEDICT
+=========
+
+Teahouse Languages reads Chinese with CC-CEDICT, a community-maintained
+Chinese-English dictionary published by MDBG.
+
+    Copyright (C) the CC-CEDICT contributors and MDBG
+    https://cc-cedict.org/wiki/
+    https://www.mdbg.net/chinese/dictionary?page=cedict
+
+CC-CEDICT is licensed under the Creative Commons Attribution-ShareAlike 4.0
+International License (CC BY-SA 4.0):
+
+    https://creativecommons.org/licenses/by-sa/4.0/
+    https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+The dictionary is not included in the Teahouse Languages package. When you
+turn Chinese on, the extension downloads the current file from MDBG
+(https://www.mdbg.net/chinese/export/cedict/cedict_1_0_ts_utf-8_mdbg.txt.gz)
+and keeps a copy in your browser. Teahouse converts the numbered pinyin to
+tone marks and indexes the entries for lookup; the definitions themselves
+are shown as published.

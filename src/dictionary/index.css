@@ -21,7 +21,7 @@ body {
     linear-gradient(180deg, #fbf6ec 0%, var(--paper) 62%, var(--paper-deep) 100%);
   background-attachment: fixed;
   color: var(--ink);
-  font: 16px/1.55 Georgia, "Palatino Linotype", serif;
+  font: 16px/1.55 "Noto Serif", "Palatino Linotype", Palatino, "Book Antiqua", Cambria, "Times New Roman", Georgia, serif;
 }
 
 input,
@@ -75,15 +75,6 @@ button {
 .intro {
   margin: 6px 0 0;
   color: var(--ink-soft);
-}
-
-.page-nav {
-  margin-top: 10px;
-}
-
-.page-nav a {
-  color: var(--clay);
-  font-weight: 700;
 }
 
 .search-panel {

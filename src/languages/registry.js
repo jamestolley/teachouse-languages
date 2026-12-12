@@ -45,6 +45,51 @@
     use(id) {
       currentId = packs.has(id) ? id : this.DEFAULT;
       return this.current();
+    },
+
+    // Reads several languages on one page. Segments come back as
+    // {type: "text"} or {type: "run", language}, one run per language.
+    // Chinese and Japanese share Han characters: a run with kana is
+    // Japanese, and a run of Han alone goes to `hint` ("zh" or "ja", from
+    // the page's lang attribute or whether it has kana anywhere).
+    reader(ids, hint) {
+      const list = (ids || []).filter((id) => packs.has(id)).map((id) => packs.get(id));
+      const byId = new Map(list.map((pack) => [pack.id, pack]));
+      const tibetan = byId.get("bo");
+      const chinese = byId.get("zh");
+      const japanese = byId.get("ja");
+      const cjkSplit = (japanese || chinese)?.splitRuns;
+      const kana = globalThis.TibetanExtension.cjk?.hasKana || (() => false);
+
+      function cjkLanguage(run) {
+        if (!japanese) return "zh";
+        if (!chinese) return "ja";
+        return kana(run) || hint === "ja" ? "ja" : "zh";
+      }
+
+      function splitCjk(text) {
+        if (!cjkSplit) {
+          return [{ type: "text", text }];
+        }
+        return cjkSplit(text).map((segment) =>
+          segment.type === "text" ? segment : { type: "run", text: segment.text, language: cjkLanguage(segment.text) }
+        );
+      }
+
+      return {
+        ids: list.map((pack) => pack.id),
+        pack: (id) => byId.get(id) || null,
+        containsText: (text) => list.some((pack) => pack.containsText(text)),
+        splitRuns(text) {
+          const first = tibetan
+            ? tibetan.splitRuns(String(text || "")).map((segment) =>
+                segment.type === "text" ? segment : { type: "run", text: segment.text, language: "bo" }
+              )
+            : [{ type: "text", text: String(text || "") }];
+          return first.flatMap((segment) => (segment.type === "text" ? splitCjk(segment.text) : [segment]))
+            .filter((segment) => segment.text);
+        }
+      };
     }
   };
 })();

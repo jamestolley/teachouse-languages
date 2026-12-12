@@ -25,8 +25,9 @@ module.exports = [
     }
   },
   {
-    // The background service worker is an ES module (manifest "type": "module").
-    files: ["src/background/service-worker.js"],
+    // The background service worker is an ES module (manifest "type": "module"),
+    // and so is the voice code it imports.
+    files: ["src/background/service-worker.js", "src/background/voice-store.js"],
     languageOptions: { sourceType: "module" }
   },
   {
@@ -36,6 +37,15 @@ module.exports = [
       sourceType: "commonjs",
       globals: globals.node
     }
+  },
+  {
+    files: ["tools/**/*.mjs"],
+    languageOptions: { ecmaVersion: "latest", sourceType: "module", globals: globals.node }
+  },
+  {
+    // Callbacks passed to page.evaluate() run inside the browser page.
+    files: ["tools/test-chrome.js"],
+    languageOptions: { globals: { ...globals.node, ...globals.browser } }
   },
   {
     rules: {

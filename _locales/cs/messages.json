@@ -120,7 +120,7 @@
     "description": "Status line default"
   },
   "settingsSaved": {
-    "message": "Uloženo do synchronizovaného úložiště Chrome.",
+    "message": "Uloženo do synchronizovaného úložiště prohlížeče.",
     "description": "Status line after save"
   },
   "loadingDictionaries": {
@@ -288,11 +288,11 @@
     "description": "Browser tab title of the dictionary page"
   },
   "dictionaryHeading": {
-    "message": "Slovník",
+    "message": "Vyhledat slovo",
     "description": "Main heading of the dictionary page"
   },
   "dictionaryIntro": {
-    "message": "Vyhledejte slovo v tibetském písmu, ve Wylieho přepisu nebo anglicky.",
+    "message": "Napište slovo tibetským písmem, ve Wylie nebo anglicky a uvidíte jeho významy. Hvězdičkou si slovo uložíte do Uložených slov.",
     "description": "Short explanation under the dictionary heading"
   },
   "dictionarySearchLabel": {
@@ -328,15 +328,15 @@
     "description": "Tooltip on a headword button that searches for that word"
   },
   "saveWord": {
-    "message": "Uložit do mých slov",
+    "message": "Uložit do Uložených slov",
     "description": "Label of the star button that saves a word to the user's word list"
   },
   "savedWord": {
-    "message": "Uloženo v mých slovech – kliknutím odeberete",
+    "message": "V Uložených slovech — klikněte pro odebrání",
     "description": "Label of the filled star button on a word that is already saved"
   },
   "myWordsButton": {
-    "message": "Moje slova",
+    "message": "Uložená slova",
     "description": "Button/link that opens the saved word list"
   },
   "wordsDueBadgeTitle": {
@@ -344,19 +344,19 @@
     "description": "Tooltip on the popup badge showing how many saved words are due for review"
   },
   "wordsPageTitle": {
-    "message": "Moje slova — Teahouse Languages",
+    "message": "Uložená slova — Teahouse Languages",
     "description": "Browser tab title of the saved word list page"
   },
   "wordsHeading": {
-    "message": "Moje slova",
+    "message": "Uložená slova",
     "description": "Main heading of the saved word list page"
   },
   "wordsIntro": {
-    "message": "Slova, která jste označili hvězdičkou při čtení nebo ve slovníku.",
+    "message": "Slova, která jste označili hvězdičkou při čtení nebo ve slovníku. Opakujte si je tu s kartičkami, které se vracejí těsně předtím, než byste je zapomněli.",
     "description": "Short explanation under the word list heading"
   },
   "wordsFilterLabel": {
-    "message": "Filtrovat moje slova",
+    "message": "Filtrovat uložená slova",
     "description": "Label and placeholder of the box that filters saved words"
   },
   "wordsSort": {
@@ -468,7 +468,7 @@
     "description": "Note shown during a practice round"
   },
   "reviewBack": {
-    "message": "Zpět na moje slova",
+    "message": "Zpět na uložená slova",
     "description": "Button that returns from the finished review to the word list"
   },
   "stageAll": {
@@ -696,7 +696,7 @@
     "description": "Welcome page: heading for pinning the extension"
   },
   "welcomePinText": {
-    "message": "Klikněte na ikonu dílku skládačky na liště Chromu a pak na špendlík u Teahouse Languages. Jeho nabídka obsahuje slovník, vaše slova a rychlá nastavení.",
+    "message": "Klikněte na ikonu dílku skládačky na liště prohlížeče a připněte Teahouse Languages na lištu. Jeho nabídka obsahuje slovník, vaše slova a rychlá nastavení.",
     "description": "Welcome page: how to pin the extension to the toolbar"
   },
   "welcomeNextHeading": {
@@ -720,15 +720,15 @@
     "description": "Definition box: label before a note on an ending joined to the word (like འི)"
   },
   "readerButton": {
-    "message": "Čtečka",
+    "message": "Vložit text k přeložení",
     "description": "Popup and welcome page: button that opens the reader"
   },
   "readerTitle": {
-    "message": "Čtečka",
+    "message": "Vložit text k přeložení",
     "description": "Reader page: title"
   },
   "readerIntro": {
-    "message": "Vložte tibetský text nebo otevřete textový soubor a čtěte ho s definicemi.",
+    "message": "Vložte tibetský, čínský nebo japonský text nebo otevřete textový soubor a klikněte na slovo, abyste viděli, co znamená.",
     "description": "Reader page: intro"
   },
   "readerPasteLabel": {
@@ -748,11 +748,164 @@
     "description": "Reader page: button that clears the text"
   },
   "readerPdfHint": {
-    "message": "Čtete PDF? Otevřete ho v Chromu, vyberte vše (Ctrl+A nebo Cmd+A), zkopírujte a vložte sem. Některá PDF ukládají tibetštinu ve vlastních kódech písma a zkopírují se jako špatná písmena; ta tu zatím přečíst nejdou.",
+    "message": "Čtete PDF? Otevřete ho v prohlížeči, vyberte vše (Ctrl+A nebo Cmd+A), zkopírujte a vložte sem. Některá PDF ukládají tibetštinu ve vlastních kódech písma a zkopírují se jako špatná písmena; ta tu zatím přečíst nejdou.",
     "description": "Reader page: how to read a PDF"
   },
   "readerTooLong": {
     "message": "Zobrazuje se jen prvních milion znaků.",
     "description": "Reader page: shown when the text was cut short"
+  },
+  "languagesTitle": {
+    "message": "Jazyky"
+  },
+  "languagesHint": {
+    "message": "Vyberte jazyky, které chcete číst na webových stránkách. Čínština a japonština si po zapnutí stáhnou slovník od vydavatele."
+  },
+  "definitionLanguage": {
+    "message": "Japonské definice v jazyce"
+  },
+  "aboutLink": {
+    "message": "O aplikaci a zdroje slovníků"
+  },
+  "languageIncluded": {
+    "message": "Součástí, funguje offline"
+  },
+  "languageNotDownloaded": {
+    "message": "Nestaženo (asi {size} MB)",
+    "description": "{size} is replaced with a number of megabytes"
+  },
+  "languageDownloading": {
+    "message": "Stahování… {percent} %",
+    "description": "{percent} is replaced with a number"
+  },
+  "languageSaving": {
+    "message": "Ukládání slovníku…"
+  },
+  "languageReady": {
+    "message": "Hesel: {count}, slovník z {date}",
+    "description": "{count} is a number of entries, {date} the dictionary's release date"
+  },
+  "languageReadyNoDate": {
+    "message": "Hesel: {count}",
+    "description": "{count} is a number of entries"
+  },
+  "languageError": {
+    "message": "Stahování nebylo dokončeno. Zkuste to znovu."
+  },
+  "languagePermission": {
+    "message": "Povolte přístup k {site}, aby šlo stáhnout slovník.",
+    "description": "{site} is a web address such as www.mdbg.net"
+  },
+  "languageDownload": {
+    "message": "Stáhnout"
+  },
+  "languageUpdate": {
+    "message": "Aktualizovat"
+  },
+  "languageRemove": {
+    "message": "Odebrat"
+  },
+  "languageTurnOn": {
+    "message": "Číst jazyk {language} na webových stránkách",
+    "description": "{language} is a language name; label for the on/off switch"
+  },
+  "aboutTitle": {
+    "message": "O Teahouse Languages"
+  },
+  "aboutIntro": {
+    "message": "Teahouse Languages vám pomáhá číst jiné jazyky na jakékoli webové stránce. Je to open source pod licencí MIT."
+  },
+  "aboutDictionaries": {
+    "message": "Slovníky a poděkování"
+  },
+  "aboutDictionariesIntro": {
+    "message": "Bez těchto slovníků a lidí, kteří je tvoří, by Teahouse Languages neexistoval."
+  },
+  "aboutIncluded": {
+    "message": "Součástí rozšíření."
+  },
+  "aboutDownloaded": {
+    "message": "Stahuje se od vydavatele po zapnutí jazyka a aktualizuje se zhruba jednou měsíčně."
+  },
+  "aboutProjectPage": {
+    "message": "Stránka projektu"
+  },
+  "aboutLicenseNotice": {
+    "message": "Licenční upozornění"
+  },
+  "extensionEnabledHint": {
+    "message": "Rozšíření můžete zapnout nebo vypnout také ikonou na panelu nástrojů."
+  },
+  "posThemeEarth": {
+    "message": "Země"
+  },
+  "posThemeOcean": {
+    "message": "Oceán"
+  },
+  "posThemeContrast": {
+    "message": "Vysoký kontrast"
+  },
+  "posThemeColorblind": {
+    "message": "Pro barvoslepé"
+  },
+  "posColorUnderline": {
+    "message": "Podtrhávat slova místo podbarvení"
+  },
+  "colorPreview": {
+    "message": "Příklad"
+  },
+  "colorPreviewGloss": {
+    "message": "Tashi koupil velmi dobrou knihu.",
+    "description": "Translation of the sample Tibetan sentence shown in the color preview"
+  },
+  "tibetanSettings": {
+    "message": "Tibetština",
+    "description": "Heading for the settings that apply only to Tibetan; the language name"
+  },
+  "tibetanSettingsHint": {
+    "message": "Tato nastavení platí jen pro tibetštinu."
+  },
+  "speakWord": {
+    "message": "Poslechnout"
+  },
+  "featuresHeading": {
+    "message": "K čemu je která stránka"
+  },
+  "featureDictionary": {
+    "message": "Vyhledat slovo: hledejte ve slovnících tibetským písmem, ve Wylie nebo anglicky."
+  },
+  "featureReader": {
+    "message": "Vložit text k přeložení: vložte text nebo otevřete textový soubor a klikněte na slovo pro jeho význam."
+  },
+  "featureWords": {
+    "message": "Uložená slova: slova s hvězdičkou, s opakováním na kartičkách rozloženým do dní a týdnů."
+  },
+  "navAbout": {
+    "message": "O aplikaci"
+  },
+  "navMenuLabel": {
+    "message": "Stránky Teahouse Languages"
+  },
+  "tooltipFontSize": {
+    "message": "Velikost textu v bublinách slov",
+    "description": "Number of pixels for the text in the pop-up that shows a word's definition"
+  },
+  "voiceHeading": {
+    "message": "Tibetský hlas"
+  },
+  "voiceHint": {
+    "message": "Čte tibetská slova nahlas tlačítkem reproduktoru v okně s definicí. Je to bezplatné stažení o velikosti asi {size} MB a běží ve vašem počítači, takže nic z toho, co čtete, se nikam neodesílá."
+  },
+  "voiceSaving": {
+    "message": "Ukládání hlasu…"
+  },
+  "voiceReady": {
+    "message": "Připraveno, funguje offline"
+  },
+  "voicePermission": {
+    "message": "Pro stažení hlasu povolte přístup k {site}."
+  },
+  "aboutVoice": {
+    "message": "Tibetský hlas, stažený jen pokud ho zapnete v Možnostech:"
   }
 }

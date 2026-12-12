@@ -1,0 +1,33 @@
+/* The menu at the top of every extension page (src/shared/page-nav.js). */
+.teahouse-page-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.teahouse-page-nav a {
+  display: inline-block;
+  padding: 6px 14px;
+  border: 1px solid rgba(122, 48, 42, 0.25);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  color: #7a302a;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+
+.teahouse-page-nav a:hover,
+.teahouse-page-nav a:focus-visible {
+  background: #fff;
+  border-color: #7a302a;
+}
+
+.teahouse-page-nav a[aria-current="page"] {
+  background: #7a302a;
+  border-color: #7a302a;
+  color: #fff;
+}

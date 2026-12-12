@@ -26,11 +26,12 @@ Tibetan is written without spaces between words, so finding where one word ends 
 READ
 • Word spacing: Tibetan on any web page is split into words with the botok word segmenter.
 • Instant definitions: click or hover a word for its meaning, Wylie transliteration and pronunciation.
-• Color by part of speech (optional) shows the shape of a sentence at a glance.
+• Color by part of speech (optional) shows the shape of a sentence at a glance, in six color themes, as shading or as underlines.
 • Translate a sentence: click the shad (།) at the end of any sentence to open it in Google Translate.
 • Copy and paste as usual: annotated text keeps the page's exact characters.
 • Pause any site from the toolbar button, or with the shortcut Alt+Shift+T.
-• Reader: paste Tibetan from a PDF or anywhere else, or open a text file, and read it with definitions.
+• Paste text to translate: paste Tibetan, Chinese or Japanese from a PDF or anywhere else, or open a text file, and read it with definitions.
+• Hear words read aloud with the speaker button in the pop-up: Chinese and Japanese with your browser's voices, Tibetan with a free voice you can download in Options that runs on your computer.
 
 LOOK UP
 • A full dictionary page: search by Tibetan script, Wylie or English.
@@ -53,8 +54,8 @@ Reading help, the dictionary, saving words and review are free, with no limit on
 
 The interface is available in English, Chinese (simplified and traditional), Japanese, Korean, Hindi, Russian, Ukrainian, Polish, Czech, German, French, Spanish, Italian, Dutch and Portuguese. Definitions are in English.
 
-Help, feedback and bug reports: https://tibetan.teahouselanguages.com/support.html
-Privacy policy: https://tibetan.teahouselanguages.com/privacy.html
+Help, feedback and bug reports: https://teahouselanguages.com/tibetan/support.html
+Privacy policy: https://teahouselanguages.com/tibetan/privacy.html
 
 More at https://teahouselanguages.com.
 ```
@@ -66,14 +67,14 @@ More at https://teahouselanguages.com.
 | Store icon | 128×128 | `public/icons/icon128.png` (already in the package) |
 | Screenshot 1 | 1280×800 | A Tibetan news or dharma page with spaced words and an open definition pop-up |
 | Screenshot 2 | 1280×800 | The Dictionary page with a search (e.g. "compassion") |
-| Screenshot 3 | 1280×800 | My words: stage tabs and the list |
+| Screenshot 3 | 1280×800 | Saved words: stage tabs and the list |
 | Screenshot 4 | 1280×800 | A flashcard review with the four grade buttons |
 | Screenshot 5 | 1280×800 | "Translate this sentence" pop-up on a shad |
 | Small promo tile | 440×280 | Icon, "Teahouse Languages", "Read Tibetan anywhere on the web" |
 | Marquee (optional) | 1400×560 | Same message, wider, with a Tibetan sentence |
 
-**Official URL / Homepage:** https://tibetan.teahouselanguages.com/
-**Support URL:** https://tibetan.teahouselanguages.com/support.html
+**Official URL / Homepage:** https://teahouselanguages.com/tibetan/
+**Support URL:** https://teahouselanguages.com/tibetan/support.html
 
 ## Privacy practices tab
 
@@ -89,9 +90,12 @@ Help people read and learn Tibetan on web pages: it splits Tibetan text into wor
 | --- | --- |
 | `storage` | Saves the user's settings (sync storage) and the words they choose to save, with their review history (local storage). |
 | `activeTab` | Lets the popup refresh the annotations on, or insert sample text into, the page the user is viewing, and read that page's hostname for "Pause on this site". |
+| `alarms` | Checks twice a day whether a downloaded Chinese or Japanese dictionary is more than 30 days old, and if so downloads the current file from its publisher. JMdict's licence asks apps to keep its data up to date. Nothing is checked or downloaded for languages the user hasn't turned on. |
+| Optional host permissions (`https://www.mdbg.net/*`, `*://ftp.edrdg.org/*`) | Requested only when the user turns on Chinese or Japanese in Options. They let the extension download the open dictionary for that language (CC-CEDICT from MDBG, JMdict from the EDRDG) straight from its publisher. The download is a plain file request with no cookies and nothing about the user or their pages. |
+| Optional host permissions (`https://huggingface.co/*`, `https://*.hf.co/*`) | Requested only when the user downloads the Tibetan voice in Options. They let the extension download the voice's model files (Meta's MMS Tibetan voice, about 114 MB) from Hugging Face, where they are hosted. The download is a plain file request with no cookies and nothing about the user or their pages. |
 | Host permission (content script on all URLs) | Tibetan text can appear on any website. The content script checks each page for Tibetan characters and, only if it finds some, sends that text to the extension's own background service worker, which splits it into words using the packaged dictionaries (kept in the browser's IndexedDB) and returns definitions to show on the page. Page content is processed locally and never stored or transmitted. |
 
-**Remote code:** No, I am not using remote code. All JavaScript and dictionary data are packaged in the extension.
+**Remote code:** No, I am not using remote code. All JavaScript is packaged in the extension. The Chinese and Japanese dictionaries are downloaded as data files (text and XML) when the user turns those languages on; they are parsed, never run. The optional Tibetan voice is a model file (ONNX) downloaded the same way and run by ONNX Runtime, whose JavaScript and WebAssembly are packaged in the extension; the model holds numbers, not code. The `wasm-unsafe-eval` content security policy lets the packaged WebAssembly run.
 
 **Data usage:** tick none of the data categories. The extension does not collect or transmit:
 personally identifiable information, health, financial, authentication, personal communications,
@@ -102,7 +106,7 @@ Certify all three statements:
 - I do not use or transfer user data for purposes that are unrelated to my item's single purpose.
 - I do not use or transfer user data to determine creditworthiness or for lending purposes.
 
-**Privacy policy URL:** https://tibetan.teahouselanguages.com/privacy.html
+**Privacy policy URL:** https://teahouselanguages.com/tibetan/privacy.html
 
 ## Distribution tab
 

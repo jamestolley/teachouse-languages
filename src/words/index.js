@@ -118,11 +118,31 @@
     return sorted;
   }
 
+  // Saved words can be Tibetan, Chinese or Japanese. Tibetan is romanized
+  // from the word itself; the others keep the reading saved with them.
+  function packOf(word) {
+    return extension.languages.get(word.lang || extension.languages.DEFAULT);
+  }
+
+  function romanize(word) {
+    if (word.lang && word.lang !== "bo") {
+      return word.reading || "";
+    }
+    return packOf(word).transliterate?.(word.headword) || "";
+  }
+
+  function pronounce(word) {
+    if (word.lang && word.lang !== "bo") {
+      return "";
+    }
+    return packOf(word).pronounce?.(word.headword) || "";
+  }
+
   function matchesFilter(word, query) {
     if (!query) {
       return true;
     }
-    return [word.headword, word.gloss, extension.languages.current().transliterate(word.headword)]
+    return [word.headword, word.gloss, romanize(word)]
       .filter(Boolean)
       .some((text) => text.toLowerCase().includes(query));
   }
@@ -167,17 +187,20 @@
     const head = createElement("div", "result-head");
 
     const headword = createElement("a", "result-headword", word.headword);
-    headword.lang = extension.languages.current().htmlLang;
-    headword.href = dictionaryUrl(word.headword);
+    headword.lang = packOf(word).htmlLang;
+    // The dictionary page searches Tibetan only.
+    if (!word.lang || word.lang === "bo") {
+      headword.href = dictionaryUrl(word.headword);
+    }
     headword.title = extension.i18n.getMessage("dictionaryLookUpWord");
     head.appendChild(headword);
 
     const extras = createElement("div", "result-extras");
-    const wylie = extension.languages.current().transliterate(word.headword);
+    const wylie = romanize(word);
     if (wylie) {
       extras.appendChild(createElement("span", "result-wylie", wylie));
     }
-    const phonetic = extension.languages.current().pronounce(word.headword);
+    const phonetic = pronounce(word);
     if (phonetic) {
       extras.appendChild(createElement("span", "result-phonetic", phonetic));
     }
@@ -288,8 +311,8 @@
     const header = ["Tibetan", "Wylie", "Phonetic", "Definition", "Saved", "Source"];
     const rows = sortWords(state.words).map((word) => [
       word.headword,
-      extension.languages.current().transliterate(word.headword),
-      extension.languages.current().pronounce(word.headword),
+      romanize(word),
+      pronounce(word),
       word.gloss,
       new Date(word.savedAt).toISOString().slice(0, 10),
       word.source?.url || ""
@@ -398,7 +421,11 @@
     session.revealed = false;
     ui.reviewProgress.textContent = `${session.done + 1} / ${session.total}`;
     ui.reviewHeadword.textContent = word.headword;
-    ui.reviewHeadword.href = dictionaryUrl(word.headword);
+    if (!word.lang || word.lang === "bo") {
+      ui.reviewHeadword.href = dictionaryUrl(word.headword);
+    } else {
+      ui.reviewHeadword.removeAttribute("href");
+    }
     ui.reviewAnswer.hidden = true;
     ui.reviewShow.hidden = false;
     ui.reviewGrades.hidden = true;
@@ -413,7 +440,7 @@
 
     const word = session.current;
     session.revealed = true;
-    ui.reviewRomanization.textContent = [extension.languages.current().transliterate(word.headword), extension.languages.current().pronounce(word.headword)]
+    ui.reviewRomanization.textContent = [romanize(word), pronounce(word)]
       .filter(Boolean)
       .join(" · ");
     ui.reviewGloss.textContent = word.gloss || "";

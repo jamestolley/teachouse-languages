@@ -84,7 +84,7 @@
   }
 
   // Star (save / unsave) and check mark (known / not known) for the word.
-  function createWordActions(headword, glosses) {
+  function createWordActions(headword, glosses, languageId, reading) {
     if (!extension.wordList || !headword) {
       return null;
     }
@@ -102,7 +102,7 @@
     setSaveState(save, false);
     actions.append(known, save);
 
-    const word = { headword, glosses, source: { url: window.location.href, title: document.title } };
+    const word = { headword, glosses, lang: languageId, reading, source: { url: window.location.href, title: document.title } };
     function show(record) {
       setSaveState(save, Boolean(record));
       setKnownState(known, Boolean(record?.known));
@@ -134,19 +134,49 @@
     return actions;
   }
 
+  // A speaker button for languages with a voice (Chinese and Japanese use
+  // the browser's own voices; Tibetan the voice downloaded in Options).
+  function createSpeakButton(text, language) {
+    if (!language.speechLang || !extension.speech?.canSpeak(language.speechLang)) {
+      return null;
+    }
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "tibetan-extension-tooltip-speak";
+    button.textContent = "🔊";
+    const label = extension.i18n.getMessage("speakWord", "Listen");
+    button.title = label;
+    button.setAttribute("aria-label", label);
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (!extension.speech.speak(text, language.speechLang)) {
+        button.remove();
+      }
+    });
+    return button;
+  }
+
   function renderTooltipContent(payload) {
-    const { term, lookupTerm, pos, posList, posInferred, entries, parts, settings } = payload;
+    const { term, lookupTerm, pos, posList, posInferred, entries, parts, settings, inflection } = payload;
+    const language = extension.languages.get(payload.language);
     const fragment = document.createDocumentFragment();
 
     const heading = document.createElement("div");
     heading.className = "tibetan-extension-tooltip-heading";
     const headingText = document.createElement("span");
     headingText.textContent = term;
+    headingText.lang = language.htmlLang;
     heading.appendChild(headingText);
     const savedGlosses = entries.length
       ? entries.flatMap((entry) => entry.glosses || [])
       : (parts || []).map((item) => `${item.part}་ ${item.gloss}`);
-    const actions = createWordActions(lookupTerm || term, savedGlosses);
+    const readings = [...new Set(entries.map((entry) => entry.reading).filter(Boolean))];
+    const actions = createWordActions(lookupTerm || term, savedGlosses, language.id, readings[0] || "");
+    const speaker = createSpeakButton(term, language);
+    if (speaker) {
+      heading.appendChild(speaker);
+    }
     if (actions) {
       heading.appendChild(actions);
     }
@@ -171,7 +201,15 @@
       }
     }
 
-    const language = extension.languages.current();
+    // Pinyin or kana from the dictionary entries (Chinese, Japanese).
+    if (readings.length) {
+      const readingEl = document.createElement("span");
+      readingEl.className = "tibetan-extension-tooltip-wylie";
+      readingEl.lang = language.id === "zh" ? "zh-Latn-pinyin" : language.htmlLang;
+      readingEl.textContent = readings.slice(0, 3).join(" · ");
+      extras.appendChild(readingEl);
+    }
+
     if (settings?.showWylie && language.transliterate) {
       const wylie = language.transliterate(term);
       if (wylie) {
@@ -194,6 +232,17 @@
 
     if (extras.childNodes.length) {
       fragment.appendChild(extras);
+    }
+
+    // A conjugated Japanese word: what it is a form of.
+    if (inflection && lookupTerm && lookupTerm !== term) {
+      const grammar = document.createElement("div");
+      grammar.className = "tibetan-extension-tooltip-grammar";
+      const label = document.createElement("strong");
+      label.lang = language.htmlLang;
+      label.textContent = lookupTerm;
+      grammar.append(label, document.createTextNode(` · ${inflection}`));
+      fragment.appendChild(grammar);
     }
 
     const particle = language.grammarNote?.(term, pos);
@@ -277,7 +326,8 @@
 
   const SENTENCE_PREVIEW_LENGTH = 220;
 
-  function renderSentenceContent({ sentence, url }) {
+  function renderSentenceContent({ sentence, url, language: languageId }) {
+    const language = extension.languages.get(languageId);
     const fragment = document.createDocumentFragment();
 
     const label = document.createElement("div");
@@ -287,9 +337,11 @@
 
     const preview = document.createElement("div");
     preview.className = "tibetan-extension-tooltip-sentence";
-    preview.lang = extension.languages.current().htmlLang;
+    preview.lang = language.htmlLang;
     preview.textContent =
-      sentence.length > SENTENCE_PREVIEW_LENGTH ? `${sentence.slice(0, SENTENCE_PREVIEW_LENGTH)}…` : `${sentence}།`;
+      sentence.length > SENTENCE_PREVIEW_LENGTH
+        ? `${sentence.slice(0, SENTENCE_PREVIEW_LENGTH)}…`
+        : `${sentence}${language.sentenceEnd.suffix || ""}`;
     fragment.appendChild(preview);
 
     const link = document.createElement("a");
@@ -303,9 +355,46 @@
     return fragment;
   }
 
-  function showContent(anchor, content) {
+  // Tibetan in the bubble is drawn at least at the "Minimum Tibetan font
+  // size" setting. Runs of Tibetan inside mixed text (word parts, particle
+  // notes, glosses) get their own lang="bo" span so the rule reaches them.
+  const TIBETAN_RUN = /[\u0F00-\u0FFF]+(?:[ \u00A0]+[\u0F00-\u0FFF]+)*/g;
+  let minTibetanFontSize = 0;
+  let tooltipFontSize = 16;
+
+  function markTibetan(root) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const texts = [];
+    while (walker.nextNode()) {
+      const text = walker.currentNode;
+      if (!text.parentElement?.closest('[lang="bo"]') && /[\u0F00-\u0FFF]/.test(text.data)) texts.push(text);
+    }
+    for (const text of texts) {
+      const pieces = [];
+      let last = 0;
+      for (const match of text.data.matchAll(TIBETAN_RUN)) {
+        if (match.index > last) pieces.push(document.createTextNode(text.data.slice(last, match.index)));
+        const span = document.createElement("span");
+        span.lang = "bo";
+        span.textContent = match[0];
+        pieces.push(span);
+        last = match.index + match[0].length;
+      }
+      if (last < text.data.length) pieces.push(document.createTextNode(text.data.slice(last)));
+      text.replaceWith(...pieces);
+    }
+  }
+
+  function showContent(anchor, content, settings) {
     const node = ensureTooltip();
-    node.innerHTML = "";
+    if (settings) {
+      minTibetanFontSize = Number(settings.minTibetanFontSize) || 0;
+      tooltipFontSize = Number(settings.tooltipFontSize) || 16;
+    }
+    node.style.setProperty("--teahouse-min-tibetan", `${minTibetanFontSize}px`);
+    node.style.setProperty("--teahouse-tooltip-size", `${tooltipFontSize}px`);
+    node.replaceChildren();
+    markTibetan(content);
     node.appendChild(content);
     node.classList.add(tooltipVisible);
     positionTooltip(anchor, node);
@@ -313,12 +402,12 @@
 
   extension.tooltip = {
     showTooltip(anchor, payload) {
-      showContent(anchor, renderTooltipContent(payload));
+      showContent(anchor, renderTooltipContent(payload), payload.settings);
     },
 
     // payload: { sentence, url } — the sentence a shad ends and its Google Translate link.
     showSentence(anchor, payload) {
-      showContent(anchor, renderSentenceContent(payload));
+      showContent(anchor, renderSentenceContent(payload), payload.settings);
     },
 
     hideTooltip() {

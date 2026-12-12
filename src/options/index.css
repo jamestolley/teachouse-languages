@@ -19,7 +19,7 @@ body {
     radial-gradient(circle at top right, rgba(191, 133, 32, 0.18), transparent 36%),
     linear-gradient(180deg, #fbf6ec 0%, var(--paper) 62%, var(--paper-deep) 100%);
   color: var(--ink);
-  font: 16px/1.55 Georgia, "Palatino Linotype", serif;
+  font: 16px/1.55 "Noto Serif", "Palatino Linotype", Palatino, "Book Antiqua", Cambria, "Times New Roman", Georgia, serif;
 }
 
 input,
@@ -218,4 +218,152 @@ select {
     align-items: flex-start;
     flex-direction: column;
   }
+}
+
+.language-item {
+  flex-wrap: wrap;
+}
+
+.language-item .dictionary-copy {
+  flex: 1 1 240px;
+}
+
+.language-native {
+  margin-left: 6px;
+  font-weight: 400;
+  color: rgba(40, 31, 23, 0.7);
+}
+
+.language-status.is-error {
+  color: #9b2c22;
+}
+
+.language-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.language-actions button {
+  padding: 4px 14px;
+  border: 1px solid var(--clay);
+  border-radius: 999px;
+  background: none;
+  color: var(--clay);
+  font: inherit;
+  cursor: pointer;
+}
+
+.language-actions button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.language-settings {
+  margin-top: 12px;
+}
+
+/* On/off switch at the top of the page. */
+.panel-power {
+  padding: 14px;
+}
+
+.toggle-row-main {
+  padding: 16px 18px;
+}
+
+.toggle-copy strong {
+  display: block;
+  font-size: 1.1rem;
+}
+
+.toggle-copy small {
+  color: rgba(40, 31, 23, 0.72);
+  font-size: 0.92rem;
+}
+
+.toggle-row-main input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+}
+
+.panel-subhead {
+  margin-top: 22px;
+}
+
+.panel-subhead h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.panel-subhead p {
+  margin: 6px 0 0;
+  color: rgba(40, 31, 23, 0.72);
+}
+
+/* Color coding example, colored by the content script's own CSS. */
+.color-preview {
+  margin-top: 18px;
+  padding: 16px 18px;
+  border: 1px solid rgba(40, 31, 23, 0.08);
+  border-radius: 18px;
+  background: #fff;
+  transition: opacity 120ms ease;
+}
+
+.color-preview.is-off {
+  opacity: 0.55;
+}
+
+.color-preview-label {
+  margin: 0;
+  color: rgba(40, 31, 23, 0.6);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.color-preview-text {
+  margin: 8px 0 2px;
+  font-size: 1.7rem;
+  line-height: 1.8;
+}
+
+.color-preview-gloss {
+  margin: 0;
+  color: rgba(40, 31, 23, 0.72);
+}
+
+.color-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.92rem;
+}
+
+.color-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.color-preview .color-swatch {
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  padding: 0;
+  cursor: default;
+}
+
+[data-tibetan-extension-pos-style="underline"] .color-swatch {
+  height: 0.4em;
+}
+
+.feature-list {
+  margin: 14px 0 0;
+  padding-left: 1.2rem;
+  line-height: 1.6;
 }

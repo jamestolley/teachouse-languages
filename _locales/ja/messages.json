@@ -120,7 +120,7 @@
     "description": "Status line default"
   },
   "settingsSaved": {
-    "message": "Chrome の同期ストレージに保存しました。",
+    "message": "ブラウザの同期ストレージに保存しました。",
     "description": "Status line after save"
   },
   "loadingDictionaries": {
@@ -288,11 +288,11 @@
     "description": "Browser tab title of the dictionary page"
   },
   "dictionaryHeading": {
-    "message": "辞書",
+    "message": "単語を調べる",
     "description": "Main heading of the dictionary page"
   },
   "dictionaryIntro": {
-    "message": "チベット文字、ワイリー方式、または英語で単語を調べます。",
+    "message": "チベット文字、ワイリー方式、または英語で単語を入力すると意味が表示されます。星を付けると「保存した単語」に入ります。",
     "description": "Short explanation under the dictionary heading"
   },
   "dictionarySearchLabel": {
@@ -328,15 +328,15 @@
     "description": "Tooltip on a headword button that searches for that word"
   },
   "saveWord": {
-    "message": "単語帳に保存",
+    "message": "「保存した単語」に保存",
     "description": "Label of the star button that saves a word to the user's word list"
   },
   "savedWord": {
-    "message": "単語帳に保存済み — クリックで削除",
+    "message": "「保存した単語」に保存済み — クリックで削除",
     "description": "Label of the filled star button on a word that is already saved"
   },
   "myWordsButton": {
-    "message": "単語帳",
+    "message": "保存した単語",
     "description": "Button/link that opens the saved word list"
   },
   "wordsDueBadgeTitle": {
@@ -344,19 +344,19 @@
     "description": "Tooltip on the popup badge showing how many saved words are due for review"
   },
   "wordsPageTitle": {
-    "message": "単語帳 — Teahouse Languages",
+    "message": "保存した単語 — Teahouse Languages",
     "description": "Browser tab title of the saved word list page"
   },
   "wordsHeading": {
-    "message": "単語帳",
+    "message": "保存した単語",
     "description": "Main heading of the saved word list page"
   },
   "wordsIntro": {
-    "message": "読書中や辞書で星を付けた単語です。",
+    "message": "読んでいるときや辞書で星を付けた単語です。忘れかけたころに出てくる単語カードで復習できます。",
     "description": "Short explanation under the word list heading"
   },
   "wordsFilterLabel": {
-    "message": "単語帳を絞り込む",
+    "message": "保存した単語を絞り込む",
     "description": "Label and placeholder of the box that filters saved words"
   },
   "wordsSort": {
@@ -468,7 +468,7 @@
     "description": "Note shown during a practice round"
   },
   "reviewBack": {
-    "message": "単語帳に戻る",
+    "message": "保存した単語に戻る",
     "description": "Button that returns from the finished review to the word list"
   },
   "stageAll": {
@@ -696,7 +696,7 @@
     "description": "Welcome page: heading for pinning the extension"
   },
   "welcomePinText": {
-    "message": "Chrome のツールバーにあるパズルのアイコンをクリックし、Teahouse Languages の横のピンをクリックします。メニューから辞書、保存した単語、クイック設定を開けます。",
+    "message": "ブラウザのツールバーにあるパズルのアイコンをクリックし、Teahouse Languages をツールバーに固定します。メニューから辞書、保存した単語、クイック設定を開けます。",
     "description": "Welcome page: how to pin the extension to the toolbar"
   },
   "welcomeNextHeading": {
@@ -720,15 +720,15 @@
     "description": "Definition box: label before a note on an ending joined to the word (like འི)"
   },
   "readerButton": {
-    "message": "リーダー",
+    "message": "テキストを貼り付けて訳す",
     "description": "Popup and welcome page: button that opens the reader"
   },
   "readerTitle": {
-    "message": "リーダー",
+    "message": "テキストを貼り付けて訳す",
     "description": "Reader page: title"
   },
   "readerIntro": {
-    "message": "チベット語のテキストを貼り付けるか、テキストファイルを開くと、定義付きで読めます。",
+    "message": "チベット語、中国語、日本語のテキストを貼り付けるか、テキストファイルを開いて、単語をクリックすると意味が表示されます。",
     "description": "Reader page: intro"
   },
   "readerPasteLabel": {
@@ -748,11 +748,164 @@
     "description": "Reader page: button that clears the text"
   },
   "readerPdfHint": {
-    "message": "PDF を読むときは、Chrome で開いてすべて選択（Ctrl+A または Cmd+A）し、コピーしてここに貼り付けてください。チベット語を独自のフォントコードで保存している PDF は文字化けしてコピーされるため、まだここでは読めません。",
+    "message": "PDF を読むときは、ブラウザで開いてすべて選択（Ctrl+A または Cmd+A）し、コピーしてここに貼り付けてください。チベット語を独自のフォントコードで保存している PDF は文字化けしてコピーされるため、まだここでは読めません。",
     "description": "Reader page: how to read a PDF"
   },
   "readerTooLong": {
     "message": "最初の 100 万文字だけを表示しています。",
     "description": "Reader page: shown when the text was cut short"
+  },
+  "languagesTitle": {
+    "message": "言語"
+  },
+  "languagesHint": {
+    "message": "ウェブページで読む言語を選びます。中国語と日本語は、オンにすると辞書を発行元からダウンロードします。"
+  },
+  "definitionLanguage": {
+    "message": "日本語の定義の言語"
+  },
+  "aboutLink": {
+    "message": "情報と辞書のクレジット"
+  },
+  "languageIncluded": {
+    "message": "同梱、オフラインで使用可"
+  },
+  "languageNotDownloaded": {
+    "message": "未ダウンロード（約 {size} MB）",
+    "description": "{size} is replaced with a number of megabytes"
+  },
+  "languageDownloading": {
+    "message": "ダウンロード中… {percent}%",
+    "description": "{percent} is replaced with a number"
+  },
+  "languageSaving": {
+    "message": "辞書を保存中…"
+  },
+  "languageReady": {
+    "message": "{count} 項目、{date} 版の辞書",
+    "description": "{count} is a number of entries, {date} the dictionary's release date"
+  },
+  "languageReadyNoDate": {
+    "message": "{count} 項目",
+    "description": "{count} is a number of entries"
+  },
+  "languageError": {
+    "message": "ダウンロードが完了しませんでした。もう一度お試しください。"
+  },
+  "languagePermission": {
+    "message": "辞書をダウンロードするには {site} へのアクセスを許可してください。",
+    "description": "{site} is a web address such as www.mdbg.net"
+  },
+  "languageDownload": {
+    "message": "ダウンロード"
+  },
+  "languageUpdate": {
+    "message": "今すぐ更新"
+  },
+  "languageRemove": {
+    "message": "削除"
+  },
+  "languageTurnOn": {
+    "message": "ウェブページで{language}を読む",
+    "description": "{language} is a language name; label for the on/off switch"
+  },
+  "aboutTitle": {
+    "message": "Teahouse Languages について"
+  },
+  "aboutIntro": {
+    "message": "Teahouse Languages は、どのウェブページでも他の言語を読む手助けをします。MIT ライセンスのオープンソースです。"
+  },
+  "aboutDictionaries": {
+    "message": "辞書とクレジット"
+  },
+  "aboutDictionariesIntro": {
+    "message": "これらの辞書と、それを作る人々がいなければ Teahouse Languages は存在しません。"
+  },
+  "aboutIncluded": {
+    "message": "拡張機能に同梱されています。"
+  },
+  "aboutDownloaded": {
+    "message": "言語をオンにすると発行元からダウンロードされ、月に一度ほど更新されます。"
+  },
+  "aboutProjectPage": {
+    "message": "プロジェクトページ"
+  },
+  "aboutLicenseNotice": {
+    "message": "ライセンス表示"
+  },
+  "extensionEnabledHint": {
+    "message": "ツールバーのアイコンをクリックしてもオン・オフを切り替えられます。"
+  },
+  "posThemeEarth": {
+    "message": "アース"
+  },
+  "posThemeOcean": {
+    "message": "オーシャン"
+  },
+  "posThemeContrast": {
+    "message": "ハイコントラスト"
+  },
+  "posThemeColorblind": {
+    "message": "色覚多様性に配慮"
+  },
+  "posColorUnderline": {
+    "message": "語を塗りつぶさずに下線で示す"
+  },
+  "colorPreview": {
+    "message": "例"
+  },
+  "colorPreviewGloss": {
+    "message": "タシはとても良い本を買った。",
+    "description": "Translation of the sample Tibetan sentence shown in the color preview"
+  },
+  "tibetanSettings": {
+    "message": "チベット語",
+    "description": "Heading for the settings that apply only to Tibetan; the language name"
+  },
+  "tibetanSettingsHint": {
+    "message": "これらの設定はチベット語にのみ適用されます。"
+  },
+  "speakWord": {
+    "message": "聞く"
+  },
+  "featuresHeading": {
+    "message": "各ページの使い方"
+  },
+  "featureDictionary": {
+    "message": "単語を調べる：チベット文字、ワイリー方式、英語で辞書を検索します。"
+  },
+  "featureReader": {
+    "message": "テキストを貼り付けて訳す：テキストを貼り付けるかファイルを開き、単語をクリックすると意味が表示されます。"
+  },
+  "featureWords": {
+    "message": "保存した単語：星を付けた単語を、日や週の間隔をあけた単語カードで復習します。"
+  },
+  "navAbout": {
+    "message": "情報"
+  },
+  "navMenuLabel": {
+    "message": "Teahouse Languages のページ"
+  },
+  "tooltipFontSize": {
+    "message": "単語ポップアップの文字サイズ",
+    "description": "Number of pixels for the text in the pop-up that shows a word's definition"
+  },
+  "voiceHeading": {
+    "message": "チベット語の音声"
+  },
+  "voiceHint": {
+    "message": "定義ボックスのスピーカーボタンでチベット語の単語を読み上げます。約 {size} MB の無料ダウンロードで、お使いのコンピューター上で動作するため、読んでいる内容がどこかに送信されることはありません。"
+  },
+  "voiceSaving": {
+    "message": "音声を保存しています…"
+  },
+  "voiceReady": {
+    "message": "準備完了、オフラインで動作します"
+  },
+  "voicePermission": {
+    "message": "音声をダウンロードするには {site} へのアクセスを許可してください。"
+  },
+  "aboutVoice": {
+    "message": "チベット語の音声（オプションでオンにした場合のみダウンロード）："
   }
 }

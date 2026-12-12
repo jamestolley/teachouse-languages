@@ -120,7 +120,7 @@
     "description": "Status line default"
   },
   "settingsSaved": {
-    "message": "Saved to Chrome sync storage.",
+    "message": "Saved to your browser's sync storage.",
     "description": "Status line after save"
   },
   "loadingDictionaries": {
@@ -288,11 +288,11 @@
     "description": "Browser tab title of the dictionary page"
   },
   "dictionaryHeading": {
-    "message": "Dictionary",
+    "message": "Look up a word",
     "description": "Main heading of the dictionary page"
   },
   "dictionaryIntro": {
-    "message": "Look up a word in Tibetan script, Wylie, or English.",
+    "message": "Type a word in Tibetan script, Wylie or English to see its definitions. Star a word to keep it in Saved words.",
     "description": "Short explanation under the dictionary heading"
   },
   "dictionarySearchLabel": {
@@ -328,15 +328,15 @@
     "description": "Tooltip on a headword button that searches for that word"
   },
   "saveWord": {
-    "message": "Save to my words",
+    "message": "Save to Saved words",
     "description": "Label of the star button that saves a word to the user's word list"
   },
   "savedWord": {
-    "message": "Saved to my words — click to remove",
+    "message": "In Saved words — click to remove",
     "description": "Label of the filled star button on a word that is already saved"
   },
   "myWordsButton": {
-    "message": "My words",
+    "message": "Saved words",
     "description": "Button/link that opens the saved word list"
   },
   "wordsDueBadgeTitle": {
@@ -344,19 +344,19 @@
     "description": "Tooltip on the popup badge showing how many saved words are due for review"
   },
   "wordsPageTitle": {
-    "message": "My words — Teahouse Languages",
+    "message": "Saved words — Teahouse Languages",
     "description": "Browser tab title of the saved word list page"
   },
   "wordsHeading": {
-    "message": "My words",
+    "message": "Saved words",
     "description": "Main heading of the saved word list page"
   },
   "wordsIntro": {
-    "message": "Words you've starred while reading or in the dictionary.",
+    "message": "Words you starred while reading or in the dictionary. Review them here with flashcards, which bring each word back just before you're likely to forget it.",
     "description": "Short explanation under the word list heading"
   },
   "wordsFilterLabel": {
-    "message": "Filter my words",
+    "message": "Filter saved words",
     "description": "Label and placeholder of the box that filters saved words"
   },
   "wordsSort": {
@@ -468,7 +468,7 @@
     "description": "Note shown during a practice round"
   },
   "reviewBack": {
-    "message": "Back to my words",
+    "message": "Back to saved words",
     "description": "Button that returns from the finished review to the word list"
   },
   "stageAll": {
@@ -696,7 +696,7 @@
     "description": "Welcome page: heading for pinning the extension"
   },
   "welcomePinText": {
-    "message": "Click the puzzle-piece icon in Chrome's toolbar, then the pin next to Teahouse Languages. Its menu has the dictionary, your words and quick settings.",
+    "message": "Click the puzzle-piece icon in your browser's toolbar, then pin Teahouse Languages to the toolbar. Its menu has the dictionary, your words and quick settings.",
     "description": "Welcome page: how to pin the extension to the toolbar"
   },
   "welcomeNextHeading": {
@@ -720,15 +720,15 @@
     "description": "Definition box: label before a note on an ending joined to the word (like འི)"
   },
   "readerButton": {
-    "message": "Reader",
+    "message": "Paste text to translate",
     "description": "Popup and welcome page: button that opens the reader"
   },
   "readerTitle": {
-    "message": "Reader",
+    "message": "Paste text to translate",
     "description": "Reader page: title"
   },
   "readerIntro": {
-    "message": "Paste Tibetan text, or open a text file, to read it with definitions.",
+    "message": "Paste Tibetan, Chinese or Japanese text, or open a text file, then click any word to see what it means.",
     "description": "Reader page: intro"
   },
   "readerPasteLabel": {
@@ -748,11 +748,167 @@
     "description": "Reader page: button that clears the text"
   },
   "readerPdfHint": {
-    "message": "Reading a PDF? Open it in Chrome, select all (Ctrl+A or Cmd+A), copy and paste it here. Some PDFs store Tibetan in their own font codes and copy as the wrong letters; those can't be read here yet.",
+    "message": "Reading a PDF? Open it in your browser, select all (Ctrl+A or Cmd+A), copy and paste it here. Some PDFs store Tibetan in their own font codes and copy as the wrong letters; those can't be read here yet.",
     "description": "Reader page: how to read a PDF"
   },
   "readerTooLong": {
     "message": "Only the first million characters are shown.",
     "description": "Reader page: shown when the text was cut short"
+  },
+  "languagesTitle": {
+    "message": "Languages"
+  },
+  "languagesHint": {
+    "message": "Choose the languages to read on web pages. Chinese and Japanese download their dictionary from its publisher when you turn them on."
+  },
+  "definitionLanguage": {
+    "message": "Japanese definitions in"
+  },
+  "aboutLink": {
+    "message": "About and dictionary credits"
+  },
+  "languageIncluded": {
+    "message": "Included, works offline"
+  },
+  "languageNotDownloaded": {
+    "message": "Not downloaded (about {size} MB)",
+    "description": "{size} is replaced with a number of megabytes"
+  },
+  "languageDownloading": {
+    "message": "Downloading… {percent}%",
+    "description": "{percent} is replaced with a number"
+  },
+  "languageSaving": {
+    "message": "Saving the dictionary…"
+  },
+  "languageReady": {
+    "message": "{count} entries, dictionary from {date}",
+    "description": "{count} is a number of entries, {date} the dictionary's release date"
+  },
+  "languageReadyNoDate": {
+    "message": "{count} entries",
+    "description": "{count} is a number of entries"
+  },
+  "languageError": {
+    "message": "The download didn't finish. Try again."
+  },
+  "languagePermission": {
+    "message": "Allow access to {site} to download the dictionary.",
+    "description": "{site} is a web address such as www.mdbg.net"
+  },
+  "languageDownload": {
+    "message": "Download"
+  },
+  "languageUpdate": {
+    "message": "Update now"
+  },
+  "languageRemove": {
+    "message": "Remove"
+  },
+  "languageTurnOn": {
+    "message": "Read {language} on web pages",
+    "description": "{language} is a language name; label for the on/off switch"
+  },
+  "aboutTitle": {
+    "message": "About Teahouse Languages"
+  },
+  "aboutIntro": {
+    "message": "Teahouse Languages helps you read other languages on any web page. It is open source under the MIT License."
+  },
+  "aboutDictionaries": {
+    "message": "Dictionaries and credits"
+  },
+  "aboutDictionariesIntro": {
+    "message": "Teahouse Languages would not exist without these dictionaries and the people who make them."
+  },
+  "aboutIncluded": {
+    "message": "Included with the extension."
+  },
+  "aboutDownloaded": {
+    "message": "Downloaded from its publisher when you turn the language on, and updated about once a month."
+  },
+  "aboutProjectPage": {
+    "message": "Project page"
+  },
+  "aboutLicenseNotice": {
+    "message": "License notice"
+  },
+  "extensionEnabledHint": {
+    "message": "You can also turn it on or off by clicking the toolbar icon."
+  },
+  "posThemeEarth": {
+    "message": "Earth"
+  },
+  "posThemeOcean": {
+    "message": "Ocean"
+  },
+  "posThemeContrast": {
+    "message": "High contrast"
+  },
+  "posThemeColorblind": {
+    "message": "Color-blind friendly"
+  },
+  "posColorUnderline": {
+    "message": "Underline words instead of shading them"
+  },
+  "colorPreview": {
+    "message": "Example"
+  },
+  "colorPreviewGloss": {
+    "message": "Tashi bought a very good book.",
+    "description": "Translation of the sample Tibetan sentence shown in the color preview"
+  },
+  "tibetanSettings": {
+    "message": "Tibetan",
+    "description": "Heading for the settings that apply only to Tibetan; the language name"
+  },
+  "tibetanSettingsHint": {
+    "message": "These settings apply only to Tibetan."
+  },
+  "speakWord": {
+    "message": "Listen"
+  },
+  "featuresHeading": {
+    "message": "What each page is for"
+  },
+  "featureDictionary": {
+    "message": "Look up a word: search the dictionaries in Tibetan script, Wylie or English."
+  },
+  "featureReader": {
+    "message": "Paste text to translate: paste text or open a text file, then click a word to see what it means."
+  },
+  "featureWords": {
+    "message": "Saved words: the words you starred, with flashcard review spaced over days and weeks."
+  },
+  "navAbout": {
+    "message": "About"
+  },
+  "navMenuLabel": {
+    "message": "Teahouse Languages pages"
+  },
+  "tooltipFontSize": {
+    "message": "Text size in word pop-ups",
+    "description": "Number of pixels for the text in the pop-up that shows a word's definition"
+  },
+  "voiceHeading": {
+    "message": "Tibetan voice"
+  },
+  "voiceHint": {
+    "message": "Reads Tibetan words aloud from the speaker button in the definition box. It's a free download of about {size} MB and runs on your computer, so nothing you read is sent anywhere.",
+    "description": "{size} is replaced with a number of megabytes"
+  },
+  "voiceSaving": {
+    "message": "Saving the voice…"
+  },
+  "voiceReady": {
+    "message": "Ready, works offline"
+  },
+  "voicePermission": {
+    "message": "Allow access to {site} to download the voice.",
+    "description": "{site} is a web address such as huggingface.co"
+  },
+  "aboutVoice": {
+    "message": "Tibetan voice, downloaded only if you turn it on in Options:",
+    "description": "Shown on the About page above the voice's credit"
   }
 }

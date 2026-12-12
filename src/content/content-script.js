@@ -15,6 +15,9 @@
     linkChoiceWord: null,
     linkChoiceAnchor: null,
     settings: null,
+    // The languages read on this page (registry reader): those turned on in
+    // Options whose dictionaries are ready.
+    reader: null,
     // Saved-word knowledge for highlighting: headwords known (or mastered)
     // and headwords saved but still being learned.
     knowledge: { known: new Set(), learning: new Set() },
@@ -60,11 +63,11 @@
     return true;
   }
 
-  function knowledgeClass(lookupKey) {
+  function knowledgeClass(lookupKey, languageId) {
     if (!state.settings?.highlightKnowledge) {
       return "";
     }
-    const key = language().normalizeLookupKey(lookupKey || "");
+    const key = packFor(languageId).normalizeLookupKey(lookupKey || "");
     if (state.knowledge.known.has(key)) {
       return "is-known";
     }
@@ -93,14 +96,14 @@
   // re-segmenting the document.
   function applyKnowledgeClasses() {
     document.querySelectorAll(`.${extension.constants.classes.word}`).forEach((element) => {
-      const knowledge = knowledgeClass(element.dataset.lookupKey);
+      const knowledge = knowledgeClass(element.dataset.lookupKey, element.dataset.lang);
       element.classList.toggle("is-known", knowledge === "is-known");
       element.classList.toggle("is-learning", knowledge === "is-learning");
     });
   }
 
   // text is the word exactly as the page has it (with its tsek, if any).
-  function createWordElement(token, text) {
+  function createWordElement(token, text, languageId) {
     const element = document.createElement("span");
     const posClass = state.settings?.colorByPos
       ? `tibetan-extension-word--${token.pos || "UNKNOWN"}`
@@ -109,7 +112,7 @@
       extension.constants.classes.word,
       token.matched ? extension.constants.classes.wordMatched : extension.constants.classes.wordUnmatched,
       posClass,
-      knowledgeClass(token.lookupKey || token.text)
+      knowledgeClass(token.lookupKey || token.text, languageId)
     ].filter(Boolean).join(" ");
     element.tabIndex = 0;
     element.setAttribute("role", "button");
@@ -118,26 +121,31 @@
     element.dataset.pos = token.pos || "";
     element.dataset.posList = (token.posList || []).join("|");
     element.dataset.posInferred = token.posInferred ? "1" : "";
+    element.dataset.lang = languageId;
+    element.lang = packFor(languageId).htmlLang;
+    if (token.inflection) {
+      element.dataset.inflection = token.inflection;
+    }
 
     // The page's own characters, so copied text matches the original.
     element.textContent = text;
 
-    if (state.settings?.minTibetanFontSize) {
+    if (state.settings?.minTibetanFontSize && packFor(languageId).minimumFontSize) {
       element.style.fontSize = `max(1em, ${state.settings.minTibetanFontSize}px)`;
     }
 
     return element;
   }
 
-  // The language pack for this page (src/languages), from settings.
-  function language() {
-    return extension.languages.current();
+  // The language pack for a word or run (src/languages).
+  function packFor(languageId) {
+    return extension.languages.get(languageId);
   }
 
   // Appends punctuation, wrapping each run of sentence-ending marks in a
   // focusable span that offers "Translate this sentence".
-  function appendPunctuation(fragment, text) {
-    text.split(language().sentenceEnd.pattern).forEach((part, index) => {
+  function appendPunctuation(fragment, text, languageId) {
+    text.split(packFor(languageId).sentenceEnd.pattern).forEach((part, index) => {
       if (!part) {
         return;
       }
@@ -150,6 +158,7 @@
       mark.tabIndex = 0;
       mark.setAttribute("role", "button");
       mark.title = extension.i18n.getMessage("translateSentence");
+      mark.dataset.lang = languageId;
       mark.textContent = part;
       fragment.appendChild(mark);
     });
@@ -165,7 +174,7 @@
     const range = document.createRange();
     range.setStart(block, 0);
     range.setEndAfter(mark);
-    const { trailing, marks, tidy } = language().sentenceEnd;
+    const { trailing, marks, tidy } = packFor(mark.dataset.lang).sentenceEnd;
     const parts = range.toString().replace(trailing, "").split(marks);
     return tidy((parts[parts.length - 1] || "").trim());
   }
@@ -187,23 +196,24 @@
     if (!sentence) {
       return;
     }
-    const { translateCode, sentenceEnd } = language();
+    const pack = packFor(mark.dataset.lang);
+    const { translateCode, sentenceEnd } = pack;
     const url = `https://translate.google.com/?sl=${encodeURIComponent(translateCode)}&tl=${encodeURIComponent(translateTargetLanguage())}&text=${encodeURIComponent(
       `${sentence}${sentenceEnd.suffix || ""}`
     )}&op=translate`;
-    extension.tooltip.showSentence(mark, { sentence, url });
+    extension.tooltip.showSentence(mark, { sentence, url, language: pack.id, settings: state.settings });
   }
 
   // Lays the run's tokens over its original text. The text is never changed:
   // word spacing is a CSS margin (class is-spaced), which copying ignores.
-  function appendTokens(fragment, run, tokens) {
+  function appendTokens(fragment, run, tokens, languageId) {
     let annotatedWords = 0;
-    const pieces = language().alignTokens(run, tokens);
+    const pieces = packFor(languageId).alignTokens(run, tokens);
 
     pieces.forEach((piece, index) => {
       const token = piece.token;
       if (token?.type === "word") {
-        const element = createWordElement(token, piece.text);
+        const element = createWordElement(token, piece.text, languageId);
         if (state.settings.insertSpaces && pieces[index + 1]?.token?.type === "word") {
           element.classList.add("is-spaced");
         }
@@ -213,7 +223,7 @@
       }
 
       if (token?.type === "punctuation") {
-        appendPunctuation(fragment, piece.text);
+        appendPunctuation(fragment, piece.text, languageId);
         return;
       }
 
@@ -241,6 +251,10 @@
     return response;
   }
 
+  // Caches are per language: the same characters read differently in Chinese
+  // and Japanese.
+  const cacheKey = (languageId, text) => `${languageId}\u0001${text}`;
+
   // Tokens and definitions depend on which dictionaries are on.
   function syncCachesWithSettings() {
     const key = JSON.stringify(state.settings?.enabledDictionaries || []);
@@ -251,22 +265,41 @@
     }
   }
 
-  function tibetanRunsOf(texts) {
-    const runs = new Set();
+  // Runs to segment, as language -> runs.
+  function runsOf(texts) {
+    const runs = new Map();
+    if (!state.reader) {
+      return runs;
+    }
     texts.forEach((text) => {
-      language().splitRuns(text || "").forEach((segment) => {
+      state.reader.splitRuns(text || "").forEach((segment) => {
         if (segment.type !== "text") {
-          runs.add(segment.text);
+          if (!runs.has(segment.language)) {
+            runs.set(segment.language, new Set());
+          }
+          runs.get(segment.language).add(segment.text);
         }
       });
     });
-    return [...runs];
+    return runs;
+  }
+
+  // The runs in `runs` (from runsOf) that have no tokens yet.
+  function missingRuns(runs) {
+    const missing = new Map();
+    runs.forEach((list, languageId) => {
+      const left = [...list].filter((run) => !state.tokenCache.has(cacheKey(languageId, run)));
+      if (left.length) {
+        missing.set(languageId, left);
+      }
+    });
+    return missing;
   }
 
   async function ensureTokens(runs) {
     syncCachesWithSettings();
-    const missing = runs.filter((run) => !state.tokenCache.has(run));
-    if (!missing.length) {
+    const missing = missingRuns(runs);
+    if (!missing.size) {
       return;
     }
 
@@ -277,28 +310,43 @@
       400
     );
     try {
-      const { tokens } = await lexiconRequest({ type: extension.constants.messages.lexiconSegment, runs: missing });
-      missing.forEach((run, index) => state.tokenCache.set(run, tokens[index] || []));
+      await Promise.all(
+        [...missing].map(async ([languageId, list]) => {
+          const { tokens } = await lexiconRequest({
+            type: extension.constants.messages.lexiconSegment,
+            language: languageId,
+            runs: list
+          });
+          list.forEach((run, index) => state.tokenCache.set(cacheKey(languageId, run), tokens[index] || []));
+        })
+      );
     } finally {
       window.clearTimeout(spinnerTimer);
     }
   }
 
-  async function lookupTerms(terms) {
+  async function lookupTerms(terms, languageId) {
     syncCachesWithSettings();
-    const missing = [...new Set(terms)].filter((term) => !state.lookupCache.has(term));
+    const missing = [...new Set(terms)].filter((term) => !state.lookupCache.has(cacheKey(languageId, term)));
     if (missing.length) {
-      const { entries } = await lexiconRequest({ type: extension.constants.messages.lexiconLookup, terms: missing });
-      missing.forEach((term, index) => state.lookupCache.set(term, uniqueEntries(entries[index] || [])));
+      const { entries } = await lexiconRequest({
+        type: extension.constants.messages.lexiconLookup,
+        language: languageId,
+        terms: missing
+      });
+      missing.forEach((term, index) => state.lookupCache.set(cacheKey(languageId, term), uniqueEntries(entries[index] || [])));
     }
-    return terms.map((term) => state.lookupCache.get(term) || []);
+    return terms.map((term) => state.lookupCache.get(cacheKey(languageId, term)) || []);
   }
 
   // Replaces a text node with annotated words, using tokens already fetched.
   // Returns null (and leaves the node alone) if any run has no tokens yet.
   function renderTextNode(textNode) {
-    const segments = language().splitRuns(textNode.textContent || "");
-    if (segments.some((segment) => segment.type !== "text" && !state.tokenCache.has(segment.text))) {
+    if (!state.reader) {
+      return null;
+    }
+    const segments = state.reader.splitRuns(textNode.textContent || "");
+    if (segments.some((segment) => segment.type !== "text" && !state.tokenCache.has(cacheKey(segment.language, segment.text)))) {
       return null;
     }
 
@@ -311,7 +359,12 @@
         return;
       }
 
-      annotatedWords += appendTokens(fragment, segment.text, state.tokenCache.get(segment.text));
+      annotatedWords += appendTokens(
+        fragment,
+        segment.text,
+        state.tokenCache.get(cacheKey(segment.language, segment.text)),
+        segment.language
+      );
     });
 
     extension.replacementEngine.replaceTextNode(textNode, fragment);
@@ -342,7 +395,7 @@
     const root = document.body || document.documentElement;
     const processed = root.querySelectorAll(`.${extension.constants.classes.processedNode}`);
     await ensureTokens(
-      tibetanRunsOf([
+      runsOf([
         ...Array.from(processed, (node) => node.dataset.originalText),
         ...extension.replacementEngine.collectTextNodes(root).map((node) => node.textContent)
       ])
@@ -353,10 +406,14 @@
       "data-tibetan-extension-pos-theme",
       state.settings.posColorTheme || "vivid"
     );
+    document.documentElement.setAttribute(
+      "data-tibetan-extension-pos-style",
+      state.settings.posColorStyle || "background"
+    );
 
     let nodes = extension.replacementEngine.collectTextNodes(root);
-    const late = tibetanRunsOf(nodes.map((node) => node.textContent)).filter((run) => !state.tokenCache.has(run));
-    if (late.length) {
+    const late = runsOf(nodes.map((node) => node.textContent));
+    if (missingRuns(late).size) {
       // The page changed while we waited.
       await ensureTokens(late);
       nodes = extension.replacementEngine.collectTextNodes(root);
@@ -393,7 +450,7 @@
       return [...nodes];
     };
 
-    await ensureTokens(tibetanRunsOf(collect().map((node) => node.textContent)));
+    await ensureTokens(runsOf(collect().map((node) => node.textContent)));
 
     // The page may have moved on while we waited, so collect again.
     collect().forEach((textNode) => {
@@ -422,7 +479,14 @@
     node.className = "teahouse-tibetan-loading";
     node.setAttribute("aria-live", "polite");
     node.setAttribute("aria-label", extension.i18n.getMessage("loadingAria"));
-    node.innerHTML = `<div class="teahouse-tibetan-spinner" role="status" aria-hidden="true"></div><span class="teahouse-tibetan-loading-text">${extension.i18n.getMessage("loadingDefault")}</span>`;
+    const spinner = document.createElement("div");
+    spinner.className = "teahouse-tibetan-spinner";
+    spinner.setAttribute("role", "status");
+    spinner.setAttribute("aria-hidden", "true");
+    const loadingText = document.createElement("span");
+    loadingText.className = "teahouse-tibetan-loading-text";
+    loadingText.textContent = extension.i18n.getMessage("loadingDefault");
+    node.append(spinner, loadingText);
     (document.body || document.documentElement).appendChild(node);
     state.spinner = node;
     return node;
@@ -446,9 +510,41 @@
     return Boolean(state.settings?.extensionEnabled) && !state.settings.pausedSites?.includes(location.hostname);
   }
 
-  function pageHasTibetan() {
+  function pageHasText() {
     const root = document.body || document.documentElement;
-    return Boolean(root) && language().containsText(root.textContent || "");
+    return Boolean(root) && Boolean(state.reader?.ids.length) && state.reader.containsText(root.textContent || "");
+  }
+
+  // Languages turned on in Options whose dictionaries are ready: Tibetan
+  // ships with the extension; the others once downloaded.
+  async function readyLanguages(settings) {
+    let packState = {};
+    try {
+      packState = (await chrome.storage.local.get(extension.constants.storageKeys.packState))[extension.constants.storageKeys.packState] || {};
+    } catch (_error) {
+      // Storage is unavailable once the extension context is invalidated.
+    }
+    return (settings.enabledLanguages || []).filter((id) => {
+      const pack = extension.packCatalog.get(id);
+      return pack && (pack.source === "bundled" || packState[id]?.installed);
+    });
+  }
+
+  // Han text alone can be Chinese or Japanese: go by the page's language,
+  // then by whether it has kana anywhere.
+  function pageLanguageHint() {
+    const declared = (document.documentElement.lang || document.body?.lang || "").toLowerCase();
+    if (declared.startsWith("ja")) return "ja";
+    if (declared.startsWith("zh")) return "zh";
+    return extension.cjk.hasKana((document.body || document.documentElement)?.textContent?.slice(0, 20000) || "") ? "ja" : "zh";
+  }
+
+  async function updateReader(settings) {
+    const ids = await readyLanguages(settings);
+    state.reader = extension.languages.reader(ids, ids.includes("zh") && ids.includes("ja") ? pageLanguageHint() : "");
+    extension.reading = state.reader;
+    // Pages that ask for one language (Options, the dictionary) use the first.
+    extension.languages.use(ids[0] || settings.targetLanguage);
   }
 
   // A full rescan of the page.
@@ -475,11 +571,11 @@
         state.needsFullScan = false;
         state.pendingRoots.clear();
         state.settings = await extension.storage.getSettings();
-        extension.languages.use(state.settings.targetLanguage);
+        await updateReader(state.settings);
 
-        // Most pages have no Tibetan: nothing to ask the background there. The
-        // mutation observer calls back here if Tibetan text appears later.
-        if (!activeOnThisPage() || !pageHasTibetan()) {
+        // Most pages have none of the languages: nothing to ask the background
+        // there. The mutation observer calls back here if such text appears.
+        if (!activeOnThisPage() || !pageHasText()) {
           return clearAnnotations();
         }
 
@@ -556,9 +652,13 @@
 
   // When a multi-syllable word has no definition, gloss its component
   // syllables so compounds like རྒྱལ་སྤྱི still teach the reader something.
-  async function lookupParts(term) {
+  async function lookupParts(term, languageId) {
+    const separator = packFor(languageId).syllableSeparator;
+    if (!separator) {
+      return [];
+    }
     const parts = (term || "")
-      .split("་")
+      .split(separator)
       .map((part) => part.trim())
       .filter((part) => part && /[\u0f20-\u0fbc]/u.test(part));
 
@@ -566,7 +666,7 @@
       return [];
     }
 
-    const entriesByPart = await lookupTerms(parts);
+    const entriesByPart = await lookupTerms(parts, languageId);
     const results = [];
     parts.forEach((part, index) => {
       const gloss = entriesByPart[index]
@@ -588,12 +688,13 @@
     const request = ++state.tooltipRequest;
     const term = wordElement.dataset.term || wordElement.textContent || "";
     const lookupTerm = wordElement.dataset.lookupKey || term;
+    const languageId = wordElement.dataset.lang || extension.languages.DEFAULT;
     let entries = [];
     let parts = [];
     try {
-      [entries] = await lookupTerms([lookupTerm]);
+      [entries] = await lookupTerms([lookupTerm], languageId);
       const hasGlosses = entries.some((entry) => (entry.glosses || []).length > 0);
-      parts = hasGlosses ? [] : await lookupParts(term);
+      parts = hasGlosses ? [] : await lookupParts(term, languageId);
     } catch (error) {
       if (!error?.contextInvalidated) {
         console.error("[Teahouse] lookup failed", error);
@@ -614,6 +715,8 @@
       posInferred: wordElement.dataset.posInferred === "1",
       entries,
       parts,
+      language: languageId,
+      inflection: wordElement.dataset.inflection || "",
       settings: state.settings
     });
   }
@@ -827,7 +930,7 @@
       const element = node instanceof Element ? node : node.parentElement;
       return (node instanceof Element || node instanceof Text)
         && !element?.closest(ignoreSelector)
-        && language().containsText(node.textContent || "");
+        && Boolean(state.reader?.containsText(node.textContent || ""));
     };
 
     if (mutation.type === "characterData") {
@@ -979,8 +1082,22 @@
 
     extension.storage.onSettingsChanged((settings) => {
       state.settings = settings;
-      extension.languages.use(settings.targetLanguage);
       scheduleRefresh();
+    });
+
+    // A language finished downloading (or was removed): read the page again.
+    chrome.storage.onChanged.addListener((changes, areaName) => {
+      const change = areaName === "local" && changes[extension.constants.storageKeys.packState];
+      if (!change || !extensionContextValid()) {
+        return;
+      }
+      const installed = (value) => JSON.stringify(Object.keys(value || {}).filter((id) => value[id]?.installed).sort());
+      const generations = (value) => JSON.stringify(Object.values(value || {}).map((item) => item?.installedAt || 0));
+      if (installed(change.oldValue) !== installed(change.newValue) || generations(change.oldValue) !== generations(change.newValue)) {
+        state.tokenCache.clear();
+        state.lookupCache.clear();
+        scheduleRefresh();
+      }
     });
 
     extension.wordList.onChanged((words) => {
@@ -998,17 +1115,22 @@
       const container = document.createElement("div");
       container.id = id;
       container.lang = "bo";
-      container.style.cssText = "margin:1rem;padding:1rem;border-radius:12px;background:#fff7e8;color:#2c2117;font:18px/1.6 Georgia,\"Palatino Linotype\",serif;";
-      container.innerHTML = `
-        <p class="teahouse-tibetan-test-heading" style="margin:0 0 .5rem;color:#7a2f2a;font-weight:700;"></p>
-        <p>བོད་སྐད་ཡིག་ལ་མི་མང་པོས་དགའ་པོ་བྱེད།</p>
-        <p>ཆོས་དང་ཞི་བདེ་ནི་གལ་ཆེན་པོ་རེད།</p>
-        <p>དགེ་རྒན་ཞིག་གིས་བོད་སྐད་བསླབས།</p>
-        <p>ཨོཾ་ག་ཏེ་ག་ཏེ་པཱ་ར་ག་ཏེ་པཱ་ར་སཾ་ག་ཏེ་བོ་དྷི་སྭཱ་ཧཱ།</p>
-      `;
-
-      container.querySelector(".teahouse-tibetan-test-heading").textContent =
-        extension.i18n.getMessage("testTextHeading");
+      container.style.cssText = "margin:1rem;padding:1rem;border-radius:12px;background:#fff7e8;color:#2c2117;font:18px/1.6 \"Noto Serif\",\"Palatino Linotype\",Palatino,\"Book Antiqua\",Cambria,\"Times New Roman\",Georgia,serif;";
+      const heading = document.createElement("p");
+      heading.className = "teahouse-tibetan-test-heading";
+      heading.style.cssText = "margin:0 0 .5rem;color:#7a2f2a;font-weight:700;";
+      heading.textContent = extension.i18n.getMessage("testTextHeading");
+      const samples = [
+        "བོད་སྐད་ཡིག་ལ་མི་མང་པོས་དགའ་པོ་བྱེད།",
+        "ཆོས་དང་ཞི་བདེ་ནི་གལ་ཆེན་པོ་རེད།",
+        "དགེ་རྒན་ཞིག་གིས་བོད་སྐད་བསླབས།",
+        "ཨོཾ་ག་ཏེ་ག་ཏེ་པཱ་ར་ག་ཏེ་པཱ་ར་སཾ་ག་ཏེ་བོ་དྷི་སྭཱ་ཧཱ།"
+      ].map((text) => {
+        const paragraph = document.createElement("p");
+        paragraph.textContent = text;
+        return paragraph;
+      });
+      container.append(heading, ...samples);
 
       const target = document.body || document.documentElement;
       target.insertBefore(container, target.firstChild);

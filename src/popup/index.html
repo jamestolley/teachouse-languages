@@ -12,12 +12,19 @@
         <h1><span data-i18n="extensionName">Teahouse Languages</span> <span lang="bo">བོད་ཡིག་ཇ་ཁང་།</span></h1>
       </header>
 
-      <section class="card">
+      <section class="card power-card">
+        <label class="toggle-row power-row" for="extensionEnabled">
+          <span data-i18n="extensionEnabled">Extension enabled</span>
+          <input id="extensionEnabled" type="checkbox" role="switch" />
+        </label>
+
         <label id="pauseSiteRow" class="toggle-row pause-row" for="pauseSite" hidden>
           <span><span data-i18n="pauseOnSite">Pause on this site</span> <small id="pauseSiteHost" class="pause-host"></small></span>
           <input id="pauseSite" type="checkbox" />
         </label>
+      </section>
 
+      <section id="settingsCard" class="card">
         <label class="toggle-row" for="insertSpaces">
           <span data-i18n="insertSpaces">Insert spaces between tokens</span>
           <input id="insertSpaces" type="checkbox" />
@@ -72,7 +79,7 @@
 
       <p id="popupStatus" class="status-line" role="status" aria-live="polite"></p>
       <p class="popup-footer">
-        <a href="https://tibetan.teahouselanguages.com/support.html" target="_blank" rel="noopener" data-i18n="helpHeading">Help &amp; feedback</a>
+        <a href="https://teahouselanguages.com/tibetan/support.html" target="_blank" rel="noopener" data-i18n="helpHeading">Help &amp; feedback</a>
         <span><span data-i18n="versionLabel">Version</span> <span id="extensionVersion"></span></span>
       </p>
     </main>
@@ -80,6 +87,7 @@
     <script src="../shared/constants.js"></script>
     <script src="../shared/i18n.js"></script>
     <script src="../shared/defaults.js"></script>
+    <script src="../shared/pack-catalog.js"></script>
     <script src="../shared/storage.js"></script>
     <script src="../shared/wordList.js"></script>
     <script src="./index.js"></script>
