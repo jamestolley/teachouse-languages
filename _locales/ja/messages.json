@@ -724,7 +724,7 @@
     "description": "Reader page: title"
   },
   "readerIntro": {
-    "message": "チベット語、中国語、日本語のテキストを貼り付けるか、テキストファイルを開いて、単語をクリックすると意味が表示されます。",
+    "message": "追加した言語の文章を貼り付けるか、テキストファイルを開いてから、単語をクリックすると意味が表示されます。",
     "description": "Reader page: intro"
   },
   "readerPasteLabel": {
@@ -964,5 +964,9 @@
   "wordsLanguageAll": {
     "message": "すべての言語",
     "description": "Saved words: list choice that shows every language's words"
+  },
+  "aboutOtherLanguages": {
+    "message": "追加できるすべての言語と辞書は、ウェブサイトに載っています。",
+    "description": "About page: link to the website's list of every language and its dictionaries"
   }
 }

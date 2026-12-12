@@ -724,7 +724,7 @@
     "description": "Reader page: title"
   },
   "readerIntro": {
-    "message": "तिब्बती, चीनी या जापानी टेक्स्ट चिपकाएँ या टेक्स्ट फ़ाइल खोलें, फिर किसी शब्द पर क्लिक करके उसका अर्थ देखें।",
+    "message": "जोड़ी गई किसी भाषा का पाठ चिपकाएँ या कोई टेक्स्ट फ़ाइल खोलें, फिर किसी भी शब्द पर क्लिक करके उसका अर्थ देखें।",
     "description": "Reader page: intro"
   },
   "readerPasteLabel": {
@@ -964,5 +964,9 @@
   "wordsLanguageAll": {
     "message": "सभी भाषाएँ",
     "description": "Saved words: list choice that shows every language's words"
+  },
+  "aboutOtherLanguages": {
+    "message": "आप जो भी भाषाएँ जोड़ सकते हैं, उनके शब्दकोशों के साथ, हमारी वेबसाइट पर दी गई हैं।",
+    "description": "About page: link to the website's list of every language and its dictionaries"
   }
 }

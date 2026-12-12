@@ -724,7 +724,7 @@
     "description": "Reader page: title"
   },
   "readerIntro": {
-    "message": "Plak Tibetaanse, Chinese of Japanse tekst, of open een tekstbestand, en klik op een woord om te zien wat het betekent.",
+    "message": "Plak tekst in een taal die je hebt toegevoegd, of open een tekstbestand, en klik op een woord om te zien wat het betekent.",
     "description": "Reader page: intro"
   },
   "readerPasteLabel": {
@@ -964,5 +964,9 @@
   "wordsLanguageAll": {
     "message": "Alle talen",
     "description": "Saved words: list choice that shows every language's words"
+  },
+  "aboutOtherLanguages": {
+    "message": "Alle talen die je kunt toevoegen, met hun woordenboeken, staan op onze website.",
+    "description": "About page: link to the website's list of every language and its dictionaries"
   }
 }

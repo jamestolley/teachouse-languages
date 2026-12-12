@@ -724,7 +724,7 @@
     "description": "Reader page: title"
   },
   "readerIntro": {
-    "message": "粘贴藏文、中文或日文文本，或打开文本文件，然后点击任意词查看意思。",
+    "message": "粘贴你已添加语言的文字，或打开一个文本文件，然后点击任意词语查看意思。",
     "description": "Reader page: intro"
   },
   "readerPasteLabel": {
@@ -964,5 +964,9 @@
   "wordsLanguageAll": {
     "message": "所有语言",
     "description": "Saved words: list choice that shows every language's words"
+  },
+  "aboutOtherLanguages": {
+    "message": "可添加的所有语言及其词典都列在我们的网站上。",
+    "description": "About page: link to the website's list of every language and its dictionaries"
   }
 }

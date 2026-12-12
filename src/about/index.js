@@ -16,9 +16,12 @@
     return anchor;
   }
 
+  // Some browsers have no name for a language and give back its code
+  // ("bo"); the catalog's English name is used then.
   function languageName(id, fallback) {
     try {
-      return new Intl.DisplayNames([chrome.i18n.getUILanguage() || "en"], { type: "language" }).of(id) || fallback;
+      const name = new Intl.DisplayNames([chrome.i18n.getUILanguage() || "en"], { type: "language" }).of(id);
+      return name && name.toLowerCase() !== id.toLowerCase() ? name : fallback;
     } catch (_error) {
       return fallback;
     }
@@ -49,8 +52,11 @@
     return item;
   }
 
-  function render() {
-    const sections = extension.packCatalog.ids().map((id) => {
+  // Only the languages the reader has added are credited here; the website
+  // lists the rest.
+  function render(settings) {
+    const enabled = extension.packCatalog.ids().filter((id) => settings.enabledLanguages.includes(id));
+    const sections = enabled.map((id) => {
       const pack = extension.packCatalog.get(id);
       const section = document.createElement("section");
       const heading = document.createElement("h3");
@@ -77,6 +83,7 @@
   document.addEventListener("DOMContentLoaded", () => {
     extension.i18n.localizePage();
     document.getElementById("aboutVersion").textContent = chrome.runtime.getManifest().version;
-    render();
+    extension.storage.getSettings().then(render);
+    extension.storage.onSettingsChanged(render);
   }, { once: true });
 })();

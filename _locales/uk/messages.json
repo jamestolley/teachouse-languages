@@ -724,7 +724,7 @@
     "description": "Reader page: title"
   },
   "readerIntro": {
-    "message": "Вставте текст тибетською, китайською чи японською або відкрийте текстовий файл і натисніть на слово, щоб побачити його значення.",
+    "message": "Вставте текст доданою мовою або відкрийте текстовий файл і натисніть на слово, щоб побачити його значення.",
     "description": "Reader page: intro"
   },
   "readerPasteLabel": {
@@ -964,5 +964,9 @@
   "wordsLanguageAll": {
     "message": "Усі мови",
     "description": "Saved words: list choice that shows every language's words"
+  },
+  "aboutOtherLanguages": {
+    "message": "Усі мови, які можна додати, та їхні словники перелічено на нашому сайті.",
+    "description": "About page: link to the website's list of every language and its dictionaries"
   }
 }

@@ -724,7 +724,7 @@
     "description": "Reader page: title"
   },
   "readerIntro": {
-    "message": "Vložte tibetský, čínský nebo japonský text nebo otevřete textový soubor a klikněte na slovo, abyste viděli, co znamená.",
+    "message": "Vložte text v jazyce, který jste přidali, nebo otevřete textový soubor a klikněte na slovo, abyste viděli, co znamená.",
     "description": "Reader page: intro"
   },
   "readerPasteLabel": {
@@ -964,5 +964,9 @@
   "wordsLanguageAll": {
     "message": "Všechny jazyky",
     "description": "Saved words: list choice that shows every language's words"
+  },
+  "aboutOtherLanguages": {
+    "message": "Všechny jazyky, které můžete přidat, i s jejich slovníky, najdete na našem webu.",
+    "description": "About page: link to the website's list of every language and its dictionaries"
   }
 }

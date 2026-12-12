@@ -724,7 +724,7 @@
     "description": "Reader page: title"
   },
   "readerIntro": {
-    "message": "Cole um texto em tibetano, chinês ou japonês, ou abra um arquivo de texto, e clique em qualquer palavra para ver o que significa.",
+    "message": "Cole um texto em um idioma que você adicionou, ou abra um arquivo de texto, e clique em qualquer palavra para ver o que ela significa.",
     "description": "Reader page: intro"
   },
   "readerPasteLabel": {
@@ -964,5 +964,9 @@
   "wordsLanguageAll": {
     "message": "Todos os idiomas",
     "description": "Saved words: list choice that shows every language's words"
+  },
+  "aboutOtherLanguages": {
+    "message": "Todos os idiomas que você pode adicionar, com seus dicionários, estão no nosso site.",
+    "description": "About page: link to the website's list of every language and its dictionaries"
   }
 }

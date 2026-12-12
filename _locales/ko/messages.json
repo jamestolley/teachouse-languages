@@ -724,7 +724,7 @@
     "description": "Reader page: title"
   },
   "readerIntro": {
-    "message": "티베트어, 중국어 또는 일본어 텍스트를 붙여 넣거나 텍스트 파일을 연 다음 단어를 클릭하면 뜻이 나옵니다.",
+    "message": "추가한 언어로 된 글을 붙여 넣거나 텍스트 파일을 연 다음, 단어를 클릭하면 뜻을 볼 수 있습니다.",
     "description": "Reader page: intro"
   },
   "readerPasteLabel": {
@@ -964,5 +964,9 @@
   "wordsLanguageAll": {
     "message": "모든 언어",
     "description": "Saved words: list choice that shows every language's words"
+  },
+  "aboutOtherLanguages": {
+    "message": "추가할 수 있는 모든 언어와 사전은 웹사이트에 있습니다.",
+    "description": "About page: link to the website's list of every language and its dictionaries"
   }
 }

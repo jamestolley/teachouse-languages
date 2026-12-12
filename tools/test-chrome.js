@@ -248,9 +248,10 @@ async function main() {
     await options.selectOption("#posColorTheme", "vivid");
     await options.goto(`chrome-extension://${extensionId}/pages/about.html`);
     await options.waitForTimeout(1000);
+    // Only the languages added (Tibetan by default) are credited.
     const credits = await options.locator("#aboutLanguages section").count();
-    const jmdict = await options.locator("#aboutLanguages", { hasText: "Electronic Dictionary Research" }).count();
-    check("The About page credits each language's dictionaries", credits === 3 && jmdict === 1, `${credits} sections`);
+    const aboutHeading = await options.locator("#aboutLanguages h3").first().textContent();
+    check("The About page credits only the languages added", credits === 1 && /^Tibetan/.test(aboutHeading || ""), `${credits} sections, ${aboutHeading}`);
     await options.close();
 
     // The reader annotates pasted text.

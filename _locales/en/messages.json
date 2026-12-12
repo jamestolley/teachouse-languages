@@ -724,7 +724,7 @@
     "description": "Reader page: title"
   },
   "readerIntro": {
-    "message": "Paste Tibetan, Chinese or Japanese text, or open a text file, then click any word to see what it means.",
+    "message": "Paste text in a language you've added, or open a text file, then click any word to see what it means.",
     "description": "Reader page: intro"
   },
   "readerPasteLabel": {
@@ -967,5 +967,9 @@
   "wordsLanguageAll": {
     "message": "All languages",
     "description": "Saved words: list choice that shows every language's words"
+  },
+  "aboutOtherLanguages": {
+    "message": "Every language you can add, with its dictionaries, is listed on our website.",
+    "description": "About page: link to the website's list of every language and its dictionaries"
   }
 }
