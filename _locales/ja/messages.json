@@ -16,7 +16,7 @@
     "description": "Options page title"
   },
   "settingsIntro": {
-    "message": "チベット語テキストの分割・表示・翻訳の方法を設定します。",
+    "message": "読む言語と、その単語の表示や翻訳のしかたを選びます。",
     "description": "Options page intro"
   },
   "popupTitle": {
@@ -32,7 +32,7 @@
     "description": "Options section heading"
   },
   "readingExperienceHint": {
-    "message": "ページ上でチベット語テキストが検出されたときの動作を設定します。",
+    "message": "読んでいる言語がページで見つかったときの動作を設定します。",
     "description": "Options section hint"
   },
   "extensionEnabled": {
@@ -92,7 +92,7 @@
     "description": "POS color theme option"
   },
   "linkClickPrompt": {
-    "message": "リンク付きのチベット語単語をクリックしたとき、リンクを開くか翻訳を表示するかを確認する",
+    "message": "リンクのある単語をクリックしたとき、リンクを開くか翻訳を表示するかを確認する",
     "description": "Linked Tibetan word click behavior toggle label"
   },
   "minTibetanFontSize": {
@@ -162,10 +162,6 @@
   "options": {
     "message": "オプション",
     "description": "Popup options button"
-  },
-  "brandTibetan": {
-    "message": "བོད་ཡིག་ཇ་ཁང་།",
-    "description": "Tibetan script brand name"
   },
   "followLink": {
     "message": "リンクを開く",
@@ -759,7 +755,7 @@
     "message": "言語"
   },
   "languagesHint": {
-    "message": "ウェブページで読む言語を選びます。中国語と日本語は、オンにすると辞書を発行元からダウンロードします。"
+    "message": "読んでいる言語です。言語によっては、追加したときに辞書を配布元からダウンロードします。"
   },
   "definitionLanguage": {
     "message": "日本語の定義の言語"
@@ -858,13 +854,6 @@
     "message": "タシはとても良い本を買った。",
     "description": "Translation of the sample Tibetan sentence shown in the color preview"
   },
-  "tibetanSettings": {
-    "message": "チベット語",
-    "description": "Heading for the settings that apply only to Tibetan; the language name"
-  },
-  "tibetanSettingsHint": {
-    "message": "これらの設定はチベット語にのみ適用されます。"
-  },
   "speakWord": {
     "message": "聞く"
   },
@@ -907,5 +896,65 @@
   },
   "aboutVoice": {
     "message": "チベット語の音声（オプションでオンにした場合のみダウンロード）："
+  },
+  "addLanguageLabel": {
+    "message": "言語を追加",
+    "description": "Options: label of the list of languages the reader hasn't added yet"
+  },
+  "addLanguageButton": {
+    "message": "追加",
+    "description": "Options: button that adds the language picked in the list"
+  },
+  "languageSettingsFor": {
+    "message": "設定する言語",
+    "description": "Options: heading followed by a list of the reader's languages; the settings below are for the one picked"
+  },
+  "noLanguageSettings": {
+    "message": "この言語にはまだ独自の設定がありません。",
+    "description": "Options: shown when the picked language has no settings of its own"
+  },
+  "noLanguagesYet": {
+    "message": "まだ言語がありません。下で追加すると読み始められます。",
+    "description": "Options: shown in the Languages list when the reader has added none"
+  },
+  "posLegendHint": {
+    "message": "品詞をクリックすると、その意味が表示されます。",
+    "description": "Options: under the color legend, before a part of speech is clicked"
+  },
+  "posDesc_PROPN": {
+    "message": "特定の人・場所・ものの名前。例：タシ、ラサ。",
+    "description": "Options: plain explanation of the part of speech pos_PROPN, shown after its name when clicked"
+  },
+  "posDesc_ADP": {
+    "message": "語と語の関係を示す短い語。例：「の」「に」「で」。チベット語では語の後ろに置きます。",
+    "description": "Options: plain explanation of the part of speech pos_ADP, shown after its name when clicked"
+  },
+  "posDesc_NOUN": {
+    "message": "人・場所・もの・考えを表す語。例：「本」「家」。",
+    "description": "Options: plain explanation of the part of speech pos_NOUN, shown after its name when clicked"
+  },
+  "posDesc_ADV": {
+    "message": "どのように・いつ・どれくらいかを表す語。例：「とても」「速く」。",
+    "description": "Options: plain explanation of the part of speech pos_ADV, shown after its name when clicked"
+  },
+  "posDesc_ADJ": {
+    "message": "名詞の様子を表す語。例：「よい」「大きい」。",
+    "description": "Options: plain explanation of the part of speech pos_ADJ, shown after its name when clicked"
+  },
+  "posDesc_NUM": {
+    "message": "数を表す語。例：「一」「三」。",
+    "description": "Options: plain explanation of the part of speech pos_NUM, shown after its name when clicked"
+  },
+  "posDesc_VERB": {
+    "message": "動作や状態を表す語。例：「買う」「行く」。",
+    "description": "Options: plain explanation of the part of speech pos_VERB, shown after its name when clicked"
+  },
+  "posDesc_AUX": {
+    "message": "動詞に付いて時制や気持ちを表す語。例：「た」「だろう」。",
+    "description": "Options: plain explanation of the part of speech pos_AUX, shown after its name when clicked"
+  },
+  "posDesc_PUNCT": {
+    "message": "句読点。例：読点や、チベット語のシェー（།）。",
+    "description": "Options: plain explanation of the part of speech pos_PUNCT, shown after its name when clicked"
   }
 }

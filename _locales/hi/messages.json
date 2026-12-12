@@ -16,7 +16,7 @@
     "description": "Options page title"
   },
   "settingsIntro": {
-    "message": "तय करें कि तिब्बती पाठ को कैसे बाँटा, दिखाया और अनुवादित किया जाए।",
+    "message": "अपनी भाषाएँ चुनें और तय करें कि उनके शब्द कैसे दिखें और अनुवाद हों।",
     "description": "Options page intro"
   },
   "popupTitle": {
@@ -32,7 +32,7 @@
     "description": "Options section heading"
   },
   "readingExperienceHint": {
-    "message": "तय करें कि किसी पेज पर तिब्बती पाठ मिलने पर क्या हो।",
+    "message": "तय करें कि किसी पेज पर आपकी पढ़ी जाने वाली भाषा मिलने पर क्या हो।",
     "description": "Options section hint"
   },
   "extensionEnabled": {
@@ -92,7 +92,7 @@
     "description": "POS color theme option"
   },
   "linkClickPrompt": {
-    "message": "लिंक वाले तिब्बती शब्द पर क्लिक करने पर पूछें: लिंक खोलें या अनुवाद दिखाएँ",
+    "message": "लिंक वाले शब्द पर क्लिक करने पर पूछें: लिंक खोलें या अनुवाद दिखाएँ",
     "description": "Linked Tibetan word click behavior toggle label"
   },
   "minTibetanFontSize": {
@@ -162,10 +162,6 @@
   "options": {
     "message": "विकल्प",
     "description": "Popup options button"
-  },
-  "brandTibetan": {
-    "message": "བོད་ཡིག་ཇ་ཁང་།",
-    "description": "Tibetan script brand name"
   },
   "followLink": {
     "message": "लिंक खोलें",
@@ -759,7 +755,7 @@
     "message": "भाषाएँ"
   },
   "languagesHint": {
-    "message": "वेब पेजों पर पढ़ने के लिए भाषाएँ चुनें। चीनी और जापानी चालू करने पर उनका शब्दकोश प्रकाशक से डाउनलोड होता है।"
+    "message": "वे भाषाएँ जो आप पढ़ते हैं। कुछ भाषाएँ जोड़ने पर अपना शब्दकोश प्रकाशक से डाउनलोड करती हैं।"
   },
   "definitionLanguage": {
     "message": "जापानी परिभाषाएँ इस भाषा में"
@@ -858,13 +854,6 @@
     "message": "ताशी ने एक बहुत अच्छी किताब खरीदी।",
     "description": "Translation of the sample Tibetan sentence shown in the color preview"
   },
-  "tibetanSettings": {
-    "message": "तिब्बती",
-    "description": "Heading for the settings that apply only to Tibetan; the language name"
-  },
-  "tibetanSettingsHint": {
-    "message": "ये सेटिंग्स केवल तिब्बती पर लागू होती हैं।"
-  },
   "speakWord": {
     "message": "सुनें"
   },
@@ -907,5 +896,65 @@
   },
   "aboutVoice": {
     "message": "तिब्बती आवाज़, केवल तभी डाउनलोड होती है जब आप इसे विकल्पों में चालू करते हैं:"
+  },
+  "addLanguageLabel": {
+    "message": "भाषा जोड़ें",
+    "description": "Options: label of the list of languages the reader hasn't added yet"
+  },
+  "addLanguageButton": {
+    "message": "जोड़ें",
+    "description": "Options: button that adds the language picked in the list"
+  },
+  "languageSettingsFor": {
+    "message": "इसकी सेटिंग्स:",
+    "description": "Options: heading followed by a list of the reader's languages; the settings below are for the one picked"
+  },
+  "noLanguageSettings": {
+    "message": "इस भाषा की अभी अपनी कोई सेटिंग नहीं है।",
+    "description": "Options: shown when the picked language has no settings of its own"
+  },
+  "noLanguagesYet": {
+    "message": "अभी कोई भाषा नहीं है। पढ़ना शुरू करने के लिए नीचे एक जोड़ें।",
+    "description": "Options: shown in the Languages list when the reader has added none"
+  },
+  "posLegendHint": {
+    "message": "कोई शब्द-भेद क्लिक करें और देखें कि उसका क्या अर्थ है।",
+    "description": "Options: under the color legend, before a part of speech is clicked"
+  },
+  "posDesc_PROPN": {
+    "message": "किसी खास व्यक्ति, जगह या चीज़ का नाम, जैसे ताशी या ल्हासा।",
+    "description": "Options: plain explanation of the part of speech pos_PROPN, shown after its name when clicked"
+  },
+  "posDesc_ADP": {
+    "message": "एक छोटा शब्द जो दिखाता है कि शब्द आपस में कैसे जुड़े हैं, जैसे “का”, “को” या “से”। तिब्बती में यह शब्द के बाद आता है।",
+    "description": "Options: plain explanation of the part of speech pos_ADP, shown after its name when clicked"
+  },
+  "posDesc_NOUN": {
+    "message": "किसी व्यक्ति, जगह, चीज़ या विचार का शब्द, जैसे “किताब” या “घर”।",
+    "description": "Options: plain explanation of the part of speech pos_NOUN, shown after its name when clicked"
+  },
+  "posDesc_ADV": {
+    "message": "ऐसा शब्द जो बताए कैसे, कब या कितना, जैसे “बहुत” या “जल्दी”।",
+    "description": "Options: plain explanation of the part of speech pos_ADV, shown after its name when clicked"
+  },
+  "posDesc_ADJ": {
+    "message": "ऐसा शब्द जो संज्ञा के बारे में बताए, जैसे “अच्छा” या “बड़ा”।",
+    "description": "Options: plain explanation of the part of speech pos_ADJ, shown after its name when clicked"
+  },
+  "posDesc_NUM": {
+    "message": "कोई संख्या, जैसे “एक” या “तीन”।",
+    "description": "Options: plain explanation of the part of speech pos_NUM, shown after its name when clicked"
+  },
+  "posDesc_VERB": {
+    "message": "किसी काम या स्थिति का शब्द, जैसे “खरीदना” या “जाना”।",
+    "description": "Options: plain explanation of the part of speech pos_VERB, shown after its name when clicked"
+  },
+  "posDesc_AUX": {
+    "message": "क्रिया के साथ आने वाला सहायक शब्द जो काल या भाव बताए, जैसे “था” या “गा”।",
+    "description": "Options: plain explanation of the part of speech pos_AUX, shown after its name when clicked"
+  },
+  "posDesc_PUNCT": {
+    "message": "विराम चिह्न, जैसे अल्पविराम या तिब्बती शद (།)।",
+    "description": "Options: plain explanation of the part of speech pos_PUNCT, shown after its name when clicked"
   }
 }

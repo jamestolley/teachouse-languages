@@ -16,7 +16,7 @@
     "description": "Options page title"
   },
   "settingsIntro": {
-    "message": "设置藏文的分词、显示和翻译方式。",
+    "message": "选择你的语言，以及它们的词语如何显示和翻译。",
     "description": "Options page intro"
   },
   "popupTitle": {
@@ -32,7 +32,7 @@
     "description": "Options section heading"
   },
   "readingExperienceHint": {
-    "message": "设置在页面上检测到藏文时的行为。",
+    "message": "设置在页面上发现你所读的语言时会发生什么。",
     "description": "Options section hint"
   },
   "extensionEnabled": {
@@ -92,7 +92,7 @@
     "description": "POS color theme option"
   },
   "linkClickPrompt": {
-    "message": "点击带链接的藏文词语时询问：打开链接还是显示翻译",
+    "message": "点击带链接的词时询问：打开链接还是显示翻译",
     "description": "Linked Tibetan word click behavior toggle label"
   },
   "minTibetanFontSize": {
@@ -162,10 +162,6 @@
   "options": {
     "message": "选项",
     "description": "Popup options button"
-  },
-  "brandTibetan": {
-    "message": "བོད་ཡིག་ཇ་ཁང་།",
-    "description": "Tibetan script brand name"
   },
   "followLink": {
     "message": "打开链接",
@@ -759,7 +755,7 @@
     "message": "语言"
   },
   "languagesHint": {
-    "message": "选择要在网页上阅读的语言。中文和日语在开启时会从发布方下载词典。"
+    "message": "你在读的语言。有些语言在添加时会从发布方下载词典。"
   },
   "definitionLanguage": {
     "message": "日语释义语言"
@@ -858,13 +854,6 @@
     "message": "扎西买了一本很好的书。",
     "description": "Translation of the sample Tibetan sentence shown in the color preview"
   },
-  "tibetanSettings": {
-    "message": "藏语",
-    "description": "Heading for the settings that apply only to Tibetan; the language name"
-  },
-  "tibetanSettingsHint": {
-    "message": "这些设置仅适用于藏语。"
-  },
   "speakWord": {
     "message": "朗读"
   },
@@ -907,5 +896,65 @@
   },
   "aboutVoice": {
     "message": "藏语语音，仅在您于选项中开启时下载："
+  },
+  "addLanguageLabel": {
+    "message": "添加语言",
+    "description": "Options: label of the list of languages the reader hasn't added yet"
+  },
+  "addLanguageButton": {
+    "message": "添加",
+    "description": "Options: button that adds the language picked in the list"
+  },
+  "languageSettingsFor": {
+    "message": "设置语言",
+    "description": "Options: heading followed by a list of the reader's languages; the settings below are for the one picked"
+  },
+  "noLanguageSettings": {
+    "message": "这种语言还没有自己的设置。",
+    "description": "Options: shown when the picked language has no settings of its own"
+  },
+  "noLanguagesYet": {
+    "message": "还没有语言。在下方添加一种即可开始阅读。",
+    "description": "Options: shown in the Languages list when the reader has added none"
+  },
+  "posLegendHint": {
+    "message": "点击一个词性，查看它的意思。",
+    "description": "Options: under the color legend, before a part of speech is clicked"
+  },
+  "posDesc_PROPN": {
+    "message": "特定的人、地方或事物的名字，比如扎西、拉萨。",
+    "description": "Options: plain explanation of the part of speech pos_PROPN, shown after its name when clicked"
+  },
+  "posDesc_ADP": {
+    "message": "表示词与词之间关系的小词，比如“的”“到”“被”。藏语里它放在词的后面。",
+    "description": "Options: plain explanation of the part of speech pos_ADP, shown after its name when clicked"
+  },
+  "posDesc_NOUN": {
+    "message": "表示人、地方、事物或概念的词，比如“书”“房子”。",
+    "description": "Options: plain explanation of the part of speech pos_NOUN, shown after its name when clicked"
+  },
+  "posDesc_ADV": {
+    "message": "说明怎样、何时或程度的词，比如“很”“快”。",
+    "description": "Options: plain explanation of the part of speech pos_ADV, shown after its name when clicked"
+  },
+  "posDesc_ADJ": {
+    "message": "描述名词的词，比如“好”“大”。",
+    "description": "Options: plain explanation of the part of speech pos_ADJ, shown after its name when clicked"
+  },
+  "posDesc_NUM": {
+    "message": "数字，比如“一”“三”。",
+    "description": "Options: plain explanation of the part of speech pos_NUM, shown after its name when clicked"
+  },
+  "posDesc_VERB": {
+    "message": "表示动作或状态的词，比如“买”“去”。",
+    "description": "Options: plain explanation of the part of speech pos_VERB, shown after its name when clicked"
+  },
+  "posDesc_AUX": {
+    "message": "跟在动词旁表示时态或语气的辅助词，比如“了”“会”。",
+    "description": "Options: plain explanation of the part of speech pos_AUX, shown after its name when clicked"
+  },
+  "posDesc_PUNCT": {
+    "message": "标点符号，比如逗号或藏文的协（།）。",
+    "description": "Options: plain explanation of the part of speech pos_PUNCT, shown after its name when clicked"
   }
 }

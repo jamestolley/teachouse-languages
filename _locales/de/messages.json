@@ -16,7 +16,7 @@
     "description": "Options page title"
   },
   "settingsIntro": {
-    "message": "Legen Sie fest, wie tibetischer Text segmentiert, angezeigt und übersetzt wird.",
+    "message": "Wählen Sie Ihre Sprachen und wie deren Wörter angezeigt und übersetzt werden.",
     "description": "Options page intro"
   },
   "popupTitle": {
@@ -32,7 +32,7 @@
     "description": "Options section heading"
   },
   "readingExperienceHint": {
-    "message": "Legen Sie fest, was passiert, wenn auf einer Seite tibetischer Text erkannt wird.",
+    "message": "Legen Sie fest, was passiert, wenn auf einer Seite eine Ihrer Sprachen erkannt wird.",
     "description": "Options section hint"
   },
   "extensionEnabled": {
@@ -92,7 +92,7 @@
     "description": "POS color theme option"
   },
   "linkClickPrompt": {
-    "message": "Beim Klick auf ein verlinktes tibetisches Wort fragen: Link folgen oder Übersetzung anzeigen",
+    "message": "Beim Klick auf ein verlinktes Wort fragen: Link folgen oder Übersetzung anzeigen",
     "description": "Linked Tibetan word click behavior toggle label"
   },
   "minTibetanFontSize": {
@@ -162,10 +162,6 @@
   "options": {
     "message": "Optionen",
     "description": "Popup options button"
-  },
-  "brandTibetan": {
-    "message": "བོད་ཡིག་ཇ་ཁང་།",
-    "description": "Tibetan script brand name"
   },
   "followLink": {
     "message": "Link folgen",
@@ -759,7 +755,7 @@
     "message": "Sprachen"
   },
   "languagesHint": {
-    "message": "Wähle die Sprachen, die du auf Webseiten lesen möchtest. Für Chinesisch und Japanisch wird das Wörterbuch beim Einschalten vom Herausgeber heruntergeladen."
+    "message": "Die Sprachen, die Sie lesen. Manche laden ihr Wörterbuch beim Hinzufügen vom Herausgeber herunter."
   },
   "definitionLanguage": {
     "message": "Japanische Definitionen auf"
@@ -858,13 +854,6 @@
     "message": "Tashi hat ein sehr gutes Buch gekauft.",
     "description": "Translation of the sample Tibetan sentence shown in the color preview"
   },
-  "tibetanSettings": {
-    "message": "Tibetisch",
-    "description": "Heading for the settings that apply only to Tibetan; the language name"
-  },
-  "tibetanSettingsHint": {
-    "message": "Diese Einstellungen gelten nur für Tibetisch."
-  },
   "speakWord": {
     "message": "Anhören"
   },
@@ -907,5 +896,65 @@
   },
   "aboutVoice": {
     "message": "Tibetische Stimme, nur heruntergeladen, wenn Sie sie in den Optionen einschalten:"
+  },
+  "addLanguageLabel": {
+    "message": "Sprache hinzufügen",
+    "description": "Options: label of the list of languages the reader hasn't added yet"
+  },
+  "addLanguageButton": {
+    "message": "Hinzufügen",
+    "description": "Options: button that adds the language picked in the list"
+  },
+  "languageSettingsFor": {
+    "message": "Einstellungen für",
+    "description": "Options: heading followed by a list of the reader's languages; the settings below are for the one picked"
+  },
+  "noLanguageSettings": {
+    "message": "Diese Sprache hat noch keine eigenen Einstellungen.",
+    "description": "Options: shown when the picked language has no settings of its own"
+  },
+  "noLanguagesYet": {
+    "message": "Noch keine Sprachen. Fügen Sie unten eine hinzu, um zu lesen.",
+    "description": "Options: shown in the Languages list when the reader has added none"
+  },
+  "posLegendHint": {
+    "message": "Klicken Sie auf eine Wortart, um zu sehen, was sie bedeutet.",
+    "description": "Options: under the color legend, before a part of speech is clicked"
+  },
+  "posDesc_PROPN": {
+    "message": "Der Name einer bestimmten Person, eines Ortes oder einer Sache, etwa Tashi oder Lhasa.",
+    "description": "Options: plain explanation of the part of speech pos_PROPN, shown after its name when clicked"
+  },
+  "posDesc_ADP": {
+    "message": "Ein kleines Wort, das zeigt, wie Wörter zusammenhängen, etwa „von“, „zu“ oder „durch“. Im Tibetischen steht es nach dem Wort.",
+    "description": "Options: plain explanation of the part of speech pos_ADP, shown after its name when clicked"
+  },
+  "posDesc_NOUN": {
+    "message": "Ein Wort für eine Person, einen Ort, eine Sache oder eine Idee, etwa „Buch“ oder „Haus“.",
+    "description": "Options: plain explanation of the part of speech pos_NOUN, shown after its name when clicked"
+  },
+  "posDesc_ADV": {
+    "message": "Ein Wort, das sagt wie, wann oder wie sehr, etwa „sehr“ oder „schnell“.",
+    "description": "Options: plain explanation of the part of speech pos_ADV, shown after its name when clicked"
+  },
+  "posDesc_ADJ": {
+    "message": "Ein Wort, das ein Nomen beschreibt, etwa „gut“ oder „groß“.",
+    "description": "Options: plain explanation of the part of speech pos_ADJ, shown after its name when clicked"
+  },
+  "posDesc_NUM": {
+    "message": "Eine Zahl, etwa „eins“ oder „drei“.",
+    "description": "Options: plain explanation of the part of speech pos_NUM, shown after its name when clicked"
+  },
+  "posDesc_VERB": {
+    "message": "Ein Wort für eine Handlung oder einen Zustand, etwa „kaufen“ oder „gehen“.",
+    "description": "Options: plain explanation of the part of speech pos_VERB, shown after its name when clicked"
+  },
+  "posDesc_AUX": {
+    "message": "Ein Hilfswort, das mit einem Verb Zeit oder Modus zeigt, etwa „hat“ oder „wird“.",
+    "description": "Options: plain explanation of the part of speech pos_AUX, shown after its name when clicked"
+  },
+  "posDesc_PUNCT": {
+    "message": "Ein Satzzeichen, etwa ein Komma oder das tibetische Shad (།).",
+    "description": "Options: plain explanation of the part of speech pos_PUNCT, shown after its name when clicked"
   }
 }

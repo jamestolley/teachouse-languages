@@ -16,7 +16,7 @@
     "description": "Options page title"
   },
   "settingsIntro": {
-    "message": "Налаштуйте, як тибетський текст розбивається на слова, відображається та перекладається.",
+    "message": "Виберіть свої мови та те, як показуються й перекладаються їхні слова.",
     "description": "Options page intro"
   },
   "popupTitle": {
@@ -32,7 +32,7 @@
     "description": "Options section heading"
   },
   "readingExperienceHint": {
-    "message": "Налаштуйте, що відбувається, коли на сторінці виявлено тибетський текст.",
+    "message": "Налаштуйте, що відбувається, коли на сторінці знайдено мову, яку ви читаєте.",
     "description": "Options section hint"
   },
   "extensionEnabled": {
@@ -92,7 +92,7 @@
     "description": "POS color theme option"
   },
   "linkClickPrompt": {
-    "message": "Під час натискання на тибетське слово-посилання питати: перейти за посиланням чи показати переклад",
+    "message": "Під час натискання на слово-посилання питати: перейти за посиланням чи показати переклад",
     "description": "Linked Tibetan word click behavior toggle label"
   },
   "minTibetanFontSize": {
@@ -162,10 +162,6 @@
   "options": {
     "message": "Налаштування",
     "description": "Popup options button"
-  },
-  "brandTibetan": {
-    "message": "བོད་ཡིག་ཇ་ཁང་།",
-    "description": "Tibetan script brand name"
   },
   "followLink": {
     "message": "Перейти за посиланням",
@@ -759,7 +755,7 @@
     "message": "Мови"
   },
   "languagesHint": {
-    "message": "Виберіть мови для читання на вебсторінках. Для китайської та японської словник завантажується від видавця під час увімкнення."
+    "message": "Мови, які ви читаєте. Деякі після додавання завантажують словник у видавця."
   },
   "definitionLanguage": {
     "message": "Японські визначення мовою"
@@ -858,13 +854,6 @@
     "message": "Таші купив дуже гарну книжку.",
     "description": "Translation of the sample Tibetan sentence shown in the color preview"
   },
-  "tibetanSettings": {
-    "message": "Тибетська",
-    "description": "Heading for the settings that apply only to Tibetan; the language name"
-  },
-  "tibetanSettingsHint": {
-    "message": "Ці налаштування стосуються лише тибетської."
-  },
   "speakWord": {
     "message": "Прослухати"
   },
@@ -907,5 +896,65 @@
   },
   "aboutVoice": {
     "message": "Тибетський голос, завантажується лише якщо ввімкнути його в налаштуваннях:"
+  },
+  "addLanguageLabel": {
+    "message": "Додати мову",
+    "description": "Options: label of the list of languages the reader hasn't added yet"
+  },
+  "addLanguageButton": {
+    "message": "Додати",
+    "description": "Options: button that adds the language picked in the list"
+  },
+  "languageSettingsFor": {
+    "message": "Налаштування для",
+    "description": "Options: heading followed by a list of the reader's languages; the settings below are for the one picked"
+  },
+  "noLanguageSettings": {
+    "message": "Ця мова поки не має власних налаштувань.",
+    "description": "Options: shown when the picked language has no settings of its own"
+  },
+  "noLanguagesYet": {
+    "message": "Мов поки немає. Додайте мову нижче, щоб почати.",
+    "description": "Options: shown in the Languages list when the reader has added none"
+  },
+  "posLegendHint": {
+    "message": "Натисніть на частину мови, щоб побачити, що вона означає.",
+    "description": "Options: under the color legend, before a part of speech is clicked"
+  },
+  "posDesc_PROPN": {
+    "message": "Ім’я конкретної людини, місця чи речі, наприклад Таші або Лхаса.",
+    "description": "Options: plain explanation of the part of speech pos_PROPN, shown after its name when clicked"
+  },
+  "posDesc_ADP": {
+    "message": "Коротке слово, що поєднує слова, наприклад «з», «до» чи «через». У тибетській воно стоїть після слова.",
+    "description": "Options: plain explanation of the part of speech pos_ADP, shown after its name when clicked"
+  },
+  "posDesc_NOUN": {
+    "message": "Слово для людини, місця, речі чи поняття, наприклад «книжка» або «дім».",
+    "description": "Options: plain explanation of the part of speech pos_NOUN, shown after its name when clicked"
+  },
+  "posDesc_ADV": {
+    "message": "Слово, що каже як, коли чи наскільки, наприклад «дуже» або «швидко».",
+    "description": "Options: plain explanation of the part of speech pos_ADV, shown after its name when clicked"
+  },
+  "posDesc_ADJ": {
+    "message": "Слово, що описує іменник, наприклад «добрий» або «великий».",
+    "description": "Options: plain explanation of the part of speech pos_ADJ, shown after its name when clicked"
+  },
+  "posDesc_NUM": {
+    "message": "Число, наприклад «один» або «три».",
+    "description": "Options: plain explanation of the part of speech pos_NUM, shown after its name when clicked"
+  },
+  "posDesc_VERB": {
+    "message": "Слово для дії чи стану, наприклад «купити» або «йти».",
+    "description": "Options: plain explanation of the part of speech pos_VERB, shown after its name when clicked"
+  },
+  "posDesc_AUX": {
+    "message": "Допоміжне слово при дієслові, що показує час чи спосіб, наприклад «буде».",
+    "description": "Options: plain explanation of the part of speech pos_AUX, shown after its name when clicked"
+  },
+  "posDesc_PUNCT": {
+    "message": "Розділовий знак, наприклад кома або тибетський шед (།).",
+    "description": "Options: plain explanation of the part of speech pos_PUNCT, shown after its name when clicked"
   }
 }

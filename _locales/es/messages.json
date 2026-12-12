@@ -16,7 +16,7 @@
     "description": "Options page title"
   },
   "settingsIntro": {
-    "message": "Controla cómo se segmenta, muestra y traduce el texto tibetano.",
+    "message": "Elige tus idiomas y cómo se muestran y traducen sus palabras.",
     "description": "Options page intro"
   },
   "popupTitle": {
@@ -32,7 +32,7 @@
     "description": "Options section heading"
   },
   "readingExperienceHint": {
-    "message": "Controla qué ocurre cuando se detecta texto tibetano en una página.",
+    "message": "Controla lo que pasa cuando se detecta en una página un idioma que lees.",
     "description": "Options section hint"
   },
   "extensionEnabled": {
@@ -92,7 +92,7 @@
     "description": "POS color theme option"
   },
   "linkClickPrompt": {
-    "message": "Al hacer clic en una palabra tibetana con enlace, preguntar: seguir el enlace o mostrar la traducción",
+    "message": "Al hacer clic en una palabra con enlace, preguntar: seguir el enlace o mostrar la traducción",
     "description": "Linked Tibetan word click behavior toggle label"
   },
   "minTibetanFontSize": {
@@ -162,10 +162,6 @@
   "options": {
     "message": "Opciones",
     "description": "Popup options button"
-  },
-  "brandTibetan": {
-    "message": "བོད་ཡིག་ཇ་ཁང་།",
-    "description": "Tibetan script brand name"
   },
   "followLink": {
     "message": "Seguir enlace",
@@ -759,7 +755,7 @@
     "message": "Idiomas"
   },
   "languagesHint": {
-    "message": "Elige los idiomas que quieres leer en las páginas web. El chino y el japonés descargan su diccionario de su editor al activarlos."
+    "message": "Los idiomas que lees. Algunos descargan su diccionario de su editor cuando los añades."
   },
   "definitionLanguage": {
     "message": "Definiciones de japonés en"
@@ -858,13 +854,6 @@
     "message": "Tashi compró un libro muy bueno.",
     "description": "Translation of the sample Tibetan sentence shown in the color preview"
   },
-  "tibetanSettings": {
-    "message": "Tibetano",
-    "description": "Heading for the settings that apply only to Tibetan; the language name"
-  },
-  "tibetanSettingsHint": {
-    "message": "Estos ajustes solo se aplican al tibetano."
-  },
   "speakWord": {
     "message": "Escuchar"
   },
@@ -907,5 +896,65 @@
   },
   "aboutVoice": {
     "message": "Voz tibetana, descargada solo si la activas en Opciones:"
+  },
+  "addLanguageLabel": {
+    "message": "Añadir un idioma",
+    "description": "Options: label of the list of languages the reader hasn't added yet"
+  },
+  "addLanguageButton": {
+    "message": "Añadir",
+    "description": "Options: button that adds the language picked in the list"
+  },
+  "languageSettingsFor": {
+    "message": "Ajustes de",
+    "description": "Options: heading followed by a list of the reader's languages; the settings below are for the one picked"
+  },
+  "noLanguageSettings": {
+    "message": "Este idioma aún no tiene ajustes propios.",
+    "description": "Options: shown when the picked language has no settings of its own"
+  },
+  "noLanguagesYet": {
+    "message": "Aún no hay idiomas. Añade uno abajo para empezar a leer.",
+    "description": "Options: shown in the Languages list when the reader has added none"
+  },
+  "posLegendHint": {
+    "message": "Haz clic en una categoría gramatical para ver qué significa.",
+    "description": "Options: under the color legend, before a part of speech is clicked"
+  },
+  "posDesc_PROPN": {
+    "message": "El nombre de una persona, lugar o cosa concreta, como Tashi o Lhasa.",
+    "description": "Options: plain explanation of the part of speech pos_PROPN, shown after its name when clicked"
+  },
+  "posDesc_ADP": {
+    "message": "Una palabra pequeña que muestra cómo se relacionan otras, como «de», «a» o «por». En tibetano va después de la palabra.",
+    "description": "Options: plain explanation of the part of speech pos_ADP, shown after its name when clicked"
+  },
+  "posDesc_NOUN": {
+    "message": "Una palabra para una persona, lugar, cosa o idea, como «libro» o «casa».",
+    "description": "Options: plain explanation of the part of speech pos_NOUN, shown after its name when clicked"
+  },
+  "posDesc_ADV": {
+    "message": "Una palabra que dice cómo, cuándo o cuánto, como «muy» o «rápido».",
+    "description": "Options: plain explanation of the part of speech pos_ADV, shown after its name when clicked"
+  },
+  "posDesc_ADJ": {
+    "message": "Una palabra que describe un sustantivo, como «bueno» o «grande».",
+    "description": "Options: plain explanation of the part of speech pos_ADJ, shown after its name when clicked"
+  },
+  "posDesc_NUM": {
+    "message": "Un número, como «uno» o «tres».",
+    "description": "Options: plain explanation of the part of speech pos_NUM, shown after its name when clicked"
+  },
+  "posDesc_VERB": {
+    "message": "Una palabra para una acción o un estado, como «comprar» o «ir».",
+    "description": "Options: plain explanation of the part of speech pos_VERB, shown after its name when clicked"
+  },
+  "posDesc_AUX": {
+    "message": "Una palabra que acompaña al verbo para marcar tiempo o modo, como «ha» o «va a».",
+    "description": "Options: plain explanation of the part of speech pos_AUX, shown after its name when clicked"
+  },
+  "posDesc_PUNCT": {
+    "message": "Un signo de puntuación, como una coma o el shad tibetano (།).",
+    "description": "Options: plain explanation of the part of speech pos_PUNCT, shown after its name when clicked"
   }
 }
