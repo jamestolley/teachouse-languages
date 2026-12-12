@@ -218,8 +218,19 @@ async function main() {
     const options = await context.newPage();
     await options.goto(`chrome-extension://${extensionId}/src/options/index.html`);
     await options.waitForTimeout(1000);
+    // Only the languages added get a row; the others wait in "Add a language".
     const languageRows = await options.locator("#languageList .language-item").count();
-    check("Options lists Tibetan, Chinese and Japanese", languageRows === 3, `${languageRows} rows`);
+    check("Options lists the one language added (Tibetan)", languageRows === 1, `${languageRows} rows`);
+    const languageName = await options.locator("#languageList .language-item strong").first().textContent();
+    check("Options names Tibetan, not its code", /^Tibetan/.test(languageName || ""), languageName);
+    const addable = await options.locator("#addLanguage option").count();
+    check("Options offers Chinese and Japanese to add", addable === 2, `${addable} options`);
+    const settingsFor = await options.locator("#settingsLanguage").inputValue();
+    const tibetanShown = await options.locator('[data-language-settings="bo"]').isVisible();
+    check("Options shows Tibetan's own settings", settingsFor === "bo" && tibetanShown, settingsFor);
+    await options.locator('.pos-choice[data-pos="ADP"]').click();
+    const posText = await options.locator("#posDescription").textContent();
+    check("Clicking a part of speech explains it", /relate/.test(posText || ""), posText);
     const navLinks = await options.locator(".teahouse-page-nav a").count();
     check("Options has the page menu", navLinks === 5, `${navLinks} links`);
 
@@ -237,9 +248,10 @@ async function main() {
     await options.selectOption("#posColorTheme", "vivid");
     await options.goto(`chrome-extension://${extensionId}/pages/about.html`);
     await options.waitForTimeout(1000);
+    // Only the languages added (Tibetan by default) are credited.
     const credits = await options.locator("#aboutLanguages section").count();
-    const jmdict = await options.locator("#aboutLanguages", { hasText: "Electronic Dictionary Research" }).count();
-    check("The About page credits each language's dictionaries", credits === 3 && jmdict === 1, `${credits} sections`);
+    const aboutHeading = await options.locator("#aboutLanguages h3").first().textContent();
+    check("The About page credits only the languages added", credits === 1 && /^Tibetan/.test(aboutHeading || ""), `${credits} sections, ${aboutHeading}`);
     await options.close();
 
     // The reader annotates pasted text.

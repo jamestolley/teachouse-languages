@@ -26,6 +26,12 @@
     ui.definitionLanguage = document.getElementById("definitionLanguage");
     ui.voiceHint = document.getElementById("voiceHint");
     ui.voiceList = document.getElementById("voiceList");
+    ui.addLanguage = document.getElementById("addLanguage");
+    ui.addLanguageButton = document.getElementById("addLanguageButton");
+    ui.addLanguageRow = document.getElementById("addLanguageRow");
+    ui.languageSettingsPanel = document.getElementById("languageSettingsPanel");
+    ui.settingsLanguage = document.getElementById("settingsLanguage");
+    ui.posDescription = document.getElementById("posDescription");
   }
 
   // ---- Color preview ----------------------------------------------------------
@@ -66,14 +72,31 @@
     legend.replaceChildren(
       ...PREVIEW_WORDS.map(([, pos]) => {
         const item = document.createElement("li");
+        const choice = document.createElement("button");
+        choice.type = "button";
+        choice.className = "pos-choice";
+        choice.dataset.pos = pos;
+        choice.setAttribute("aria-pressed", "false");
         const swatch = wordElement("", pos);
         swatch.classList.add("color-swatch");
         const label = document.createElement("span");
         label.textContent = extension.i18n.getMessage(`pos_${pos}`, pos);
-        item.append(swatch, label);
+        choice.append(swatch, label);
+        choice.addEventListener("click", () => showPosDescription(pos));
+        item.appendChild(choice);
         return item;
       })
     );
+  }
+
+  // What each part of speech is, in plain words, under the legend.
+  function showPosDescription(pos) {
+    for (const choice of document.querySelectorAll(".pos-choice")) {
+      choice.setAttribute("aria-pressed", String(choice.dataset.pos === pos));
+    }
+    const name = document.createElement("strong");
+    name.textContent = extension.i18n.getMessage(`pos_${pos}`, pos);
+    ui.posDescription.replaceChildren(name, ` ${extension.i18n.getMessage(`posDesc_${pos}`)}`);
   }
 
   function updateColorPreview() {
@@ -115,11 +138,15 @@
     }
   }
 
+  // Some browsers have no name for a language and give back its code
+  // ("bo"); the catalog's English name is used then.
   function languageName(id) {
+    const fallback = extension.packCatalog.get(id)?.name || id;
     try {
-      return new Intl.DisplayNames([uiLanguage()], { type: "language" }).of(id) || id;
+      const name = new Intl.DisplayNames([uiLanguage()], { type: "language" }).of(id);
+      return name && name.toLowerCase() !== id.toLowerCase() ? name : fallback;
     } catch (_error) {
-      return extension.packCatalog.get(id)?.name || id;
+      return fallback;
     }
   }
 
@@ -132,10 +159,10 @@
       return { text: message("languageIncluded") };
     }
     if (item?.status === "downloading") {
-      return { text: message("languageDownloading", { percent: Math.round((item.progress || 0) * 100) }) };
+      return { text: message("languageDownloading", { percent: Math.round((item.progress || 0) * 100) }), progress: item.progress || 0 };
     }
     if (item?.status === "saving") {
-      return { text: message("languageSaving") };
+      return { text: message("languageSaving"), progress: null };
     }
     if (item?.status === "error") {
       if (item.error === "permission") {
@@ -184,6 +211,25 @@
     flashSavedState();
   }
 
+  // The status line, with a progress bar while a download runs. A bar with
+  // no value (while saving) shows as busy.
+  function statusBlock(status) {
+    const line = document.createElement("span");
+    line.className = `language-status${status.error ? " is-error" : ""}`;
+    line.textContent = status.text;
+    if (status.progress === undefined) {
+      return [line];
+    }
+    const bar = document.createElement("progress");
+    bar.className = "download-progress";
+    bar.max = 1;
+    if (status.progress !== null) {
+      bar.value = status.progress;
+    }
+    bar.setAttribute("aria-label", status.text);
+    return [line, bar];
+  }
+
   function button(key, onClick, disabled) {
     const element = document.createElement("button");
     element.type = "button";
@@ -193,9 +239,31 @@
     return element;
   }
 
+  // Turns a language on, asking for its publisher's site and starting the
+  // download when its dictionary isn't here yet. Runs straight from a click.
+  function addLanguage(id) {
+    const pack = extension.packCatalog.get(id);
+    if (!pack) {
+      return;
+    }
+    ui.settingsChoice = id;
+    if (pack.source === "download" && !ui.packState?.[id]?.installed) {
+      requestSite(pack).then(async (granted) => {
+        await setLanguageOn(id, true);
+        await startDownload(pack, granted);
+      });
+      return;
+    }
+    setLanguageOn(id, true);
+  }
+
+  // Only the languages the reader has added get a row; the rest wait in
+  // the "Add a language" list, so the page stays short however many
+  // languages there are.
   function renderLanguages(settings, packState) {
     ui.packState = packState;
-    const rows = extension.packCatalog.ids().map((id) => {
+    const enabled = extension.packCatalog.ids().filter((id) => settings.enabledLanguages.includes(id));
+    const rows = enabled.map((id) => {
       const pack = extension.packCatalog.get(id);
       const item = packState[id];
       const busy = item?.status === "downloading" || item?.status === "saving";
@@ -212,53 +280,78 @@
       native.lang = id;
       native.textContent = pack.nativeName;
       name.appendChild(native);
-      const status = statusText(pack, item);
-      const statusLine = document.createElement("span");
-      statusLine.className = `language-status${status.error ? " is-error" : ""}`;
-      statusLine.textContent = status.text;
-      copy.append(name, statusLine);
+      copy.append(name, ...statusBlock(statusText(pack, item)));
 
       const actions = document.createElement("div");
       actions.className = "language-actions";
       if (pack.source === "download") {
         if (item?.installed) {
           actions.appendChild(button("languageUpdate", () => requestSite(pack).then((granted) => startDownload(pack, granted)), busy));
-          actions.appendChild(
-            button("languageRemove", async () => {
-              await chrome.runtime.sendMessage({ type: extension.constants.messages.packRemove, language: id });
-              await setLanguageOn(id, false);
-            }, busy)
-          );
-        } else if (settings.enabledLanguages.includes(id) && !busy) {
+        } else if (!busy) {
           actions.appendChild(button("languageDownload", () => requestSite(pack).then((granted) => startDownload(pack, granted))));
         }
       }
-
-      const toggle = document.createElement("input");
-      toggle.type = "checkbox";
-      toggle.checked = settings.enabledLanguages.includes(id);
-      toggle.setAttribute("aria-label", message("languageTurnOn", { language: languageName(id) }));
-      toggle.addEventListener("change", () => {
-        if (!toggle.checked) {
-          setLanguageOn(id, false);
-          return;
-        }
-        if (pack.source === "download" && !item?.installed) {
-          // The request has to come straight from the click.
-          requestSite(pack).then(async (granted) => {
-            await setLanguageOn(id, true);
-            await startDownload(pack, granted);
-          });
-          return;
-        }
-        setLanguageOn(id, true);
-      });
-      actions.appendChild(toggle);
+      actions.appendChild(
+        button("languageRemove", async () => {
+          if (pack.source === "download" && item?.installed) {
+            await chrome.runtime.sendMessage({ type: extension.constants.messages.packRemove, language: id });
+          }
+          await setLanguageOn(id, false);
+        }, busy)
+      );
 
       row.append(copy, actions);
       return row;
     });
+    if (!rows.length) {
+      const empty = document.createElement("p");
+      empty.className = "status-line";
+      empty.textContent = message("noLanguagesYet");
+      rows.push(empty);
+    }
     ui.languageList.replaceChildren(...rows);
+
+    const others = extension.packCatalog.ids().filter((id) => !settings.enabledLanguages.includes(id));
+    ui.addLanguage.replaceChildren(
+      ...others.map((id) => {
+        const option = document.createElement("option");
+        option.value = id;
+        option.textContent = languageName(id);
+        return option;
+      })
+    );
+    ui.addLanguageRow.hidden = others.length === 0;
+
+    renderSettingsChoice(enabled);
+  }
+
+  // One language's settings at a time, picked from the languages added.
+  function renderSettingsChoice(enabled) {
+    ui.languageSettingsPanel.hidden = enabled.length === 0;
+    if (!enabled.length) {
+      return;
+    }
+    if (!enabled.includes(ui.settingsChoice)) {
+      ui.settingsChoice = enabled[0];
+    }
+    ui.settingsLanguage.replaceChildren(
+      ...enabled.map((id) => {
+        const option = document.createElement("option");
+        option.value = id;
+        option.textContent = languageName(id);
+        return option;
+      })
+    );
+    ui.settingsLanguage.value = ui.settingsChoice;
+    showLanguageSettings(ui.settingsChoice);
+  }
+
+  function showLanguageSettings(id) {
+    const sections = [...document.querySelectorAll("[data-language-settings]")];
+    const hasOwn = sections.some((section) => section.dataset.languageSettings === id);
+    for (const section of sections) {
+      section.hidden = section.dataset.languageSettings !== (hasOwn ? id : "none");
+    }
   }
 
   function renderDefinitionLanguages(settings) {
@@ -307,10 +400,10 @@
 
   function voiceStatus(voice, item) {
     if (item?.status === "downloading") {
-      return { text: message("languageDownloading", { percent: Math.round((item.progress || 0) * 100) }) };
+      return { text: message("languageDownloading", { percent: Math.round((item.progress || 0) * 100) }), progress: item.progress || 0 };
     }
     if (item?.status === "saving") {
-      return { text: message("voiceSaving") };
+      return { text: message("voiceSaving"), progress: null };
     }
     if (item?.status === "error") {
       if (item.error === "permission") {
@@ -357,11 +450,7 @@
     const name = document.createElement("strong");
     name.textContent = voice.credit.name;
     name.lang = "en";
-    const status = voiceStatus(voice, item);
-    const statusLine = document.createElement("span");
-    statusLine.className = `language-status${status.error ? " is-error" : ""}`;
-    statusLine.textContent = status.text;
-    copy.append(name, statusLine);
+    copy.append(name, ...statusBlock(voiceStatus(voice, item)));
 
     const actions = document.createElement("div");
     actions.className = "language-actions";
@@ -467,6 +556,11 @@
     };
   }
 
+  // Tibetan on this page follows the reader's minimum size too.
+  function applyMinTibetanSize(size) {
+    document.documentElement.style.setProperty("--teahouse-min-tibetan", `${Number(size) || 16}px`);
+  }
+
   function flashSavedState() {
     ui.statusLine.textContent = extension.i18n.getMessage("settingsSaved");
 
@@ -481,7 +575,9 @@
   }
 
   async function saveSettings() {
-    await extension.storage.setSettings(readSettingsFromControls());
+    const settings = readSettingsFromControls();
+    applyMinTibetanSize(settings.minTibetanFontSize);
+    await extension.storage.setSettings(settings);
     flashSavedState();
   }
 
@@ -496,6 +592,7 @@
     ui.linkClickPrompt.checked = settings.linkClickPrompt;
     ui.highlightKnowledge.checked = settings.highlightKnowledge;
     ui.minTibetanFontSize.value = settings.minTibetanFontSize;
+    applyMinTibetanSize(settings.minTibetanFontSize);
     ui.tooltipFontSize.value = settings.tooltipFontSize;
     renderDictionaryList(settings);
     renderPausedSites(settings);
@@ -521,6 +618,11 @@
     ui.minTibetanFontSize.addEventListener("change", saveSettings);
     ui.tooltipFontSize.addEventListener("change", saveSettings);
     ui.definitionLanguage.addEventListener("change", onDefinitionLanguageChange);
+    ui.addLanguageButton.addEventListener("click", () => addLanguage(ui.addLanguage.value));
+    ui.settingsLanguage.addEventListener("change", () => {
+      ui.settingsChoice = ui.settingsLanguage.value;
+      showLanguageSettings(ui.settingsChoice);
+    });
     for (const link of document.querySelectorAll("[data-about-link]")) {
       link.addEventListener("click", (event) => {
         event.preventDefault();
@@ -547,6 +649,7 @@
       ui.linkClickPrompt.checked = settings.linkClickPrompt;
       ui.highlightKnowledge.checked = settings.highlightKnowledge;
       ui.minTibetanFontSize.value = settings.minTibetanFontSize;
+      applyMinTibetanSize(settings.minTibetanFontSize);
       ui.tooltipFontSize.value = settings.tooltipFontSize;
       renderDictionaryList(settings);
       renderPausedSites(settings);

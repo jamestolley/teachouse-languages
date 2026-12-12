@@ -51,13 +51,6 @@ select {
   font-size: clamp(2rem, 3vw, 3rem);
 }
 
-.hero h1 span {
-  margin-left: 0.45em;
-  color: var(--clay);
-  font-size: 0.7em;
-  font-weight: 500;
-}
-
 .intro {
   max-width: 48rem;
   margin: 10px 0 0;
@@ -325,7 +318,7 @@ select {
 
 .color-preview-text {
   margin: 8px 0 2px;
-  font-size: 1.7rem;
+  font-size: max(1.7rem, var(--teahouse-min-tibetan, 16px));
   line-height: 1.8;
 }
 
@@ -366,4 +359,83 @@ select {
   margin: 14px 0 0;
   padding-left: 1.2rem;
   line-height: 1.6;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Tibetan on this page follows the reader's minimum size, as on web pages. */
+:where(.options-shell [lang="bo"]) {
+  font-size: max(1em, var(--teahouse-min-tibetan, 16px));
+}
+
+.download-progress {
+  display: block;
+  width: min(100%, 280px);
+  height: 8px;
+  margin-top: 6px;
+  accent-color: var(--clay);
+}
+
+.add-language {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px 14px;
+  margin-top: 14px;
+}
+
+.add-language .field {
+  flex: 1 1 220px;
+}
+
+.pill-button {
+  padding: 8px 18px;
+  border: 1px solid var(--clay);
+  border-radius: 999px;
+  background: var(--clay);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.settings-for {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.settings-for h2 {
+  margin: 0;
+}
+
+.settings-for select {
+  min-width: 12rem;
+  font-size: 1.05rem;
+}
+
+.pos-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.pos-choice:hover,
+.pos-choice[aria-pressed="true"] {
+  border-color: var(--line);
+  background: rgba(40, 31, 23, 0.05);
+}
+
+.pos-description {
+  margin: 12px 0 0;
+  color: rgba(40, 31, 23, 0.8);
 }

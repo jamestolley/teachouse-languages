@@ -16,7 +16,7 @@
     "description": "Options page title"
   },
   "settingsIntro": {
-    "message": "Настройте, как тибетский текст разбивается на слова, отображается и переводится.",
+    "message": "Выберите свои языки и то, как показываются и переводятся их слова.",
     "description": "Options page intro"
   },
   "popupTitle": {
@@ -32,7 +32,7 @@
     "description": "Options section heading"
   },
   "readingExperienceHint": {
-    "message": "Настройте, что происходит, когда на странице обнаружен тибетский текст.",
+    "message": "Настройте, что происходит, когда на странице найден язык, который вы читаете.",
     "description": "Options section hint"
   },
   "extensionEnabled": {
@@ -92,7 +92,7 @@
     "description": "POS color theme option"
   },
   "linkClickPrompt": {
-    "message": "При нажатии на тибетское слово-ссылку спрашивать: перейти по ссылке или показать перевод",
+    "message": "При нажатии на слово-ссылку спрашивать: перейти по ссылке или показать перевод",
     "description": "Linked Tibetan word click behavior toggle label"
   },
   "minTibetanFontSize": {
@@ -162,10 +162,6 @@
   "options": {
     "message": "Настройки",
     "description": "Popup options button"
-  },
-  "brandTibetan": {
-    "message": "བོད་ཡིག་ཇ་ཁང་།",
-    "description": "Tibetan script brand name"
   },
   "followLink": {
     "message": "Перейти по ссылке",
@@ -728,7 +724,7 @@
     "description": "Reader page: title"
   },
   "readerIntro": {
-    "message": "Вставьте текст на тибетском, китайском или японском или откройте текстовый файл и нажмите на слово, чтобы увидеть его значение.",
+    "message": "Вставьте текст на добавленном языке или откройте текстовый файл и нажмите на слово, чтобы увидеть его значение.",
     "description": "Reader page: intro"
   },
   "readerPasteLabel": {
@@ -759,7 +755,7 @@
     "message": "Языки"
   },
   "languagesHint": {
-    "message": "Выберите языки для чтения на веб-страницах. Для китайского и японского словарь загружается у издателя при включении."
+    "message": "Языки, которые вы читаете. Некоторые при добавлении скачивают словарь у издателя."
   },
   "definitionLanguage": {
     "message": "Японские определения на языке"
@@ -858,13 +854,6 @@
     "message": "Таши купил очень хорошую книгу.",
     "description": "Translation of the sample Tibetan sentence shown in the color preview"
   },
-  "tibetanSettings": {
-    "message": "Тибетский",
-    "description": "Heading for the settings that apply only to Tibetan; the language name"
-  },
-  "tibetanSettingsHint": {
-    "message": "Эти настройки относятся только к тибетскому."
-  },
   "speakWord": {
     "message": "Прослушать"
   },
@@ -907,5 +896,77 @@
   },
   "aboutVoice": {
     "message": "Тибетский голос, загружается только если включить его в настройках:"
+  },
+  "addLanguageLabel": {
+    "message": "Добавить язык",
+    "description": "Options: label of the list of languages the reader hasn't added yet"
+  },
+  "addLanguageButton": {
+    "message": "Добавить",
+    "description": "Options: button that adds the language picked in the list"
+  },
+  "languageSettingsFor": {
+    "message": "Настройки для",
+    "description": "Options: heading followed by a list of the reader's languages; the settings below are for the one picked"
+  },
+  "noLanguageSettings": {
+    "message": "У этого языка пока нет своих настроек.",
+    "description": "Options: shown when the picked language has no settings of its own"
+  },
+  "noLanguagesYet": {
+    "message": "Языков пока нет. Добавьте язык ниже, чтобы начать.",
+    "description": "Options: shown in the Languages list when the reader has added none"
+  },
+  "posLegendHint": {
+    "message": "Нажмите на часть речи, чтобы узнать, что она означает.",
+    "description": "Options: under the color legend, before a part of speech is clicked"
+  },
+  "posDesc_PROPN": {
+    "message": "Имя конкретного человека, места или предмета, например Таши или Лхаса.",
+    "description": "Options: plain explanation of the part of speech pos_PROPN, shown after its name when clicked"
+  },
+  "posDesc_ADP": {
+    "message": "Короткое слово, которое связывает слова, например «из», «к» или «через». В тибетском оно стоит после слова.",
+    "description": "Options: plain explanation of the part of speech pos_ADP, shown after its name when clicked"
+  },
+  "posDesc_NOUN": {
+    "message": "Слово для человека, места, предмета или понятия, например «книга» или «дом».",
+    "description": "Options: plain explanation of the part of speech pos_NOUN, shown after its name when clicked"
+  },
+  "posDesc_ADV": {
+    "message": "Слово, которое говорит как, когда или насколько, например «очень» или «быстро».",
+    "description": "Options: plain explanation of the part of speech pos_ADV, shown after its name when clicked"
+  },
+  "posDesc_ADJ": {
+    "message": "Слово, которое описывает существительное, например «хороший» или «большой».",
+    "description": "Options: plain explanation of the part of speech pos_ADJ, shown after its name when clicked"
+  },
+  "posDesc_NUM": {
+    "message": "Число, например «один» или «три».",
+    "description": "Options: plain explanation of the part of speech pos_NUM, shown after its name when clicked"
+  },
+  "posDesc_VERB": {
+    "message": "Слово для действия или состояния, например «купить» или «идти».",
+    "description": "Options: plain explanation of the part of speech pos_VERB, shown after its name when clicked"
+  },
+  "posDesc_AUX": {
+    "message": "Вспомогательное слово при глаголе, которое показывает время или наклонение, например «будет».",
+    "description": "Options: plain explanation of the part of speech pos_AUX, shown after its name when clicked"
+  },
+  "posDesc_PUNCT": {
+    "message": "Знак препинания, например запятая или тибетский шэ (།).",
+    "description": "Options: plain explanation of the part of speech pos_PUNCT, shown after its name when clicked"
+  },
+  "wordsLanguage": {
+    "message": "Язык",
+    "description": "Saved words: label of the list that shows one language's words"
+  },
+  "wordsLanguageAll": {
+    "message": "Все языки",
+    "description": "Saved words: list choice that shows every language's words"
+  },
+  "aboutOtherLanguages": {
+    "message": "Все языки, которые можно добавить, и их словари перечислены на нашем сайте.",
+    "description": "About page: link to the website's list of every language and its dictionaries"
   }
 }

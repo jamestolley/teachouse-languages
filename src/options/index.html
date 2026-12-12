@@ -12,9 +12,9 @@
     <main class="options-shell">
       <header class="hero">
         <p class="eyebrow" data-i18n="extensionName">Teahouse Languages</p>
-        <h1><span data-i18n="extensionName">Teahouse Languages</span> <span lang="bo">བོད་ཡིག་ཇ་ཁང་།</span></h1>
+        <h1 data-i18n="extensionName">Teahouse Languages</h1>
         <p class="intro" data-i18n="settingsIntro">
-          Control how Tibetan text is segmented, displayed, and translated.
+          Choose your languages and how their words are shown and translated.
         </p>
       </header>
 
@@ -31,24 +31,81 @@
       <section class="panel" id="languagesPanel">
         <div class="panel-head">
           <h2 data-i18n="languagesTitle">Languages</h2>
-          <p data-i18n="languagesHint">Choose the languages to read on web pages. Chinese and Japanese download their dictionary from its publisher when you turn them on.</p>
+          <p data-i18n="languagesHint">The languages you're reading. Some download their dictionary from its publisher when you add them.</p>
         </div>
 
         <div id="languageList" class="dictionary-list"></div>
 
-        <div class="settings-grid language-settings">
-          <label class="field" for="definitionLanguage">
-            <span data-i18n="definitionLanguage">Japanese definitions in</span>
-            <select id="definitionLanguage"></select>
+        <div class="add-language" id="addLanguageRow">
+          <label class="field" for="addLanguage">
+            <span data-i18n="addLanguageLabel">Add a language</span>
+            <select id="addLanguage"></select>
           </label>
+          <button type="button" id="addLanguageButton" class="pill-button" data-i18n="addLanguageButton">Add</button>
         </div>
         <p class="status-line"><a href="#" data-about-link data-i18n="aboutLink">About and dictionary credits</a></p>
+      </section>
+
+      <section class="panel" id="languageSettingsPanel">
+        <div class="panel-head settings-for">
+          <h2 id="settingsForLabel" data-i18n="languageSettingsFor">Settings for</h2>
+          <select id="settingsLanguage" aria-labelledby="settingsForLabel"></select>
+        </div>
+
+        <div data-language-settings="bo">
+          <div class="settings-grid">
+            <label class="toggle-row" for="showWylie">
+              <span data-i18n="showWylie">Show Wylie</span>
+              <input id="showWylie" type="checkbox" />
+            </label>
+
+            <label class="toggle-row" for="showPhonetic">
+              <span data-i18n="showPhonetic">Show phonetic</span>
+              <input id="showPhonetic" type="checkbox" />
+            </label>
+
+            <label class="field" for="minTibetanFontSize">
+              <span data-i18n="minTibetanFontSize">Minimum Tibetan font size</span>
+              <input id="minTibetanFontSize" type="number" min="10" max="72" value="16" />
+            </label>
+          </div>
+
+          <div class="panel-subhead">
+            <h3 data-i18n="voiceHeading">Tibetan voice</h3>
+            <p id="voiceHint"></p>
+          </div>
+
+          <div id="voiceList" class="dictionary-list"></div>
+
+          <div class="panel-subhead">
+            <h3 data-i18n="dictionaries">Dictionaries</h3>
+            <p data-i18n="dictionariesHint">Enabled dictionaries drive tooltip results and the tokenizer lexicon.</p>
+            <p data-i18n="definitionsInEnglish">Definitions are currently available in English only.</p>
+          </div>
+
+          <div id="dictionaryList" class="dictionary-list"></div>
+        </div>
+
+        <div data-language-settings="ja">
+          <div class="settings-grid">
+            <label class="field" for="definitionLanguage">
+              <span data-i18n="definitionLanguage">Japanese definitions in</span>
+              <select id="definitionLanguage"></select>
+            </label>
+          </div>
+        </div>
+
+        <div data-language-settings="none">
+          <p class="status-line" data-i18n="noLanguageSettings">This language has no settings of its own yet.</p>
+        </div>
+
+        <p id="statusLine" class="status-line" data-i18n="settingsSyncMessage">Settings sync automatically.</p>
       </section>
 
       <section class="panel">
         <div class="panel-head">
           <h2 data-i18n="readingExperience">Reading experience</h2>
-          <p data-i18n="readingExperienceHint">Control what happens when Tibetan text is detected on a page.</p>
+          <p data-i18n="readingExperienceHint">Control what happens when a language you read is found on a page.</p>
         </div>
 
         <div class="settings-grid">
@@ -71,7 +128,7 @@
           </label>
 
           <label class="toggle-row" for="linkClickPrompt">
-            <span data-i18n="linkClickPrompt">When clicking a linked Tibetan word, ask: follow link or show translation</span>
+            <span data-i18n="linkClickPrompt">When clicking a linked word, ask: follow link or show translation</span>
             <input id="linkClickPrompt" type="checkbox" />
           </label>
 
@@ -118,47 +175,8 @@
           <p class="color-preview-text" lang="bo" id="colorPreviewText"></p>
           <p class="color-preview-gloss" data-i18n="colorPreviewGloss">Tashi bought a very good book.</p>
           <ul class="color-legend" id="colorLegend"></ul>
+          <p class="pos-description" id="posDescription" aria-live="polite" data-i18n="posLegendHint">Click a part of speech to see what it means.</p>
         </div>
-      </section>
-
-      <section class="panel" id="tibetanPanel">
-        <div class="panel-head">
-          <h2><span data-i18n="tibetanSettings">Tibetan</span> <span lang="bo">བོད་ཡིག</span></h2>
-          <p data-i18n="tibetanSettingsHint">These settings apply only to Tibetan.</p>
-        </div>
-
-        <div class="settings-grid">
-          <label class="toggle-row" for="showWylie">
-            <span data-i18n="showWylie">Show Wylie</span>
-            <input id="showWylie" type="checkbox" />
-          </label>
-
-          <label class="toggle-row" for="showPhonetic">
-            <span data-i18n="showPhonetic">Show phonetic</span>
-            <input id="showPhonetic" type="checkbox" />
-          </label>
-
-          <label class="field" for="minTibetanFontSize">
-            <span data-i18n="minTibetanFontSize">Minimum Tibetan font size</span>
-            <input id="minTibetanFontSize" type="number" min="10" max="72" value="16" />
-          </label>
-        </div>
-
-        <div class="panel-subhead">
-          <h3 data-i18n="voiceHeading">Tibetan voice</h3>
-          <p id="voiceHint"></p>
-        </div>
-
-        <div id="voiceList" class="dictionary-list"></div>
-
-        <div class="panel-subhead">
-          <h3 data-i18n="dictionaries">Dictionaries</h3>
-          <p data-i18n="dictionariesHint">Enabled dictionaries drive tooltip results and the tokenizer lexicon.</p>
-          <p data-i18n="definitionsInEnglish">Definitions are currently available in English only.</p>
-        </div>
-
-        <div id="dictionaryList" class="dictionary-list"></div>
-        <p id="statusLine" class="status-line" data-i18n="settingsSyncMessage">Settings sync automatically.</p>
       </section>
 
       <section class="panel">

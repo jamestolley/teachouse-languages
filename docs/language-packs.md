@@ -35,15 +35,19 @@ now: there is no payment code. A paid unlock would check it in
 
 Downloads (`src/background/pack-store.js`):
 
-- Options asks for the pack's host permission (`optional_host_permissions`)
-  in the click that turns it on, then sends `pack-install`.
+- Options lists only the languages the reader has added; the rest are in
+  its "Add a language" list. Adding one asks for the pack's host permission
+  (`optional_host_permissions`) in that click, then sends `pack-install`.
+  Below the list, "Settings for" shows one added language's own settings at
+  a time (`data-language-settings` sections in `src/options/index.html`).
 - The service worker streams the file, gunzips it if needed, parses it as it
   arrives (`src/core/cedict.js`, `src/core/jmdict.js`) and writes it to the
   `teahouse-packs` IndexedDB under a fresh generation id. The new generation
   takes over only once it is complete, so a failed update leaves the old
   dictionary in use.
 - Progress and results are in `chrome.storage.local` under `packState`;
-  Options and content scripts listen for changes.
+  Options and content scripts listen for changes; Options shows a progress
+  bar while a download runs.
 - An `alarms` check twice a day downloads again any pack older than its
   `refreshDays` (30), as the JMdict licence asks. Options also has an
   Update button.

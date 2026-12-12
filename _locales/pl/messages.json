@@ -16,7 +16,7 @@
     "description": "Options page title"
   },
   "settingsIntro": {
-    "message": "Określ, jak tekst tybetański jest dzielony, wyświetlany i tłumaczony.",
+    "message": "Wybierz swoje języki oraz sposób pokazywania i tłumaczenia ich słów.",
     "description": "Options page intro"
   },
   "popupTitle": {
@@ -32,7 +32,7 @@
     "description": "Options section heading"
   },
   "readingExperienceHint": {
-    "message": "Określ, co się dzieje, gdy na stronie zostanie wykryty tekst tybetański.",
+    "message": "Ustal, co się dzieje, gdy na stronie pojawi się język, który czytasz.",
     "description": "Options section hint"
   },
   "extensionEnabled": {
@@ -92,7 +92,7 @@
     "description": "POS color theme option"
   },
   "linkClickPrompt": {
-    "message": "Po kliknięciu tybetańskiego słowa z linkiem pytaj: otworzyć link czy pokazać tłumaczenie",
+    "message": "Po kliknięciu słowa z linkiem pytaj: otworzyć link czy pokazać tłumaczenie",
     "description": "Linked Tibetan word click behavior toggle label"
   },
   "minTibetanFontSize": {
@@ -162,10 +162,6 @@
   "options": {
     "message": "Opcje",
     "description": "Popup options button"
-  },
-  "brandTibetan": {
-    "message": "བོད་ཡིག་ཇ་ཁང་།",
-    "description": "Tibetan script brand name"
   },
   "followLink": {
     "message": "Otwórz link",
@@ -728,7 +724,7 @@
     "description": "Reader page: title"
   },
   "readerIntro": {
-    "message": "Wklej tekst po tybetańsku, chińsku lub japońsku albo otwórz plik tekstowy, a potem kliknij słowo, aby zobaczyć, co znaczy.",
+    "message": "Wklej tekst w dodanym języku albo otwórz plik tekstowy, a potem kliknij słowo, aby zobaczyć, co znaczy.",
     "description": "Reader page: intro"
   },
   "readerPasteLabel": {
@@ -759,7 +755,7 @@
     "message": "Języki"
   },
   "languagesHint": {
-    "message": "Wybierz języki do czytania na stronach. Chiński i japoński pobierają słownik od wydawcy po włączeniu."
+    "message": "Języki, które czytasz. Niektóre po dodaniu pobierają słownik od wydawcy."
   },
   "definitionLanguage": {
     "message": "Definicje japońskie w języku"
@@ -858,13 +854,6 @@
     "message": "Tashi kupił bardzo dobrą książkę.",
     "description": "Translation of the sample Tibetan sentence shown in the color preview"
   },
-  "tibetanSettings": {
-    "message": "Tybetański",
-    "description": "Heading for the settings that apply only to Tibetan; the language name"
-  },
-  "tibetanSettingsHint": {
-    "message": "Te ustawienia dotyczą tylko języka tybetańskiego."
-  },
   "speakWord": {
     "message": "Posłuchaj"
   },
@@ -907,5 +896,77 @@
   },
   "aboutVoice": {
     "message": "Głos tybetański, pobierany tylko po włączeniu go w Opcjach:"
+  },
+  "addLanguageLabel": {
+    "message": "Dodaj język",
+    "description": "Options: label of the list of languages the reader hasn't added yet"
+  },
+  "addLanguageButton": {
+    "message": "Dodaj",
+    "description": "Options: button that adds the language picked in the list"
+  },
+  "languageSettingsFor": {
+    "message": "Ustawienia dla",
+    "description": "Options: heading followed by a list of the reader's languages; the settings below are for the one picked"
+  },
+  "noLanguageSettings": {
+    "message": "Ten język nie ma jeszcze własnych ustawień.",
+    "description": "Options: shown when the picked language has no settings of its own"
+  },
+  "noLanguagesYet": {
+    "message": "Brak języków. Dodaj jeden poniżej, aby zacząć czytać.",
+    "description": "Options: shown in the Languages list when the reader has added none"
+  },
+  "posLegendHint": {
+    "message": "Kliknij część mowy, aby zobaczyć, co oznacza.",
+    "description": "Options: under the color legend, before a part of speech is clicked"
+  },
+  "posDesc_PROPN": {
+    "message": "Nazwa konkretnej osoby, miejsca lub rzeczy, np. Tashi albo Lhasa.",
+    "description": "Options: plain explanation of the part of speech pos_PROPN, shown after its name when clicked"
+  },
+  "posDesc_ADP": {
+    "message": "Małe słowo pokazujące związek między słowami, np. „z”, „do” albo „przez”. W tybetańskim stoi po wyrazie.",
+    "description": "Options: plain explanation of the part of speech pos_ADP, shown after its name when clicked"
+  },
+  "posDesc_NOUN": {
+    "message": "Słowo oznaczające osobę, miejsce, rzecz lub pojęcie, np. „książka” albo „dom”.",
+    "description": "Options: plain explanation of the part of speech pos_NOUN, shown after its name when clicked"
+  },
+  "posDesc_ADV": {
+    "message": "Słowo mówiące jak, kiedy lub w jakim stopniu, np. „bardzo” albo „szybko”.",
+    "description": "Options: plain explanation of the part of speech pos_ADV, shown after its name when clicked"
+  },
+  "posDesc_ADJ": {
+    "message": "Słowo opisujące rzeczownik, np. „dobry” albo „duży”.",
+    "description": "Options: plain explanation of the part of speech pos_ADJ, shown after its name when clicked"
+  },
+  "posDesc_NUM": {
+    "message": "Liczba, np. „jeden” albo „trzy”.",
+    "description": "Options: plain explanation of the part of speech pos_NUM, shown after its name when clicked"
+  },
+  "posDesc_VERB": {
+    "message": "Słowo oznaczające czynność lub stan, np. „kupić” albo „iść”.",
+    "description": "Options: plain explanation of the part of speech pos_VERB, shown after its name when clicked"
+  },
+  "posDesc_AUX": {
+    "message": "Słowo pomocnicze przy czasowniku, które wskazuje czas lub tryb, np. „będzie”.",
+    "description": "Options: plain explanation of the part of speech pos_AUX, shown after its name when clicked"
+  },
+  "posDesc_PUNCT": {
+    "message": "Znak interpunkcyjny, np. przecinek albo tybetański shad (།).",
+    "description": "Options: plain explanation of the part of speech pos_PUNCT, shown after its name when clicked"
+  },
+  "wordsLanguage": {
+    "message": "Język",
+    "description": "Saved words: label of the list that shows one language's words"
+  },
+  "wordsLanguageAll": {
+    "message": "Wszystkie języki",
+    "description": "Saved words: list choice that shows every language's words"
+  },
+  "aboutOtherLanguages": {
+    "message": "Wszystkie języki, które możesz dodać, wraz ze słownikami, są na naszej stronie.",
+    "description": "About page: link to the website's list of every language and its dictionaries"
   }
 }

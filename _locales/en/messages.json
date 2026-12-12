@@ -16,7 +16,7 @@
     "description": "Options page title"
   },
   "settingsIntro": {
-    "message": "Control how Tibetan text is segmented, displayed, and translated.",
+    "message": "Choose your languages and how their words are shown and translated.",
     "description": "Options page intro"
   },
   "popupTitle": {
@@ -32,7 +32,7 @@
     "description": "Options section heading"
   },
   "readingExperienceHint": {
-    "message": "Control what happens when Tibetan text is detected on a page.",
+    "message": "Control what happens when a language you read is found on a page.",
     "description": "Options section hint"
   },
   "extensionEnabled": {
@@ -92,7 +92,7 @@
     "description": "POS color theme option"
   },
   "linkClickPrompt": {
-    "message": "When clicking a linked Tibetan word, ask: follow link or show translation",
+    "message": "When clicking a linked word, ask: follow link or show translation",
     "description": "Linked Tibetan word click behavior toggle label"
   },
   "minTibetanFontSize": {
@@ -162,10 +162,6 @@
   "options": {
     "message": "Options",
     "description": "Popup options button"
-  },
-  "brandTibetan": {
-    "message": "བོད་ཡིག་ཇ་ཁང་།",
-    "description": "Tibetan script brand name"
   },
   "followLink": {
     "message": "Follow link",
@@ -728,7 +724,7 @@
     "description": "Reader page: title"
   },
   "readerIntro": {
-    "message": "Paste Tibetan, Chinese or Japanese text, or open a text file, then click any word to see what it means.",
+    "message": "Paste text in a language you've added, or open a text file, then click any word to see what it means.",
     "description": "Reader page: intro"
   },
   "readerPasteLabel": {
@@ -759,7 +755,7 @@
     "message": "Languages"
   },
   "languagesHint": {
-    "message": "Choose the languages to read on web pages. Chinese and Japanese download their dictionary from its publisher when you turn them on."
+    "message": "The languages you're reading. Some download their dictionary from its publisher when you add them."
   },
   "definitionLanguage": {
     "message": "Japanese definitions in"
@@ -858,13 +854,6 @@
     "message": "Tashi bought a very good book.",
     "description": "Translation of the sample Tibetan sentence shown in the color preview"
   },
-  "tibetanSettings": {
-    "message": "Tibetan",
-    "description": "Heading for the settings that apply only to Tibetan; the language name"
-  },
-  "tibetanSettingsHint": {
-    "message": "These settings apply only to Tibetan."
-  },
   "speakWord": {
     "message": "Listen"
   },
@@ -910,5 +899,77 @@
   "aboutVoice": {
     "message": "Tibetan voice, downloaded only if you turn it on in Options:",
     "description": "Shown on the About page above the voice's credit"
+  },
+  "addLanguageLabel": {
+    "message": "Add a language",
+    "description": "Options: label of the list of languages the reader hasn't added yet"
+  },
+  "addLanguageButton": {
+    "message": "Add",
+    "description": "Options: button that adds the language picked in the list"
+  },
+  "languageSettingsFor": {
+    "message": "Settings for",
+    "description": "Options: heading followed by a list of the reader's languages; the settings below are for the one picked"
+  },
+  "noLanguageSettings": {
+    "message": "This language has no settings of its own yet.",
+    "description": "Options: shown when the picked language has no settings of its own"
+  },
+  "noLanguagesYet": {
+    "message": "No languages yet. Add one below to start reading.",
+    "description": "Options: shown in the Languages list when the reader has added none"
+  },
+  "posLegendHint": {
+    "message": "Click a part of speech to see what it means.",
+    "description": "Options: under the color legend, before a part of speech is clicked"
+  },
+  "posDesc_PROPN": {
+    "message": "The name of one particular person, place or thing, like Tashi or Lhasa.",
+    "description": "Options: plain explanation of the part of speech pos_PROPN, shown after its name when clicked"
+  },
+  "posDesc_ADP": {
+    "message": "A small word that shows how other words relate, like “of”, “to” or “by”. In Tibetan it comes after the word.",
+    "description": "Options: plain explanation of the part of speech pos_ADP, shown after its name when clicked"
+  },
+  "posDesc_NOUN": {
+    "message": "A word for a person, place, thing or idea, like “book” or “house”.",
+    "description": "Options: plain explanation of the part of speech pos_NOUN, shown after its name when clicked"
+  },
+  "posDesc_ADV": {
+    "message": "A word that tells how, when or how much, like “very” or “quickly”.",
+    "description": "Options: plain explanation of the part of speech pos_ADV, shown after its name when clicked"
+  },
+  "posDesc_ADJ": {
+    "message": "A word that describes a noun, like “good” or “big”.",
+    "description": "Options: plain explanation of the part of speech pos_ADJ, shown after its name when clicked"
+  },
+  "posDesc_NUM": {
+    "message": "A number, like “one” or “three”.",
+    "description": "Options: plain explanation of the part of speech pos_NUM, shown after its name when clicked"
+  },
+  "posDesc_VERB": {
+    "message": "A word for an action or a state, like “buy” or “go”.",
+    "description": "Options: plain explanation of the part of speech pos_VERB, shown after its name when clicked"
+  },
+  "posDesc_AUX": {
+    "message": "A helping word used with a verb to show tense or mood, like “did” or “will”.",
+    "description": "Options: plain explanation of the part of speech pos_AUX, shown after its name when clicked"
+  },
+  "posDesc_PUNCT": {
+    "message": "A punctuation mark, such as a comma or the Tibetan shad (།).",
+    "description": "Options: plain explanation of the part of speech pos_PUNCT, shown after its name when clicked"
+  },
+  "wordsLanguage": {
+    "message": "Language",
+    "description": "Saved words: label of the list that shows one language's words"
+  },
+  "wordsLanguageAll": {
+    "message": "All languages",
+    "description": "Saved words: list choice that shows every language's words"
+  },
+  "aboutOtherLanguages": {
+    "message": "Every language you can add, with its dictionaries, is listed on our website.",
+    "description": "About page: link to the website's list of every language and its dictionaries"
   }
 }
