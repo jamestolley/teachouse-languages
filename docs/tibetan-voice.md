@@ -14,7 +14,7 @@ in `NOTICE` and in `public/licenses/MMS-TTS.txt`.
 
 ## The files
 
-`VOICE_BASE_URL` in `src/shared/pack-catalog.js` points to a folder holding:
+`VOICE_BASE_URL` in `src/shared/pack-catalog.js` points to the Hugging Face repository [teahouselanguages/mms-tts-bod-onnx](https://huggingface.co/teahouselanguages/mms-tts-bod-onnx), which holds:
 
 | File | What it is |
 | --- | --- |

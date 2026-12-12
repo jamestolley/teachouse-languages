@@ -22,7 +22,7 @@
 
   // Where downloaded voices are served from. The files are Meta's MMS voice
   // converted to ONNX (see docs/tibetan-voice.md); nothing else is fetched.
-  const VOICE_BASE_URL = "https://huggingface.co/teahouse-languages/mms-tts-bod-onnx/resolve/main/";
+  const VOICE_BASE_URL = "https://huggingface.co/teahouselanguages/mms-tts-bod-onnx/resolve/main/";
 
   const packs = {
     bo: {
