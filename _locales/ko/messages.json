@@ -956,5 +956,13 @@
   "posDesc_PUNCT": {
     "message": "문장 부호. 예: 쉼표나 티베트어의 셰(།).",
     "description": "Options: plain explanation of the part of speech pos_PUNCT, shown after its name when clicked"
+  },
+  "wordsLanguage": {
+    "message": "언어",
+    "description": "Saved words: label of the list that shows one language's words"
+  },
+  "wordsLanguageAll": {
+    "message": "모든 언어",
+    "description": "Saved words: list choice that shows every language's words"
   }
 }

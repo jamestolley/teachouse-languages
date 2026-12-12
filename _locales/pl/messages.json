@@ -956,5 +956,13 @@
   "posDesc_PUNCT": {
     "message": "Znak interpunkcyjny, np. przecinek albo tybetański shad (།).",
     "description": "Options: plain explanation of the part of speech pos_PUNCT, shown after its name when clicked"
+  },
+  "wordsLanguage": {
+    "message": "Język",
+    "description": "Saved words: label of the list that shows one language's words"
+  },
+  "wordsLanguageAll": {
+    "message": "Wszystkie języki",
+    "description": "Saved words: list choice that shows every language's words"
   }
 }

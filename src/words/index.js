@@ -24,6 +24,8 @@
     words: [],
     settings: null,
     stage: "all",
+    // "all", or one language id; kept between visits.
+    language: "all",
     // Active flashcard session: { practice, queue, total, done, current, revealed, preview }
     review: null
   };
@@ -31,6 +33,8 @@
   function getControls() {
     ui.filter = document.getElementById("wordsFilter");
     ui.sort = document.getElementById("wordsSort");
+    ui.languageField = document.getElementById("wordsLanguageField");
+    ui.language = document.getElementById("wordsLanguage");
     ui.exportButton = document.getElementById("wordsExport");
     ui.backupDownload = document.getElementById("backupDownload");
     ui.backupLastValue = document.getElementById("backupLastValue");
@@ -231,13 +235,61 @@
     return card;
   }
 
+  // ---- One language at a time ----------------------------------------------
+  //
+  // Readers studying several languages can look at, and review, one
+  // language's words at a time. The list appears once words from two
+  // languages are saved.
+
+  const LANGUAGE_CHOICE_KEY = "teahouseWordsLanguage";
+
+  function languageOf(word) {
+    return word.lang || extension.languages.DEFAULT;
+  }
+
+  function languageName(id) {
+    const fallback = extension.packCatalog.get(id)?.name || id;
+    try {
+      const name = new Intl.DisplayNames([uiLanguage()], { type: "language" }).of(id);
+      return name && name.toLowerCase() !== id.toLowerCase() ? name : fallback;
+    } catch (_error) {
+      return fallback;
+    }
+  }
+
+  function scopedWords() {
+    return state.language === "all" ? state.words : state.words.filter((word) => languageOf(word) === state.language);
+  }
+
+  function renderLanguageChoice() {
+    const present = extension.packCatalog.ids().filter((id) => state.words.some((word) => languageOf(word) === id));
+    if (state.language !== "all" && !present.includes(state.language)) {
+      state.language = "all";
+    }
+    ui.languageField.hidden = present.length < 2;
+    const all = document.createElement("option");
+    all.value = "all";
+    all.textContent = extension.i18n.getMessage("wordsLanguageAll");
+    ui.language.replaceChildren(
+      all,
+      ...present.map((id) => {
+        const option = document.createElement("option");
+        option.value = id;
+        option.textContent = languageName(id);
+        return option;
+      })
+    );
+    ui.language.value = state.language;
+  }
+
   function studyQueue() {
-    return extension.wordList.getStudyQueue(state.words, state.settings);
+    return extension.wordList.getStudyQueue(scopedWords(), state.settings);
   }
 
   function renderStageFilter() {
-    const counts = { all: state.words.length, new: 0, learning: 0, reviewing: 0, mastered: 0, known: 0 };
-    state.words.forEach((word) => {
+    const words = scopedWords();
+    const counts = { all: words.length, new: 0, learning: 0, reviewing: 0, mastered: 0, known: 0 };
+    words.forEach((word) => {
       counts[extension.wordList.stageOf(word)] += 1;
     });
     ui.stageButtons.forEach((button) => {
@@ -248,7 +300,7 @@
 
   function renderStudyStatus(queue) {
     const count = queue.reviews.length + queue.newWords.length;
-    ui.startReview.hidden = !state.words.length;
+    ui.startReview.hidden = !scopedWords().length;
     ui.startReview.textContent = count
       ? `${extension.i18n.getMessage("wordsReview")} (${count})`
       : extension.i18n.getMessage("wordsPractice");
@@ -267,12 +319,13 @@
 
   function render() {
     const query = ui.filter.value.trim().toLowerCase();
-    const visible = sortWords(state.words).filter(
+    renderLanguageChoice();
+    const visible = sortWords(scopedWords()).filter(
       (word) =>
         matchesFilter(word, query) && (state.stage === "all" || extension.wordList.stageOf(word) === state.stage)
     );
 
-    ui.count.textContent = String(state.words.length);
+    ui.count.textContent = String(scopedWords().length);
     ui.exportButton.disabled = !state.words.length;
     ui.backupDownload.disabled = !state.words.length;
     renderStageFilter();
@@ -390,7 +443,7 @@
     const queue = studyQueue();
     const due = [...queue.reviews, ...queue.newWords];
     const practice = due.length === 0;
-    const cards = practice ? shuffle(state.words) : due;
+    const cards = practice ? shuffle(scopedWords()) : due;
     if (!cards.length) {
       return;
     }
@@ -510,7 +563,7 @@
     ui.reviewProgress.textContent = "";
     ui.reviewDoneMessage.textContent = extension.i18n.getMessage(session.practice ? "reviewPracticeDone" : "reviewDone");
 
-    const nextDue = Math.min(...state.words.map((word) => word.review?.due ?? Infinity));
+    const nextDue = Math.min(...scopedWords().map((word) => word.review?.due ?? Infinity));
     ui.reviewNextDue.textContent = Number.isFinite(nextDue)
       ? `${extension.i18n.getMessage("wordsNextReview")} ${
           nextDue <= Date.now() ? extension.i18n.getMessage("wordsDueNow") : formatDueDate(nextDue)
@@ -547,6 +600,15 @@
 
   function bindEvents() {
     ui.filter.addEventListener("input", render);
+    ui.language.addEventListener("change", () => {
+      state.language = ui.language.value;
+      try {
+        localStorage.setItem(LANGUAGE_CHOICE_KEY, state.language);
+      } catch (_error) {
+        // Storage may be off; the choice then lasts for this visit only.
+      }
+      render();
+    });
     ui.sort.addEventListener("change", render);
     ui.exportButton.addEventListener("click", exportCsv);
     ui.backupDownload.addEventListener("click", downloadBackup);
@@ -590,6 +652,11 @@
     bindEvents();
     state.settings = await extension.storage.getSettings();
     state.words = await extension.wordList.getAll();
+    try {
+      state.language = localStorage.getItem(LANGUAGE_CHOICE_KEY) || "all";
+    } catch (_error) {
+      state.language = "all";
+    }
     render();
     renderLastBackup();
   }

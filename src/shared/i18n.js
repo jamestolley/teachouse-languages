@@ -144,6 +144,8 @@
     wordsIntro: "Words you starred while reading or in the dictionary. Review them here with flashcards, which bring each word back just before you're likely to forget it.",
     wordsFilterLabel: "Filter saved words",
     wordsSort: "Sort",
+    wordsLanguage: "Language",
+    wordsLanguageAll: "All languages",
     wordsSortNewest: "Newest first",
     wordsSortOldest: "Oldest first",
     wordsSortDue: "Next review",

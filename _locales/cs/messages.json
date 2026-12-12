@@ -956,5 +956,13 @@
   "posDesc_PUNCT": {
     "message": "Interpunkční znaménko, třeba čárka nebo tibetský šad (།).",
     "description": "Options: plain explanation of the part of speech pos_PUNCT, shown after its name when clicked"
+  },
+  "wordsLanguage": {
+    "message": "Jazyk",
+    "description": "Saved words: label of the list that shows one language's words"
+  },
+  "wordsLanguageAll": {
+    "message": "Všechny jazyky",
+    "description": "Saved words: list choice that shows every language's words"
   }
 }

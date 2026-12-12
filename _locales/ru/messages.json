@@ -956,5 +956,13 @@
   "posDesc_PUNCT": {
     "message": "Знак препинания, например запятая или тибетский шэ (།).",
     "description": "Options: plain explanation of the part of speech pos_PUNCT, shown after its name when clicked"
+  },
+  "wordsLanguage": {
+    "message": "Язык",
+    "description": "Saved words: label of the list that shows one language's words"
+  },
+  "wordsLanguageAll": {
+    "message": "Все языки",
+    "description": "Saved words: list choice that shows every language's words"
   }
 }

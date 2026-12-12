@@ -956,5 +956,13 @@
   "posDesc_PUNCT": {
     "message": "句読点。例：読点や、チベット語のシェー（།）。",
     "description": "Options: plain explanation of the part of speech pos_PUNCT, shown after its name when clicked"
+  },
+  "wordsLanguage": {
+    "message": "言語",
+    "description": "Saved words: label of the list that shows one language's words"
+  },
+  "wordsLanguageAll": {
+    "message": "すべての言語",
+    "description": "Saved words: list choice that shows every language's words"
   }
 }

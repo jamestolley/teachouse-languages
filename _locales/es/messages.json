@@ -956,5 +956,13 @@
   "posDesc_PUNCT": {
     "message": "Un signo de puntuación, como una coma o el shad tibetano (།).",
     "description": "Options: plain explanation of the part of speech pos_PUNCT, shown after its name when clicked"
+  },
+  "wordsLanguage": {
+    "message": "Idioma",
+    "description": "Saved words: label of the list that shows one language's words"
+  },
+  "wordsLanguageAll": {
+    "message": "Todos los idiomas",
+    "description": "Saved words: list choice that shows every language's words"
   }
 }

@@ -956,5 +956,13 @@
   "posDesc_PUNCT": {
     "message": "विराम चिह्न, जैसे अल्पविराम या तिब्बती शद (།)।",
     "description": "Options: plain explanation of the part of speech pos_PUNCT, shown after its name when clicked"
+  },
+  "wordsLanguage": {
+    "message": "भाषा",
+    "description": "Saved words: label of the list that shows one language's words"
+  },
+  "wordsLanguageAll": {
+    "message": "सभी भाषाएँ",
+    "description": "Saved words: list choice that shows every language's words"
   }
 }

@@ -956,5 +956,13 @@
   "posDesc_PUNCT": {
     "message": "Een leesteken, zoals een komma of de Tibetaanse shad (།).",
     "description": "Options: plain explanation of the part of speech pos_PUNCT, shown after its name when clicked"
+  },
+  "wordsLanguage": {
+    "message": "Taal",
+    "description": "Saved words: label of the list that shows one language's words"
+  },
+  "wordsLanguageAll": {
+    "message": "Alle talen",
+    "description": "Saved words: list choice that shows every language's words"
   }
 }

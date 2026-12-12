@@ -956,5 +956,13 @@
   "posDesc_PUNCT": {
     "message": "標點符號，例如逗號或藏文的協（།）。",
     "description": "Options: plain explanation of the part of speech pos_PUNCT, shown after its name when clicked"
+  },
+  "wordsLanguage": {
+    "message": "語言",
+    "description": "Saved words: label of the list that shows one language's words"
+  },
+  "wordsLanguageAll": {
+    "message": "所有語言",
+    "description": "Saved words: list choice that shows every language's words"
   }
 }
